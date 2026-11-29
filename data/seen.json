@@ -9,6 +9,16 @@
     "first_seen": "2026-11-29",
     "headline": "初步研究測試任務描述措辭是否改變 Claude Code 行為，網址與留言指向疑似刻意降低產出的現象。"
   },
+  "01778b564ca276b2": {
+    "engagement": 7408.746,
+    "first_seen": "2026-11-29",
+    "headline": "elementalsouls/Claude-BugHunter 今日新增 1,219 星居熱榜首位，內含 85 個漏洞獵捕 Skill 與 16 條 slash 指令。"
+  },
+  "01e478ba125afa0c": {
+    "engagement": 5155.380000000001,
+    "first_seen": "2026-11-29",
+    "headline": "mvanhorn/last30days-skill 今日新增 556 星，讓 Agent 跨 Reddit、X、HN 等平台研究主題並整理摘要。"
+  },
   "020ffbf7d0681286": {
     "engagement": 154.05,
     "first_seen": "2026-11-23",
@@ -39,6 +49,16 @@
     "first_seen": "2026-11-26",
     "headline": "MEMO 以多台同步相機重建完整動態場景，並逐幀輸出一張網格。"
   },
+  "14f321c495182c59": {
+    "engagement": 4973.319,
+    "first_seen": "2026-11-29",
+    "headline": "cathrynlavery/diagram-design 今日新增 532 星，為多款 Coding Agent 提供 52 種自含式 HTML 與 SVG 圖表樣式。"
+  },
+  "1555ed6bcb1233ac": {
+    "engagement": 3951.72,
+    "first_seen": "2026-11-29",
+    "headline": "jingyaogong/minimind 主打兩小時從零訓練 64M 參數 LLM，今日新增 355 星。"
+  },
   "19dd4641586dbe86": {
     "engagement": 2379.5,
     "first_seen": "2026-11-28",
@@ -54,6 +74,11 @@
     "first_seen": "2026-11-27",
     "headline": "社群開發者推出 AMD 專用 llama.cpp 分支，針對特定 GPU 做優化。"
   },
+  "1e283d73426ea6bc": {
+    "engagement": 164.0,
+    "first_seen": "2026-11-29",
+    "headline": "SessionGraph 把 coding agent 的多次 session 紀錄畫成可互動的 3D 關係圖。"
+  },
   "1eed13ab3759f44f": {
     "engagement": 3413.5,
     "first_seen": "2026-11-27",
@@ -63,6 +88,11 @@
     "engagement": 100.0,
     "first_seen": "2026-11-24",
     "headline": "一則 r/AIBubble 貼文指稱，部分公司在 Claude 調價前取消訂閱方案。"
+  },
+  "2046f5e50fafe44a": {
+    "engagement": 13422.132,
+    "first_seen": "2026-11-29",
+    "headline": "obra/superpowers 今日新增 825 星登上熱榜第 2，以 skills 框架規範 Agent 軟體開發流程。"
   },
   "20d604e4e7da95cb": {
     "engagement": 5474.3,
@@ -109,10 +139,20 @@
     "first_seen": "2026-11-26",
     "headline": "OpenAI 數學論文主張矩陣乘法指數 ω 為 9/4，即 2.25，低於近年約 2.37 的上界。"
   },
+  "319c1a1713244bb2": {
+    "engagement": 759.5,
+    "first_seen": "2026-11-29",
+    "headline": "Google Antigravity 的 custom-agent 透過 ACP 呼叫時，每個 token 扣配額為 4 倍。"
+  },
   "32187ffd8419c7c8": {
     "engagement": 55.0,
     "first_seen": "2026-11-25",
     "headline": "DiaCap 以單一 audiovisual LLM 同時產出逐句轉寫、時間戳與說話者外觀描述。"
+  },
+  "369195488d43c506": {
+    "engagement": 5234.382,
+    "first_seen": "2026-11-29",
+    "headline": "HKUDS/CLI-Anything 今日新增 617 星，主張為各類軟體自動產生 Agent 可呼叫的命令列介面。"
   },
   "38487f414c254a10": {
     "engagement": 55.0,
@@ -168,6 +208,11 @@
     "engagement": 2436.5,
     "first_seen": "2026-11-23",
     "headline": "一家約 400 人的科技公司收到通知，Anthropic 方案漲約 10 倍，一週內要改用其他模型。"
+  },
+  "42792ea1ec910a69": {
+    "engagement": 183.0,
+    "first_seen": "2026-11-29",
+    "headline": "Prospero 是以 ImGui 製作的原生 AI coding harness，主打不臃腫的本機執行體驗。"
   },
   "427eefd81f1111e4": {
     "engagement": 972.5,
@@ -474,6 +519,11 @@
     "first_seen": "2026-11-24",
     "headline": "Nari Labs 發布 Qwen3.8-27B 的 NariQ 量化版，GGUF 檔約 10 GB，宣稱品質接近 BF16。"
   },
+  "df7354f9899b68fa": {
+    "engagement": 641.0,
+    "first_seen": "2026-11-29",
+    "headline": "一則 X 貼文指稱 Google 帳號因 Gemini 使用遭封禁，原文細節未公開於資料中。"
+  },
   "e1c81eb8875d55a7": {
     "engagement": 55.0,
     "first_seen": "2026-11-25",
@@ -483,6 +533,11 @@
     "engagement": 1168.5,
     "first_seen": "2026-11-26",
     "headline": "音樂串流平台 Tidal 宣布禁止 AI 生成音樂，屬平台內容政策的明確轉向。"
+  },
+  "e32c8892af81b0b5": {
+    "engagement": 210.0,
+    "first_seen": "2026-11-29",
+    "headline": "一個眾包專案讓 AI agents 協作攻關 P vs NP 問題，並公開列出已排除的失敗解法。"
   },
   "e5c7e54028737f43": {
     "engagement": 1557.5,
