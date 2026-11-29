@@ -4,6 +4,11 @@
     "first_seen": "2026-11-27",
     "headline": "arXiv 論文量化自編碼器無線通訊對通道模型失配的敏感度，並探討以遷移學習調整頻譜適應"
   },
+  "00b58e4385b88b96": {
+    "engagement": 1841.0,
+    "first_seen": "2026-11-29",
+    "headline": "初步研究測試任務描述措辭是否改變 Claude Code 行為，網址與留言指向疑似刻意降低產出的現象。"
+  },
   "020ffbf7d0681286": {
     "engagement": 154.05,
     "first_seen": "2026-11-23",
@@ -184,6 +189,11 @@
     "first_seen": "2026-11-25",
     "headline": "pierridotite 開源 mobile-agent-testers，用 GitHub 免費 runner 並行跑 20 組手機 AI 測試，涵蓋流程、翻譯與無障礙檢查。"
   },
+  "4e825df2be8b9455": {
+    "engagement": 667.5,
+    "first_seen": "2026-11-29",
+    "headline": "房東的 AI 助理告知房客可延後付租，該房客後來遭驅逐，凸顯 AI 回覆的責任問題。"
+  },
   "4eebbb4ad21ab769": {
     "engagement": 2029.0,
     "first_seen": "2026-11-23",
@@ -193,6 +203,11 @@
     "engagement": 1046.5,
     "first_seen": "2026-11-23",
     "headline": "GPU 廠商發布本地 AI 入門指南，以 Inkling、Qwen 與 Unsloth 為例"
+  },
+  "4f426f509098f109": {
+    "engagement": 532.5,
+    "first_seen": "2026-11-29",
+    "headline": "英國時報報導，數學家擔心 AI 可能讓現行線上安全機制失效。"
   },
   "506b0608171fd8ed": {
     "engagement": 2521.0,
@@ -334,10 +349,20 @@
     "first_seen": "2026-11-28",
     "headline": "nexu-io 開源 opengame，讓 Claude Code、Codex、DeepSeek 等 20 餘種編碼 Agent 協作製作 3D 與小遊戲。"
   },
+  "a306cf002b916499": {
+    "engagement": 982.0,
+    "first_seen": "2026-11-29",
+    "headline": "開源桌面打字小黑貓 KuroCat 上架 GitHub，標榜 AI 陪伴並支援 MCP，跨 Win/Mac/Linux/Android。"
+  },
   "a432c3d9bf2d7b02": {
     "engagement": 55.0,
     "first_seen": "2026-11-24",
     "headline": "研究提出級聯架構，結合交叉注意力引導的 Mamba 與 CNN，分割膠質瘤術前與術後影像"
+  },
+  "a47ff2eccf687aa7": {
+    "engagement": 503.5,
+    "first_seen": "2026-11-29",
+    "headline": "Hugging Face 上的惡意 GGUF 模型被發現夾帶 malware，估計影響約 2400 名受害者。"
   },
   "a70cae4c16f0fdc6": {
     "engagement": 1301.5,
