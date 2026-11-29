@@ -20,6 +20,7 @@ SOURCE_ORDER = [
     ("threads", "Threads"),
     ("instagram", "IG"),
     ("hackernews", "HN"),
+    ("github_trending", "GH Trending"),
     ("github", "GitHub"),
     ("arxiv", "arXiv"),
     ("xiaohongshu", "小紅書"),
@@ -58,13 +59,22 @@ def build_user_prompt(
     *,
     source_label: str | None = None,
     max_pick: int | None = None,
+    min_pick: int = 0,
 ) -> str:
     limit = max_pick or cfg.max_items
-    scope_desc = (
-        f"本批次為單一來源【{source_label}】，請從以下 {len(items)} 筆原始資料中挑出最值得看的前 {limit} 則（過濾廣告與非 AI 雜訊，不足 {limit} 則不要硬湊）。"
-        if source_label
-        else f"請從以下 {len(items)} 筆原始社群候選資料中，合併重複事件並挑出最值得看的前 {limit} 則（不足 {limit} 則不要硬湊）。"
-    )
+    if source_label == "GH Trending" and min_pick > 0:
+        scope_desc = (
+            f"本批次為【GitHub Trending 熱榜】，請從以下 {len(items)} 筆原始開源專案中**至少挑出 {min_pick} 個**（最多 {limit} 個）最近最紅的 Repository。"
+            f"優先挑選 AI、Skill、Agent、MCP 與開源 AI 工具；若 AI 相關項目不足 {min_pick} 個，請從其餘高星爆紅開源工具補滿 {min_pick} 個，不可少於 {min_pick} 個。"
+        )
+    elif source_label:
+        scope_desc = (
+            f"本批次為單一來源【{source_label}】，請從以下 {len(items)} 筆原始資料中挑出最值得看的前 {limit} 則（過濾廣告與非 AI 雜訊，不足 {limit} 則不要硬湊）。"
+        )
+    else:
+        scope_desc = (
+            f"請從以下 {len(items)} 筆原始社群候選資料中，合併重複事件並挑出最值得看的前 {limit} 則（不足 {limit} 則不要硬湊）。"
+        )
     topics_summary = [{"id": t.id, "name": t.name, "weight": t.weight} for t in cfg.topics]
     compact_items = [
         {
@@ -171,10 +181,75 @@ def compute_final_ranking(payload: dict[str, Any], cfg: DigestConfig) -> dict[st
     payload["items"] = _rank_item_list(list(payload.get("items", [])), cfg, cfg.max_items)
     for sec in payload.get("sections", []):
         if isinstance(sec, dict):
-            sec["items"] = _rank_item_list(
-                list(sec.get("items", [])), cfg, cfg.per_source_max_items
+            sec_limit = (
+                cfg.github_trending_max_items
+                if sec.get("source") == "github_trending"
+                else cfg.per_source_max_items
             )
+            sec["items"] = _rank_item_list(list(sec.get("items", [])), cfg, sec_limit)
     return payload
+
+
+def _backfill_github_trending(
+    sec_items: list[dict[str, Any]],
+    batch: list[RawItem],
+    min_items: int,
+    today: str,
+) -> list[dict[str, Any]]:
+    """Guarantee at least `min_items` GitHub Trending repos when enough raw candidates exist."""
+    target = min(min_items, len(batch))
+    if len(sec_items) >= target:
+        return sec_items
+    used_ids = {str(it.get("id", "")) for it in sec_items}
+    used_urls = {str(it.get("primary_url", "")) for it in sec_items}
+    out = list(sec_items)
+    for cand in batch:
+        if len(out) >= target:
+            break
+        if cand.id in used_ids or cand.url in used_urls:
+            continue
+        eng = cand.engagement_raw or {}
+        stars_period = int(eng.get("stars_period") or 0)
+        total_stars = int(eng.get("stars") or 0)
+        lang = str(eng.get("language") or "開源專案")
+        win_lbl = "今日" if eng.get("window") == "daily" else "本週"
+        repo_name = cand.url.removeprefix("https://github.com/")
+        short_repo = repo_name.split("/")[-1][:10]
+        desc = cand.summary.strip() or f"{repo_name} 登上 GitHub {win_lbl}熱門榜"
+        out.append(
+            {
+                "id": cand.id,
+                "short_tag": short_repo,
+                "topic_id": cand.topic_id,
+                "topic_name": cand.topic_name,
+                "published_at_display": cand.published_at or today,
+                "importance_score": 76 if eng.get("ai_related") else 64,
+                "popularity_score": round(cand.popularity_norm or 72),
+                "rank_reason_zh": f"GitHub {win_lbl}熱榜 +{stars_period:,} 星（{lang}）",
+                "headline_zh": f"{repo_name}（+{stars_period:,}★）：{desc[:42]}",
+                "community_consensus_zh": f"GitHub {win_lbl}新增 {stars_period:,} 星、累計 {total_stars:,} 星，屬於目前開發者高關注專案。",
+                "sentiment_tag": "mostly_positive",
+                "sources": [
+                    {
+                        "platform": "github_trending",
+                        "label": f"{win_lbl} +{stars_period:,}★ · 總計 {total_stars:,}★",
+                        "published_at": cand.published_at or today,
+                        "url": cand.url,
+                    }
+                ],
+                "primary_url": cand.url,
+                "wait_what": {
+                    "premise_zh": f"{repo_name} 使用 {lang} 開發，今日登上 GitHub Trending 熱榜。",
+                    "why_it_matters_to_you_zh": "可視為近期開源社群實際在星標追捧的工具或 Skill 參考。",
+                    "glossary_notes": [],
+                },
+                "community_voices": [],
+                "source_section": "github_trending",
+            }
+        )
+        used_ids.add(cand.id)
+        used_urls.add(cand.url)
+    return out
 
 
 def assemble_overview_from_sections(
@@ -277,19 +352,25 @@ def synthesize_digest(
 
     def _run_one(skey: str) -> tuple[str, dict[str, Any], str, str, int]:
         label = SOURCE_LABELS.get(skey, skey.upper())
-        batch = grouped[skey][:10]
+        batch = grouped[skey][:12]
+        sec_max = cfg.github_trending_max_items if skey == "github_trending" else cfg.per_source_max_items
+        sec_min = cfg.github_trending_min_items if skey == "github_trending" else 0
         prompt = build_user_prompt(
             batch,
             cfg,
             today,
             source_label=label,
-            max_pick=cfg.per_source_max_items,
+            max_pick=sec_max,
+            min_pick=sec_min,
         )
         resp = client.complete(SYSTEM_PROMPT, prompt, expect_json=True)
         if not isinstance(resp.parsed_json, dict):
             raise ValueError(f"Non-object JSON for source {skey}")
         raw_sec = resp.parsed_json
-        sec_items = _rank_item_list(list(raw_sec.get("items", [])), cfg, cfg.per_source_max_items)
+        raw_items = list(raw_sec.get("items", []))
+        if skey == "github_trending":
+            raw_items = _backfill_github_trending(raw_items, batch, cfg.github_trending_min_items, today)
+        sec_items = _rank_item_list(raw_items, cfg, max(sec_max, sec_min))
         for it in sec_items:
             it["source_section"] = skey
         sec_obj = {

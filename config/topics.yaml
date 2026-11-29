@@ -6,6 +6,8 @@ site:
   site_url: "https://leehucheng.github.io/daily-ai-digest/"
   max_items: 8
   per_source_max_items: 5
+  github_trending_min_items: 5
+  github_trending_max_items: 6
   lookback_days: 2
   social_max_age_days: 7
   dedup_window_days: 14
@@ -30,7 +32,8 @@ ranking:
 sources:
   reddit: true           # 免費免 key（有 SCRAPECREATORS_API_KEY 自動補抓）
   hackernews: true       # 免費免 key
-  github: true           # 免費免 key
+  github_trending: true  # 免費免 key（每日至少 5 個 GitHub Trending，AI/Skill/工具優先）
+  github: true           # 免費免 key（近 14 天新建高星專案）
   arxiv: true            # 免費免 key
   x: true                # 有 APIFY_API_TOKEN 走 Apify；否則若本機有 cookie 則可選走 last30days
   instagram: true        # 有 SCRAPECREATORS_API_KEY 抓 Reels + 留言

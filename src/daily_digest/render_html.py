@@ -33,6 +33,7 @@ _PLATFORM_LABELS = {
     "x": "X",
     "instagram": "IG",
     "threads": "Threads",
+    "github_trending": "GH Trending",
     "github": "GitHub",
     "arxiv": "arXiv",
     "techmeme": "Techmeme",

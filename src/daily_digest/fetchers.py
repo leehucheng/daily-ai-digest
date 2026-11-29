@@ -141,6 +141,12 @@ def compute_engagement_value(source: str, eng: dict[str, Any]) -> float:
     if source in ("x", "instagram", "threads"):
         # Social platforms naturally have larger raw like counts; scale modestly
         val *= 0.65
+    elif source == "github_trending":
+        # Trending velocity (stars gained today/this week) matters most
+        stars_period = float(eng.get("stars_period") or 0)
+        total_stars = float(eng.get("stars") or 0)
+        ai_bonus = 1.35 if eng.get("ai_related") else 0.7
+        val = (stars_period * 4.0 + total_stars * 0.02 + 50.0) * ai_bonus
     return max(1.0, val)
 
 
@@ -353,6 +359,145 @@ def fetch_reddit_subreddits(
                 )
             )
     return items, ("ok" if ok_count > 0 else ("needs-SCRAPECREATORS_API_KEY" if not os.environ.get("SCRAPECREATORS_API_KEY") else "no-results"))
+
+
+_TRENDING_AI_RE = re.compile(
+    r"\b(ai|llm|gpt|claude|anthropic|openai|gemini|deepseek|qwen|llama|mistral|vlm|"
+    r"agent|agentic|skill|skills|mcp|rag|inference|quantiz|transformer|diffusion|"
+    r"copilot|cursor|codex|neural|model|openvino|ocr|langchain|langgraph|ollama|"
+    r"vllm|unsloth|prompt|benchmark|multimodal|coding[- ]agent|red[- ]team|autoclip)\b|"
+    r"大模型|智能體|人工智能|模型",
+    re.I,
+)
+
+
+def parse_github_trending_html(
+    html_text: str,
+    *,
+    since: str = "daily",
+    topic_id: str = "agents",
+    topic_name: str = "AI Agents & Coding Tools",
+    published_date: str | None = None,
+) -> list[RawItem]:
+    """Parse github.com/trending HTML into RawItem entries with AI-relevance tagging."""
+    from html import unescape
+
+    today_str = published_date or datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
+    articles = re.findall(r'<article class="Box-row"[\s\S]*?</article>', html_text)
+    items: list[RawItem] = []
+
+    for rank_idx, art in enumerate(articles, start=1):
+        repo_m = re.search(r'<h2[^>]*>[\s\S]*?<a[^>]+href="/([^"]+)"', art)
+        if not repo_m:
+            continue
+        full_name = repo_m.group(1).strip().strip("/")
+        if not full_name or "/" not in full_name:
+            continue
+        html_url = f"https://github.com/{full_name}"
+
+        desc_m = re.search(r'<p class="col-9[^"]*"[^>]*>([\s\S]*?)</p>', art)
+        desc = (
+            unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", desc_m.group(1))).strip())
+            if desc_m
+            else ""
+        )
+        lang_m = re.search(r'itemprop="programmingLanguage"[^>]*>([^<]+)<', art)
+        lang = unescape(lang_m.group(1).strip()) if lang_m else ""
+
+        period_m = re.search(r"([\d,]+)\s+stars\s+(?:today|this week|this month)", art)
+        stars_period = int(period_m.group(1).replace(",", "")) if period_m else 0
+
+        total_m = re.search(r'href="/[^/]+/[^/]+/stargazers"[^>]*>[\s\S]*?</svg>\s*([\d,]+)', art)
+        total_stars = int(total_m.group(1).replace(",", "")) if total_m else 0
+
+        forks_m = re.search(r'href="/[^/]+/[^/]+/forks"[^>]*>[\s\S]*?</svg>\s*([\d,]+)', art)
+        forks = int(forks_m.group(1).replace(",", "")) if forks_m else 0
+
+        ai_related = bool(_TRENDING_AI_RE.search(f"{full_name} {desc}"))
+        period_tag = "今日" if since == "daily" else "本週"
+        eng = {
+            "stars_period": stars_period,
+            "stars": total_stars,
+            "forks": forks,
+            "language": lang,
+            "window": since,
+            "trending_rank": rank_idx,
+            "ai_related": ai_related,
+        }
+        title = f"GitHub Trending ({period_tag} +{stars_period:,}★): {full_name}"
+        if desc:
+            title += f" — {desc[:85]}"
+        items.append(
+            RawItem(
+                id=_canonical_fingerprint(f"trending:{full_name}", html_url),
+                title=title,
+                url=html_url,
+                source="github_trending",
+                topic_id=topic_id,
+                topic_name=topic_name,
+                published_at=today_str,
+                summary=desc[:450] or f"GitHub {period_tag}熱門榜 #{rank_idx}（{lang or '開源專案'}）",
+                engagement_score=compute_engagement_value("github_trending", eng),
+                engagement_raw=eng,
+                discussion_url=html_url,
+            )
+        )
+    return items
+
+
+def fetch_github_trending(cfg: DigestConfig, *, timeout: int = 15) -> tuple[list[RawItem], str]:
+    """Fetch GitHub Trending daily (plus weekly backfill), prioritizing AI/Skill/Agent repos."""
+    if not cfg.sources.get("github_trending", True):
+        return [], "disabled"
+
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
+        ),
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    default_tid = cfg.topics[0].id if cfg.topics else "agents"
+    default_tname = cfg.topics[0].name if cfg.topics else "AI Agents & Coding Tools"
+
+    all_parsed: list[RawItem] = []
+    seen_urls: set[str] = set()
+
+    for since in ("daily", "weekly"):
+        url = f"https://github.com/trending?since={since}"
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
+                html_text = resp.read().decode("utf-8", errors="replace")
+        except Exception:
+            continue
+        parsed = parse_github_trending_html(
+            html_text,
+            since=since,
+            topic_id=default_tid,
+            topic_name=default_tname,
+        )
+        for it in parsed:
+            if it.url not in seen_urls:
+                seen_urls.add(it.url)
+                all_parsed.append(it)
+        ai_count = sum(1 for it in all_parsed if it.engagement_raw.get("ai_related"))
+        if since == "daily" and ai_count >= max(cfg.github_trending_min_items + 3, 8):
+            break
+
+    if not all_parsed:
+        return [], "error"
+
+    # Sort AI-related daily items first, then other AI-related, then non-AI backfill
+    all_parsed.sort(
+        key=lambda it: (
+            1 if it.engagement_raw.get("ai_related") else 0,
+            1 if it.engagement_raw.get("window") == "daily" else 0,
+            it.engagement_score,
+        ),
+        reverse=True,
+    )
+    return all_parsed[:15], "ok"
 
 
 def fetch_github_ai_repos(cfg: DigestConfig, *, timeout: int = 15) -> tuple[list[RawItem], str]:
@@ -996,6 +1141,10 @@ def collect_all_sources(
         if reddit_st == "ok" or source_status.get("reddit") != "ok":
             source_status["reddit"] = reddit_st
 
+    gh_trend_items, gh_trend_st = fetch_github_trending(cfg)
+    all_items.extend(gh_trend_items)
+    source_status["github_trending"] = gh_trend_st
+
     gh_items, gh_st = fetch_github_ai_repos(cfg)
     all_items.extend(gh_items)
     if gh_st == "ok" or "github" not in source_status:
@@ -1018,7 +1167,21 @@ def collect_all_sources(
     seen = load_seen_store(seen_path) if seen_path else {}
     deduped = filter_and_deduplicate(all_items, cfg, seen)
 
-    # Keep a balanced multi-platform pool (up to 10 per platform, max 70 total) for per-source Top 5 synthesis
+    # Ensure GitHub Trending always keeps enough candidates (>= min_items + 3) even if a repo stays on the leaderboard across days
+    trend_pool = [it for it in deduped if it.source == "github_trending"]
+    min_trend_pool = max(cfg.github_trending_min_items + 3, 8)
+    if len(trend_pool) < min_trend_pool and gh_trend_items:
+        have_ids = {it.id for it in trend_pool}
+        for cand in gh_trend_items:
+            if cand.id not in have_ids:
+                deduped.append(cand)
+                have_ids.add(cand.id)
+                trend_pool.append(cand)
+            if len(trend_pool) >= min_trend_pool:
+                break
+        normalize_popularity_scores(deduped)
+
+    # Keep a balanced multi-platform pool (up to 10 per platform, max 80 total)
     balanced: list[RawItem] = []
     per_source: dict[str, int] = {}
     for it in deduped:
@@ -1026,6 +1189,6 @@ def collect_all_sources(
         if cnt < 10:
             balanced.append(it)
             per_source[it.source] = cnt + 1
-        if len(balanced) >= 70:
+        if len(balanced) >= 80:
             break
     return balanced, source_status

@@ -17,10 +17,18 @@ import certifi
 from .config import DigestConfig
 
 
+def _extract_trending_items(digest: dict[str, Any]) -> list[dict[str, Any]]:
+    for sec in digest.get("sections", []):
+        if isinstance(sec, dict) and sec.get("source") == "github_trending":
+            return list(sec.get("items", []))
+    return []
+
+
 def build_ntfy_payload(digest: dict[str, Any], cfg: DigestConfig) -> tuple[str, str, str]:
     """Return (title, body, click_url) for ntfy push notification."""
     issue_date = str(digest.get("issue_date", ""))
     items = list(digest.get("items", []))
+    trending = _extract_trending_items(digest)
     title = f"{cfg.site_title} · {issue_date}（{len(items)} 則）"
     lines: list[str] = []
     for it in items[:3]:
@@ -30,6 +38,13 @@ def build_ntfy_payload(digest: dict[str, Any], cfg: DigestConfig) -> tuple[str, 
         lines.append(f"#{rank} {hl}")
         if cons:
             lines.append(f"   風向：{cons}")
+    if trending:
+        repo_tags = [
+            str(it.get("primary_url", "")).removeprefix("https://github.com/")
+            or str(it.get("short_tag", ""))
+            for it in trending[:3]
+        ]
+        lines.append(f"GH Trending ({len(trending)})：{', '.join(repo_tags)} 等")
     if len(items) > 3:
         lines.append(f"點擊看完整 {len(items)} 則互動滑卡與四象限圖")
     body = "\n".join(lines) or str(digest.get("executive_takeaway_zh", "今日特刊已更新"))
@@ -89,6 +104,7 @@ def build_gmail_html(digest: dict[str, Any], cfg: DigestConfig) -> tuple[str, st
     """Return (subject, plain_text, html_body) for editorial morning email."""
     issue_date = str(digest.get("issue_date", ""))
     items = list(digest.get("items", []))
+    trending = _extract_trending_items(digest)
     takeaway = str(digest.get("executive_takeaway_zh", ""))
     site_url = cfg.site_url.rstrip("/") + "/" if cfg.site_url else "#"
     subject = f"[{cfg.site_title}] {issue_date} — {items[0].get('short_tag', 'AI 精選') if items else '今日更新'}"
@@ -114,6 +130,29 @@ def build_gmail_html(digest: dict[str, Any], cfg: DigestConfig) -> tuple[str, st
             f'border:1px solid #EAEAEA;border-radius:6px;">社群風向：{escape(cons)}</div>'
             f"</td></tr>"
         )
+
+    trending_html = ""
+    if trending:
+        plain_lines.append(f"=== GitHub Trending（{len(trending)} 個）===")
+        t_items_html: list[str] = []
+        for idx, it in enumerate(trending[:6], start=1):
+            hl = str(it.get("headline_zh", ""))
+            url = str(it.get("primary_url", "#"))
+            plain_lines.append(f"  {idx}. {hl} ({url})")
+            t_items_html.append(
+                f'<li style="margin-bottom:8px;font-size:13.5px;line-height:1.5;">'
+                f'<a href="{escape(url, quote=True)}" style="color:#111111;font-weight:600;text-decoration:underline;">'
+                f'{escape(url.removeprefix("https://github.com/"))}</a>：{escape(hl)}</li>'
+            )
+        plain_lines.append("")
+        trending_html = (
+            f'<tr><td style="padding:16px 0 6px;">'
+            f'<div style="font-family:monospace;font-size:11px;letter-spacing:0.06em;color:#787774;margin-bottom:8px;">'
+            f'GITHUB TRENDING（今日精選 {len(trending)} 個）</div>'
+            f'<ul style="margin:0;padding-left:18px;color:#2F3437;">{"".join(t_items_html)}</ul>'
+            f"</td></tr>"
+        )
+
     plain_lines.append(f"打開手機一頁式互動特刊：{site_url}")
 
     html_body = f"""<!DOCTYPE html>
@@ -125,6 +164,7 @@ def build_gmail_html(digest: dict[str, Any], cfg: DigestConfig) -> tuple[str, st
       <p style="margin:0;font-size:14.5px;line-height:1.6;color:#2F3437;">{escape(takeaway)}</p>
     </td></tr>
     {"".join(html_rows)}
+    {trending_html}
     <tr><td style="padding-top:20px;text-align:center;">
       <a href="{escape(site_url, quote=True)}" style="display:inline-block;background:#111111;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:600;padding:11px 22px;border-radius:6px;">打開手機一頁式特刊（含四象限圖與 Wait, what?）</a>
     </td></tr>

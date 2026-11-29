@@ -56,6 +56,8 @@ class DigestConfig:
     site_url: str
     max_items: int
     per_source_max_items: int
+    github_trending_min_items: int
+    github_trending_max_items: int
     lookback_days: int
     social_max_age_days: int
     dedup_window_days: int
@@ -125,6 +127,8 @@ def load_config(
         site_url=site_url,
         max_items=int(site.get("max_items", 8)),
         per_source_max_items=int(site.get("per_source_max_items", 5)),
+        github_trending_min_items=int(site.get("github_trending_min_items", 5)),
+        github_trending_max_items=int(site.get("github_trending_max_items", 6)),
         lookback_days=int(site.get("lookback_days", 2)),
         social_max_age_days=int(site.get("social_max_age_days", 7)),
         dedup_window_days=int(site.get("dedup_window_days", 14)),

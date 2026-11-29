@@ -461,3 +461,117 @@ def test_archive_pages_can_navigate_back_and_forth_between_dates(tmp_path: Path)
     assert "./index.json" in old_html
     assert 'value="archive/2026-11-23.html"' in new_html
     assert 'data-current-date="2026-11-25"' in new_html
+
+
+def test_github_trending_parser_ai_priority_and_min5_guarantee():
+    from daily_digest.fetchers import parse_github_trending_html
+    from daily_digest.synthesizer import synthesize_digest
+
+    sample_html = """
+    <article class="Box-row">
+      <h2><a href="/acme/fast-filer">acme / fast-filer</a></h2>
+      <p class="col-9">Fast terminal file manager in Rust.</p>
+      <span itemprop="programmingLanguage">Rust</span>
+      <a href="/acme/fast-filer/stargazers"><svg></svg> 9,200</a>
+      <a href="/acme/fast-filer/forks"><svg></svg> 310</a>
+      <span>800 stars today</span>
+    </article>
+    <article class="Box-row">
+      <h2><a href="/obra/superpowers">obra / superpowers</a></h2>
+      <p class="col-9">An agentic skills framework for coding agents.</p>
+      <span itemprop="programmingLanguage">Shell</span>
+      <a href="/obra/superpowers/stargazers"><svg></svg> 329,614</a>
+      <span>825 stars today</span>
+    </article>
+    <article class="Box-row">
+      <h2><a href="/elementalsouls/Claude-BugHunter">elementalsouls / Claude-BugHunter</a></h2>
+      <p class="col-9">A Claude Code skill bundle for bug hunting.</p>
+      <span itemprop="programmingLanguage">Python</span>
+      <a href="/elementalsouls/Claude-BugHunter/stargazers"><svg></svg> 28,085</a>
+      <span>1,219 stars today</span>
+    </article>
+    <article class="Box-row">
+      <h2><a href="/HKUDS/CLI-Anything">HKUDS / CLI-Anything</a></h2>
+      <p class="col-9">Making ALL Software Agent-Native with MCP.</p>
+      <span itemprop="programmingLanguage">Python</span>
+      <a href="/HKUDS/CLI-Anything/stargazers"><svg></svg> 67,960</a>
+      <span>617 stars today</span>
+    </article>
+    <article class="Box-row">
+      <h2><a href="/jingyaogong/minimind">jingyaogong / minimind</a></h2>
+      <p class="col-9">Train your own 64M LLM from scratch in 2 hours.</p>
+      <span itemprop="programmingLanguage">Python</span>
+      <a href="/jingyaogong/minimind/stargazers"><svg></svg> 72,856</a>
+      <span>355 stars today</span>
+    </article>
+    <article class="Box-row">
+      <h2><a href="/cursor/plugins">cursor / plugins</a></h2>
+      <p class="col-9">Cursor plugin specification and official plugins.</p>
+      <span itemprop="programmingLanguage">TypeScript</span>
+      <a href="/cursor/plugins/stargazers"><svg></svg> 20,298</a>
+      <span>177 stars today</span>
+    </article>
+    """
+    parsed = parse_github_trending_html(sample_html, since="daily", published_date="2026-11-29")
+    assert len(parsed) == 6
+    by_url = {it.url: it for it in parsed}
+    assert by_url["https://github.com/obra/superpowers"].engagement_raw["ai_related"] is True
+    assert by_url["https://github.com/acme/fast-filer"].engagement_raw["ai_related"] is False
+    assert by_url["https://github.com/elementalsouls/Claude-BugHunter"].engagement_raw["stars_period"] == 1219
+
+    # Mock LLM returning only 1 item; synthesizer backfill must still guarantee >= 5 items
+    cfg = load_config()
+    llm_only_one = {
+        "issue_date": "2026-11-29",
+        "executive_takeaway_zh": "GitHub 今日熱榜聚焦 Agent Skills 與開源推論工具。",
+        "top1_diagram": {
+            "story_id": parsed[2].id,
+            "title_zh": "BugHunter Skill 熱潮",
+            "nodes": [{"step": "01", "label_zh": "Skill", "detail_zh": "85 skills", "tone": "change"}],
+        },
+        "items": [
+            {
+                "id": parsed[2].id,
+                "short_tag": "BugHunter",
+                "topic_id": "agents",
+                "topic_name": "AI Agents & Coding Tools",
+                "published_at_display": "2026-11-29",
+                "importance_score": 90,
+                "popularity_score": 92,
+                "rank_reason_zh": "單日暴漲 1,219 星",
+                "headline_zh": "Claude-BugHunter 單日新增 1,219 星，提供 85 個紅隊抓蟲 Skill。",
+                "community_consensus_zh": "GitHub 今日新增 1,219 星，受 Agent 開發者關注。",
+                "sentiment_tag": "mostly_positive",
+                "sources": [{"platform": "github_trending", "label": "今日 +1,219★", "published_at": "2026-11-29", "url": parsed[2].url}],
+                "primary_url": parsed[2].url,
+                "wait_what": {"premise_zh": "Claude Code skill 套件。", "why_it_matters_to_you_zh": "可直接參考 skill 封裝模式。", "glossary_notes": []},
+                "community_voices": [],
+            }
+        ],
+    }
+
+    fake_resp = type("Resp", (), {
+        "provider": "claude",
+        "model": "claude-haiku-5-5",
+        "text": "",
+        "parsed_json": llm_only_one,
+        "failover_log": [],
+    })()
+
+    class FakeClient:
+        def complete(self, *args, **kwargs):
+            return fake_resp
+
+    digest = synthesize_digest(parsed, cfg, {"github_trending": "ok"}, llm_client=FakeClient(), issue_date="2026-11-29")
+    gh_sec = [s for s in digest["sections"] if s["source"] == "github_trending"][0]
+    assert len(gh_sec["items"]) >= 5
+
+    html = render_digest_html(digest, cfg)
+    assert 'data-tab="github_trending"' in html
+    assert "GH Trending" in html
+
+    _, ntfy_body, _ = build_ntfy_payload(digest, cfg)
+    assert "GH Trending" in ntfy_body
+    _, gmail_plain, gmail_html = build_gmail_html(digest, cfg)
+    assert "GitHub Trending" in gmail_plain
+    assert "GITHUB TRENDING" in gmail_html
