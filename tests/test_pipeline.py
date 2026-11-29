@@ -575,3 +575,52 @@ def test_github_trending_parser_ai_priority_and_min5_guarantee():
     _, gmail_plain, gmail_html = build_gmail_html(digest, cfg)
     assert "GitHub Trending" in gmail_plain
     assert "GITHUB TRENDING" in gmail_html
+
+
+def test_scrapecreators_402_and_data_slayer_x_and_free_sources():
+    import io
+    from daily_digest.fetchers import (
+        _parse_apify_x_row,
+        fetch_scrapecreators_reddit,
+    )
+
+    cfg = load_config()
+
+    # 1. Verify ScrapeCreators 402 surfaces as out-of-credits (not silent no-results)
+    def raise_402(req, timeout=20, context=None):
+        raise urllib.error.HTTPError(req.full_url, 402, "Payment Required", {}, io.BytesIO(b"out of credits"))
+
+    with patch.dict("os.environ", {"SCRAPECREATORS_API_KEY": "dummy-sc"}):
+        with patch("urllib.request.urlopen", side_effect=raise_402):
+            items, status = fetch_scrapecreators_reddit(cfg)
+    assert items == []
+    assert status == "out-of-credits"
+
+    # 2. Verify data-slayer~twitter-search row parser
+    row = {
+        "type": "tweet",
+        "tweet_id": "2126961099807363551",
+        "screen_name": "Nexoxh",
+        "favorites": 3376,
+        "retweets": 120,
+        "replies": 93,
+        "bookmarks": 1101,
+        "created_at": "Sun Nov 29 08:46:57 +0000 2026",
+        "text": "Gemini 4 Argon vs Claude Opus 5.5 benchmark",
+    }
+    parsed_x = _parse_apify_x_row(row, cfg.topics[0])
+    assert parsed_x is not None
+    assert parsed_x.url == "https://x.com/Nexoxh/status/2126961099807363551"
+    assert parsed_x.published_at == "2026-11-29 16:46"
+    assert parsed_x.engagement_raw["likes"] == 3376
+
+    # 3. Verify degraded source warning surfaces in ntfy & Gmail plain text
+    d = compute_final_ranking(_sample_digest(), cfg)
+    d["meta"]["source_status"] = {"hackernews": "ok", "reddit": "out-of-credits", "x": "actor-limit-or-empty"}
+    _, ntfy_body, _ = build_ntfy_payload(d, cfg)
+    assert "來源警示：" in ntfy_body and "reddit=out-of-credits" in ntfy_body
+    _, gmail_plain, _ = build_gmail_html(d, cfg)
+    assert "reddit=out-of-credits" in gmail_plain
+
+    html = render_digest_html(d, cfg)
+    assert "st-warn" in html

@@ -34,6 +34,9 @@ _PLATFORM_LABELS = {
     "instagram": "IG",
     "threads": "Threads",
     "github_trending": "GH Trending",
+    "hf_papers": "HF Papers",
+    "lobsters": "Lobsters",
+    "devto": "Dev.to",
     "github": "GitHub",
     "arxiv": "arXiv",
     "techmeme": "Techmeme",
@@ -345,8 +348,14 @@ def render_digest_html(
     status_badges = []
     for src, st in sorted(source_status.items()):
         lbl = _PLATFORM_LABELS.get(src, src)
-        cls = "st-ok" if st == "ok" else "st-muted"
-        status_badges.append(f'<span class="status-tag {cls}">{escape(lbl)}: {escape(str(st))}</span>')
+        st_str = str(st)
+        if st_str == "ok":
+            cls = "st-ok"
+        elif st_str in ("out-of-credits", "auth-error", "rate-limited", "actor-limit-or-empty") or st_str.startswith(("error:", "http-")):
+            cls = "st-warn"
+        else:
+            cls = "st-muted"
+        status_badges.append(f'<span class="status-tag {cls}">{escape(lbl)}: {escape(st_str)}</span>')
 
     title_text = escape(f"{cfg.site_title} · {issue_date}")
     home_href = "../index.html" if is_archive_page else "./index.html"
@@ -926,6 +935,7 @@ def render_digest_html(
       background: var(--surface);
     }}
     .status-tag.st-ok {{ color: var(--green-fg); background: var(--green-bg); border-color: transparent; }}
+    .status-tag.st-warn {{ color: var(--red-fg); background: var(--red-bg); border-color: transparent; }}
     .status-tag.st-muted {{ color: var(--muted); }}
     .empty-state {{
       background: var(--surface);

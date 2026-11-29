@@ -738,6 +738,14 @@ def fetch_scrapecreators_reddit(
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 402:
+                return [], "out-of-credits"
+            if exc.code in (401, 403):
+                return [], "auth-error"
+            if exc.code == 429:
+                return [], "rate-limited"
+            continue
         except Exception:
             continue
 
@@ -847,6 +855,14 @@ def fetch_scrapecreators_threads(
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 402:
+                return [], "out-of-credits"
+            if exc.code in (401, 403):
+                return [], "auth-error"
+            if exc.code == 429:
+                return [], "rate-limited"
+            continue
         except Exception:
             continue
 
@@ -920,6 +936,14 @@ def fetch_scrapecreators_instagram(
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 402:
+                return [], "out-of-credits"
+            if exc.code in (401, 403):
+                return [], "auth-error"
+            if exc.code == 429:
+                return [], "rate-limited"
+            continue
         except Exception:
             continue
 
@@ -964,43 +988,13 @@ def fetch_scrapecreators_instagram(
     return items, ("ok" if items else "no-results")
 
 
-def fetch_x_via_apify(
-    cfg: DigestConfig,
-    *,
-    timeout: int = 180,
-) -> tuple[list[RawItem], str]:
-    """Fetch X/Twitter AI discussions via Apify Tweet Scraper REST API (no personal cookie needed)."""
-    if not cfg.sources.get("x", True):
+def fetch_hf_daily_papers(cfg: DigestConfig, *, timeout: int = 15) -> tuple[list[RawItem], str]:
+    """Fetch trending AI papers from Hugging Face Daily Papers (free, keyless)."""
+    if not cfg.sources.get("hf_papers", True):
         return [], "disabled"
-    token = os.environ.get("APIFY_API_TOKEN", "").strip()
-    if not token:
-        return [], "missing-APIFY_API_TOKEN"
-
-    actor = os.environ.get("APIFY_X_ACTOR", "apidojo~tweet-scraper").strip()
-    search_terms: list[str] = []
-    for topic in cfg.topics:
-        search_terms.extend(topic.x_queries or [f"{topic.query} min_faves:50"])
-    if not search_terms:
-        return [], "no-queries"
-
-    since_date = (datetime.now(timezone.utc) - timedelta(days=cfg.lookback_days)).strftime("%Y-%m-%d")
-    url = (
-        f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items"
-        f"?token={urllib.parse.quote(token)}&format=json&clean=true&limit=25"
-    )
-    payload = {
-        "searchTerms": [f"{q} since:{since_date}" for q in search_terms[:2]],
-        "maxItems": 15,
-        "sort": "Top",
-        "tweetLanguage": "en",
-    }
+    url = "https://huggingface.co/api/daily_papers?limit=10"
     try:
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
+        req = urllib.request.Request(url, headers={"User-Agent": "daily-ai-digest/0.1"})
         with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
             rows = json.loads(resp.read().decode("utf-8"))
     except Exception as exc:
@@ -1009,36 +1003,315 @@ def fetch_x_via_apify(
     if not isinstance(rows, list):
         return [], "invalid-response"
 
-    default_topic = cfg.topics[0] if cfg.topics else TopicConfig("industry", "AI", "AI")
+    default_tid = cfg.topics[1].id if len(cfg.topics) > 1 else (cfg.topics[0].id if cfg.topics else "models-edge")
+    topic_map = {t.id: t.name for t in cfg.topics}
     items: list[RawItem] = []
     for row in rows:
-        if not isinstance(row, dict) or row.get("noResults"):
+        paper = row.get("paper") or {}
+        pid = str(paper.get("id") or "").strip()
+        title = re.sub(r"\s+", " ", str(row.get("title") or paper.get("title") or "")).strip()
+        if not pid or not title:
             continue
-        text = str(row.get("full_text") or row.get("text") or "").strip()
-        tweet_url = str(row.get("url") or row.get("twitterUrl") or "").strip()
-        if not text or not tweet_url:
-            continue
-        author = (row.get("author") or {}).get("userName") or row.get("username") or "x_user"
-        likes = int(row.get("likeCount") or row.get("favorite_count") or 0)
-        retweets = int(row.get("retweetCount") or row.get("retweet_count") or 0)
-        replies = int(row.get("replyCount") or row.get("reply_count") or 0)
-        eng = {"likes": likes, "retweets": retweets, "replies": replies, "author": f"@{author}"}
+        paper_url = f"https://huggingface.co/papers/{pid}"
+        summary = str(paper.get("ai_summary") or row.get("summary") or paper.get("summary") or "").strip()
+        upvotes = int(paper.get("upvotes") or 0)
+        num_comments = int(row.get("numComments") or 0)
+        pub = format_taipei_timestamp(row.get("publishedAt") or paper.get("publishedAt"))
+        eng = {"upvotes": upvotes, "comments": num_comments, "arxiv_id": pid}
         items.append(
             RawItem(
-                id=_canonical_fingerprint(text[:80], tweet_url),
-                title=f"@{author}: {text[:110]}",
-                url=tweet_url,
-                source="x",
-                topic_id=default_topic.id,
-                topic_name=default_topic.name,
-                published_at=format_taipei_timestamp(row.get("createdAt") or row.get("created_at")),
-                summary=text[:500],
-                engagement_score=compute_engagement_value("x", eng),
+                id=_canonical_fingerprint(title, paper_url),
+                title=f"HF Paper: {title}",
+                url=paper_url,
+                source="hf_papers",
+                topic_id=default_tid,
+                topic_name=topic_map.get(default_tid, "AI Research"),
+                published_at=pub,
+                summary=re.sub(r"\s+", " ", summary)[:480],
+                engagement_score=compute_engagement_value("hf_papers", eng),
                 engagement_raw=eng,
-                discussion_url=tweet_url,
+                discussion_url=paper_url,
             )
         )
     return items, ("ok" if items else "no-results")
+
+
+def fetch_lobsters_ai(cfg: DigestConfig, *, timeout: int = 15) -> tuple[list[RawItem], str]:
+    """Fetch recent AI engineering posts + top comments from Lobste.rs (free, keyless)."""
+    if not cfg.sources.get("lobsters", True):
+        return [], "disabled"
+    url = "https://lobste.rs/t/ai.json"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "daily-ai-digest/0.1"})
+        with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
+            rows = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        return [], f"error:{type(exc).__name__}"
+
+    if not isinstance(rows, list):
+        return [], "invalid-response"
+
+    default_tid = cfg.topics[0].id if cfg.topics else "agents"
+    topic_map = {t.id: t.name for t in cfg.topics}
+    max_age = max(cfg.lookback_days + 2, 4)
+    items: list[RawItem] = []
+
+    for row in rows[:14]:
+        title = str(row.get("title") or "").strip()
+        short_id = str(row.get("short_id") or "").strip()
+        disc_url = str(row.get("comments_url") or row.get("short_id_url") or "").strip()
+        story_url = str(row.get("url") or disc_url).strip()
+        if not title or not disc_url:
+            continue
+        pub = format_taipei_timestamp(row.get("created_at"))
+        if not is_within_max_age(pub, max_age):
+            continue
+        score = int(row.get("score") or 0)
+        num_comments = int(row.get("comment_count") or 0)
+        if score < 3 and num_comments < 2:
+            continue
+
+        top_comments: list[dict[str, Any]] = []
+        if num_comments >= 4 and short_id and len(items) < 5:
+            try:
+                c_req = urllib.request.Request(
+                    f"https://lobste.rs/s/{short_id}.json",
+                    headers={"User-Agent": "daily-ai-digest/0.1"},
+                )
+                with urllib.request.urlopen(c_req, timeout=10, context=_ssl_ctx()) as c_resp:
+                    detail = json.loads(c_resp.read().decode("utf-8"))
+                cmts = sorted(
+                    [c for c in (detail.get("comments") or []) if c.get("comment_plain") and not c.get("is_deleted")],
+                    key=lambda c: int(c.get("score") or 0),
+                    reverse=True,
+                )
+                for c in cmts[:4]:
+                    top_comments.append(
+                        {
+                            "author": str(c.get("commenting_user") or "lobster"),
+                            "score": int(c.get("score") or 0),
+                            "text": re.sub(r"\s+", " ", str(c.get("comment_plain") or "")).strip()[:320],
+                            "url": str(c.get("short_id_url") or disc_url),
+                        }
+                    )
+            except Exception:
+                pass
+
+        eng = {"points": score, "comments": num_comments, "tags": row.get("tags") or []}
+        items.append(
+            RawItem(
+                id=_canonical_fingerprint(title, story_url),
+                title=title,
+                url=story_url,
+                source="lobsters",
+                topic_id=default_tid,
+                topic_name=topic_map.get(default_tid, "AI Engineering"),
+                published_at=pub,
+                summary=str(row.get("description_plain") or "")[:400],
+                engagement_score=compute_engagement_value("lobsters", eng),
+                engagement_raw=eng,
+                comments=top_comments,
+                discussion_url=disc_url,
+            )
+        )
+    return items, ("ok" if items else "no-results")
+
+
+def fetch_devto_ai(cfg: DigestConfig, *, timeout: int = 15) -> tuple[list[RawItem], str]:
+    """Fetch top recent AI engineering posts from Dev.to (free, keyless)."""
+    if not cfg.sources.get("devto", True):
+        return [], "disabled"
+    url = "https://dev.to/api/articles?tag=ai&top=3&per_page=8"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "daily-ai-digest/0.1"})
+        with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
+            rows = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        return [], f"error:{type(exc).__name__}"
+
+    if not isinstance(rows, list):
+        return [], "invalid-response"
+
+    default_tid = cfg.topics[0].id if cfg.topics else "agents"
+    topic_map = {t.id: t.name for t in cfg.topics}
+    items: list[RawItem] = []
+    for row in rows:
+        title = str(row.get("title") or "").strip()
+        art_url = str(row.get("url") or "").strip()
+        if not title or not art_url:
+            continue
+        reactions = int(row.get("positive_reactions_count") or row.get("public_reactions_count") or 0)
+        comments_cnt = int(row.get("comments_count") or 0)
+        pub = format_taipei_timestamp(row.get("published_timestamp"))
+        eng = {"likes": reactions, "comments": comments_cnt}
+        items.append(
+            RawItem(
+                id=_canonical_fingerprint(title, art_url),
+                title=title,
+                url=art_url,
+                source="devto",
+                topic_id=default_tid,
+                topic_name=topic_map.get(default_tid, "AI Dev"),
+                published_at=pub,
+                summary=str(row.get("description") or "")[:450],
+                engagement_score=compute_engagement_value("devto", eng),
+                engagement_raw=eng,
+                discussion_url=art_url,
+            )
+        )
+    return items, ("ok" if items else "no-results")
+
+
+def _parse_apify_x_row(row: dict[str, Any], default_topic: TopicConfig) -> RawItem | None:
+    """Normalize tweet rows across data-slayer~twitter-search and apidojo~tweet-scraper."""
+    if not isinstance(row, dict) or row.get("noResults"):
+        return None
+    text = str(row.get("full_text") or row.get("text") or "").strip()
+    if not text:
+        return None
+
+    user_info = row.get("user_info") if isinstance(row.get("user_info"), dict) else {}
+    author_obj = row.get("author") if isinstance(row.get("author"), dict) else {}
+    author = (
+        row.get("screen_name")
+        or user_info.get("screen_name")
+        or author_obj.get("userName")
+        or row.get("username")
+        or "x_user"
+    )
+    tweet_id = str(row.get("tweet_id") or row.get("id") or "").strip()
+    tweet_url = str(row.get("url") or row.get("twitterUrl") or "").strip()
+    if not tweet_url and tweet_id and author:
+        tweet_url = f"https://x.com/{author}/status/{tweet_id}"
+    if not tweet_url:
+        return None
+
+    likes = int(row.get("favorites") or row.get("likeCount") or row.get("favorite_count") or 0)
+    retweets = int(row.get("retweets") or row.get("retweetCount") or row.get("retweet_count") or 0)
+    replies = int(row.get("replies") or row.get("replyCount") or row.get("reply_count") or 0)
+    bookmarks = int(row.get("bookmarks") or 0)
+    eng = {
+        "likes": likes,
+        "retweets": retweets,
+        "replies": replies,
+        "bookmarks": bookmarks,
+        "author": f"@{author}",
+    }
+    return RawItem(
+        id=_canonical_fingerprint(text[:80], tweet_url),
+        title=f"@{author}: {text[:110]}",
+        url=tweet_url,
+        source="x",
+        topic_id=default_topic.id,
+        topic_name=default_topic.name,
+        published_at=format_taipei_timestamp(row.get("createdAt") or row.get("created_at")),
+        summary=text[:500],
+        engagement_score=compute_engagement_value("x", eng),
+        engagement_raw=eng,
+        discussion_url=tweet_url,
+    )
+
+
+def fetch_x_via_apify(
+    cfg: DigestConfig,
+    *,
+    timeout: int = 120,
+) -> tuple[list[RawItem], str]:
+    """Fetch X/Twitter AI discussions via Apify (defaults to data-slayer~twitter-search, no 5-run cap)."""
+    if not cfg.sources.get("x", True):
+        return [], "disabled"
+    token = os.environ.get("APIFY_API_TOKEN", "").strip()
+    if not token:
+        return [], "missing-APIFY_API_TOKEN"
+
+    actor = os.environ.get("APIFY_X_ACTOR", "data-slayer~twitter-search").strip()
+    since_date = (datetime.now(timezone.utc) - timedelta(days=cfg.lookback_days)).strftime("%Y-%m-%d")
+    default_topic = cfg.topics[0] if cfg.topics else TopicConfig("industry", "AI", "AI")
+    items: list[RawItem] = []
+    seen_urls: set[str] = set()
+    had_no_results_sentinel = False
+
+    if "data-slayer" in actor:
+        queries = [
+            f'("Claude Code" OR "AI agent" OR "MCP" OR "open source LLM") min_faves:50 since:{since_date} lang:en',
+            f'(OpenAI OR Anthropic OR Gemini OR DeepSeek) (release OR model OR benchmark) min_faves:80 since:{since_date} lang:en',
+        ]
+        url = (
+            f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items"
+            f"?token={urllib.parse.quote(token)}&format=json&clean=true&limit=12"
+        )
+        for q in queries:
+            payload = {"query": q, "section": "top", "maxPages": 1, "maxItems": 10}
+            try:
+                req = urllib.request.Request(
+                    url,
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
+                    rows = json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                if exc.code == 402:
+                    return [], "out-of-credits"
+                return [], f"http-{exc.code}"
+            except Exception as exc:
+                return items, ("ok" if items else f"error:{type(exc).__name__}")
+            if isinstance(rows, list):
+                for row in rows:
+                    if isinstance(row, dict) and row.get("noResults"):
+                        had_no_results_sentinel = True
+                        continue
+                    parsed = _parse_apify_x_row(row, default_topic)
+                    if parsed and parsed.url not in seen_urls:
+                        seen_urls.add(parsed.url)
+                        items.append(parsed)
+    else:
+        search_terms: list[str] = []
+        for topic in cfg.topics:
+            search_terms.extend(topic.x_queries or [f"{topic.query} min_faves:50"])
+        if not search_terms:
+            return [], "no-queries"
+        url = (
+            f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items"
+            f"?token={urllib.parse.quote(token)}&format=json&clean=true&limit=25"
+        )
+        payload = {
+            "searchTerms": [f"{q} since:{since_date}" for q in search_terms[:2]],
+            "maxItems": 15,
+            "sort": "Top",
+            "tweetLanguage": "en",
+        }
+        try:
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
+                rows = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 402:
+                return [], "out-of-credits"
+            return [], f"http-{exc.code}"
+        except Exception as exc:
+            return [], f"error:{type(exc).__name__}"
+        if isinstance(rows, list):
+            for row in rows:
+                if isinstance(row, dict) and row.get("noResults"):
+                    had_no_results_sentinel = True
+                    continue
+                parsed = _parse_apify_x_row(row, default_topic)
+                if parsed and parsed.url not in seen_urls:
+                    seen_urls.add(parsed.url)
+                    items.append(parsed)
+
+    if items:
+        return items, "ok"
+    if had_no_results_sentinel:
+        return [], "actor-limit-or-empty"
+    return [], "no-results"
 
 
 def load_seen_store(seen_path: Path) -> dict[str, dict[str, Any]]:
@@ -1153,6 +1426,18 @@ def collect_all_sources(
     arxiv_items, arxiv_st = fetch_arxiv_ai_papers(cfg)
     all_items.extend(arxiv_items)
     source_status["arxiv"] = arxiv_st
+
+    hf_items, hf_st = fetch_hf_daily_papers(cfg)
+    all_items.extend(hf_items)
+    source_status["hf_papers"] = hf_st
+
+    lob_items, lob_st = fetch_lobsters_ai(cfg)
+    all_items.extend(lob_items)
+    source_status["lobsters"] = lob_st
+
+    dev_items, dev_st = fetch_devto_ai(cfg)
+    all_items.extend(dev_items)
+    source_status["devto"] = dev_st
 
     x_items, x_st = fetch_x_via_apify(cfg)
     all_items.extend(x_items)

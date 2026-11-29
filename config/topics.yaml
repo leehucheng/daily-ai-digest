@@ -34,7 +34,10 @@ sources:
   hackernews: true       # 免費免 key
   github_trending: true  # 免費免 key（每日至少 5 個 GitHub Trending，AI/Skill/工具優先）
   github: true           # 免費免 key（近 14 天新建高星專案）
-  arxiv: true            # 免費免 key
+  hf_papers: true        # 免費免 key（Hugging Face 每日 AI 論文熱榜）
+  lobsters: true         # 免費免 key（Lobsters AI 工程社群討論與留言）
+  devto: true            # 免費免 key（Dev.to AI 實作文章）
+  arxiv: true            # 免費免 key（平日新論文）
   x: true                # 有 APIFY_API_TOKEN 走 Apify；否則若本機有 cookie 則可選走 last30days
   instagram: true        # 有 SCRAPECREATORS_API_KEY 抓 Reels + 留言
   threads: true          # 有 SCRAPECREATORS_API_KEY 抓 Threads

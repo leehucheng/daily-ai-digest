@@ -24,6 +24,18 @@ def _extract_trending_items(digest: dict[str, Any]) -> list[dict[str, Any]]:
     return []
 
 
+def _format_source_warnings(digest: dict[str, Any]) -> str:
+    """Summarize degraded/out-of-credits source statuses so silent failures are visible."""
+    status_map = (digest.get("meta") or {}).get("source_status") or {}
+    warn_states = ("out-of-credits", "auth-error", "rate-limited", "actor-limit-or-empty")
+    warnings = [
+        f"{k}={v}"
+        for k, v in sorted(status_map.items())
+        if v in warn_states or str(v).startswith(("error:", "http-"))
+    ]
+    return ", ".join(warnings)
+
+
 def build_ntfy_payload(digest: dict[str, Any], cfg: DigestConfig) -> tuple[str, str, str]:
     """Return (title, body, click_url) for ntfy push notification."""
     issue_date = str(digest.get("issue_date", ""))
@@ -45,6 +57,9 @@ def build_ntfy_payload(digest: dict[str, Any], cfg: DigestConfig) -> tuple[str, 
             for it in trending[:3]
         ]
         lines.append(f"GH Trending ({len(trending)})：{', '.join(repo_tags)} 等")
+    warn_text = _format_source_warnings(digest)
+    if warn_text:
+        lines.append(f"來源警示：{warn_text}")
     if len(items) > 3:
         lines.append(f"點擊看完整 {len(items)} 則互動滑卡與四象限圖")
     body = "\n".join(lines) or str(digest.get("executive_takeaway_zh", "今日特刊已更新"))
@@ -153,6 +168,9 @@ def build_gmail_html(digest: dict[str, Any], cfg: DigestConfig) -> tuple[str, st
             f"</td></tr>"
         )
 
+    warn_text = _format_source_warnings(digest)
+    if warn_text:
+        plain_lines.append(f"來源警示：{warn_text}")
     plain_lines.append(f"打開手機一頁式互動特刊：{site_url}")
 
     html_body = f"""<!DOCTYPE html>
