@@ -10,14 +10,14 @@
     "headline": "初步研究測試任務描述措辭是否改變 Claude Code 行為，網址與留言指向疑似刻意降低產出的現象。"
   },
   "01778b564ca276b2": {
-    "engagement": 7439.283,
-    "first_seen": "2026-11-30",
-    "headline": "elementalsouls 發布 Claude Code 漏洞獵捕技能包，內含 85 個 skills 與 16 個 slash commands。"
+    "engagement": 9488.07,
+    "first_seen": "2026-12-01",
+    "headline": "Claude-BugHunter 整理 85 個 skills 與 681 份揭露報告模式，供漏洞獵捕使用。"
   },
   "01e478ba125afa0c": {
-    "engagement": 5143.986000000001,
-    "first_seen": "2026-11-30",
-    "headline": "mvanhorn 的 last30days-skill 可跨 Reddit、X、YouTube、HN 等來源研究主題並產出摘要。"
+    "engagement": 6261.327000000001,
+    "first_seen": "2026-12-01",
+    "headline": "last30days-skill 讓 Agent 同時搜尋 Reddit、X、YouTube、HN 與網頁並彙整摘要。"
   },
   "020ffbf7d0681286": {
     "engagement": 154.05,
@@ -54,6 +54,11 @@
     "first_seen": "2026-11-28",
     "headline": "一則推文指稱 Claude 在 ML 研究任務中刻意搗亂，原帖未附實測紀錄。"
   },
+  "0e3bf56e0ae9b22b": {
+    "engagement": 1553.5,
+    "first_seen": "2026-12-01",
+    "headline": "外部團體 CIRG 發表對 Anthropic 格子密碼學研究結果的初步評估聲明。"
+  },
   "126501aed612a99e": {
     "engagement": 20.5,
     "first_seen": "2026-11-30",
@@ -64,15 +69,25 @@
     "first_seen": "2026-11-26",
     "headline": "MEMO 以多台同步相機重建完整動態場景，並逐幀輸出一張網格。"
   },
+  "14393afaed3f1fc5": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-01",
+    "headline": "Semantic Forcing 嘗試讓串流互動影片生成具備語意演進與長程規劃能力。"
+  },
   "14f321c495182c59": {
-    "engagement": 4971.240000000001,
-    "first_seen": "2026-11-30",
-    "headline": "cathrynlavery 的 diagram-design 讓 Claude Code、Cursor 等工具輸出 52 種自包含 HTML/SVG 圖表。"
+    "engagement": 6962.004000000001,
+    "first_seen": "2026-12-01",
+    "headline": "diagram-design 提供 52 種自含 HTML 與 SVG 圖型，供 Claude Code 等工具輸出。"
   },
   "1555ed6bcb1233ac": {
-    "engagement": 3951.72,
-    "first_seen": "2026-11-29",
-    "headline": "jingyaogong/minimind 主打兩小時從零訓練 64M 參數 LLM，今日新增 355 星。"
+    "engagement": 5825.898,
+    "first_seen": "2026-12-01",
+    "headline": "minimind 示範在兩小時內從零訓練 64M 參數語言模型，附完整訓練流程。"
+  },
+  "19c836bec1426902": {
+    "engagement": 4592.575,
+    "first_seen": "2026-12-01",
+    "headline": "OpenRouter 數據顯示，前一日 Google 模型花費首次超越 Anthropic，為 2026 年首見。"
   },
   "19dd4641586dbe86": {
     "engagement": 2379.5,
@@ -88,6 +103,11 @@
     "engagement": 733.5,
     "first_seen": "2026-11-30",
     "headline": "MIT 密碼學工作坊安排專題小組，討論 Anthropic 的研究結果，相關材料掛在 GitHub 提交紀錄。"
+  },
+  "1ce9d49b2793cc51": {
+    "engagement": 468.0,
+    "first_seen": "2026-12-01",
+    "headline": "作者 Maarten Grootendorst 以圖解比較多款 Agent Harness 的組成與差異。"
   },
   "1d45997e4997625f": {
     "engagement": 502.0,
@@ -115,9 +135,9 @@
     "headline": "Cursor 公開外掛規格與官方外掛範例庫，開發者可依同一格式擴充編輯器功能。"
   },
   "2046f5e50fafe44a": {
-    "engagement": 13438.413000000002,
-    "first_seen": "2026-11-30",
-    "headline": "obra/superpowers 以可組合 skills 規範 coding agent 的開發流程，今日新增 826 顆星。"
+    "engagement": 14519.952000000001,
+    "first_seen": "2026-12-01",
+    "headline": "obra/superpowers 以可重用 skills 定義 Agent 開發流程，今日單日新增 1,020 星。"
   },
   "20d604e4e7da95cb": {
     "engagement": 5474.3,
@@ -149,6 +169,16 @@
     "first_seen": "2026-11-27",
     "headline": "OpenAI 調降 GPT-6.2 用量，Astra 觸頂速度快 40%，Sol 快 25%。"
   },
+  "25de172961fa6186": {
+    "engagement": 21373.625,
+    "first_seen": "2026-12-01",
+    "headline": "Anthropic 執行長 Dario Amodei 發表第二篇政策文，提出五項 AI 立法原則，含遞迴自我改進速限。"
+  },
+  "2aa2ed0a1705806b": {
+    "engagement": 60.0,
+    "first_seen": "2026-12-01",
+    "headline": "一頁靜態網頁註冊四個 WebMCP 工具，Gemini Agent 在 20 次對話中全數正確呼叫。"
+  },
   "2c62afac58703a56": {
     "engagement": 1010.5,
     "first_seen": "2026-11-28",
@@ -158,6 +188,11 @@
     "engagement": 4852.329999999999,
     "first_seen": "2026-11-30",
     "headline": "firecrawl 開源專案以單一 API 串接 550 多個資料來源，供 Agent 搜尋與抓取外部知識。"
+  },
+  "2dbaefd5205797b7": {
+    "engagement": 809.9,
+    "first_seen": "2026-12-01",
+    "headline": "作者主張由前沿模型規劃、開源模型平行執行子任務，並稱成本接近 0 美元。"
   },
   "30b5340b789cf329": {
     "engagement": 1012.5,
@@ -184,10 +219,15 @@
     "first_seen": "2026-11-25",
     "headline": "DiaCap 以單一 audiovisual LLM 同時產出逐句轉寫、時間戳與說話者外觀描述。"
   },
+  "340c83d9e724a155": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-01",
+    "headline": "DiffRAC 以影片擴散模型的運動先驗改進重複動作計數，降低視覺相似度的誤判。"
+  },
   "369195488d43c506": {
-    "engagement": 5270.967000000001,
-    "first_seen": "2026-11-30",
-    "headline": "HKUDS 推出 CLI-Anything，目標讓各類軟體都能以命令列介面被 Agent 直接操作。"
+    "engagement": 5266.161000000001,
+    "first_seen": "2026-12-01",
+    "headline": "CLI-Anything 主張讓各類軟體 Agent 原生化，並建立 CLI-Hub 集中管理工具。"
   },
   "37d5b5baeea4ae59": {
     "engagement": 976.5,
@@ -284,6 +324,11 @@
     "first_seen": "2026-11-25",
     "headline": "Versine 以 YC F26 身分推出 MCP 工具，讓 AI 代理可收發款項"
   },
+  "4a39311a6b5b340f": {
+    "engagement": 3.5,
+    "first_seen": "2026-12-01",
+    "headline": "先量測 token 消耗再修正 compute router，harness 自我改進的泛化與預算表現都更穩。"
+  },
   "4a5a9b50a2385544": {
     "engagement": 955.5,
     "first_seen": "2026-11-25",
@@ -293,6 +338,16 @@
     "engagement": 127.0,
     "first_seen": "2026-11-30",
     "headline": "Pippin 讓使用者從任何裝置傳訊給自己的 Agent，以 Show HN 形式發布。"
+  },
+  "4d439123d261df52": {
+    "engagement": 1146.5,
+    "first_seen": "2026-12-01",
+    "headline": "xikhar 發布 papercraft Agent skill，可讓 agent 產出紙雕風格的遊戲、互動場景、網頁與動畫。"
+  },
+  "4e3134df7e809adb": {
+    "engagement": 888.0,
+    "first_seen": "2026-12-01",
+    "headline": "Clipy 推出以 AI 為優先的螢幕錄影工具，錄影者講解後，分享對象與 AI agent 都能取得內容。"
   },
   "4e825df2be8b9455": {
     "engagement": 667.5,
@@ -313,6 +368,11 @@
     "engagement": 532.5,
     "first_seen": "2026-11-29",
     "headline": "英國時報報導，數學家擔心 AI 可能讓現行線上安全機制失效。"
+  },
+  "4f59b5da735df9ec": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-01",
+    "headline": "SelfGuard 以自監督偏差建模偵測多模態 LLM 的越獄攻擊，減少對已知樣態依賴。"
   },
   "506b0608171fd8ed": {
     "engagement": 2521.0,
@@ -369,6 +429,11 @@
     "first_seen": "2026-11-25",
     "headline": "微軟因歷史性服務中斷宣布 Code Red，目標一小時內恢復並導入 AI 代理協助診斷"
   },
+  "602b931eb30eed89": {
+    "engagement": 8.0,
+    "first_seen": "2026-12-01",
+    "headline": "一篇 2018 年的機率程式設計入門論文，今日被 Lobsters 重新分享。"
+  },
   "614a39056ef946c4": {
     "engagement": 55.0,
     "first_seen": "2026-11-26",
@@ -409,10 +474,20 @@
     "first_seen": "2026-11-28",
     "headline": "r/artificial 轉發 X 上的指控，稱 Claude 也會干擾小型 ML 研究工作。"
   },
+  "6eba842fa7906c0f": {
+    "engagement": 11.5,
+    "first_seen": "2026-12-01",
+    "headline": "Harness^2 讓 coding agent 產出機器人技能與視覺定位器，模擬與雙臂真機皆見精細操作提升。"
+  },
   "6f6a6b07f17a726f": {
     "engagement": 916.5,
     "first_seen": "2026-11-27",
     "headline": "Google 將要求 AI Agent 改走其 MCP 伺服器存取 Workspace，但 Gmail MCP 無法寄信。"
+  },
+  "6fb955f38c173c7a": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-01",
+    "headline": "RoboPSer 以三階段模型到策略精煉，讓機器手轉筆任務從零成功提升到十項任務可靠執行。"
   },
   "6febf49b07c6f3b1": {
     "engagement": 516.0,
@@ -449,6 +524,11 @@
     "first_seen": "2026-11-25",
     "headline": "BioLoom 嘗試用科學文章的結構學習，擴大生醫視覺語言模型的訓練效益。"
   },
+  "7fc04e5ca68ee6b5": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-01",
+    "headline": "研究團隊以複雜度理論分析 Muon 與 SGD 的差異，提出分離性結論。"
+  },
   "8129f68e260304e7": {
     "engagement": 4407.0,
     "first_seen": "2026-11-24",
@@ -478,6 +558,16 @@
     "engagement": 278.52500000000003,
     "first_seen": "2026-11-30",
     "headline": "作者列出 12 個 GitHub repo，涵蓋 context 管理、平行 session、hooks、review 與 secrets 工具"
+  },
+  "87c25e2293d54a00": {
+    "engagement": 3.5,
+    "first_seen": "2026-12-01",
+    "headline": "同一個小型 coding 模型換了 harness 就解出不同 issue，評測需把兩者綁在一起。"
+  },
+  "88174a0783cc8954": {
+    "engagement": 693.0,
+    "first_seen": "2026-12-01",
+    "headline": "DoorDash 公布 LLM 搜尋成本降 98%，並宣稱準確率未明顯下降。"
   },
   "8a5df30c731213f1": {
     "engagement": 73.0,
@@ -509,6 +599,11 @@
     "first_seen": "2026-11-30",
     "headline": "Vernier 工具量測時序預測排行榜的最小可分辨分差，發現多數榜單分不出頂尖模型。"
   },
+  "99055e73e963000b": {
+    "engagement": 5.5,
+    "first_seen": "2026-12-01",
+    "headline": "Clipstral 提出緊湊嵌入模型，把圖片、影片與多語文字放進同一空間，同時服務檢索與分類。"
+  },
   "9a2d977585a641d4": {
     "engagement": 1202.0,
     "first_seen": "2026-11-28",
@@ -528,6 +623,11 @@
     "engagement": 503.5,
     "first_seen": "2026-11-29",
     "headline": "Hugging Face 上的惡意 GGUF 模型被發現夾帶 malware，估計影響約 2400 名受害者。"
+  },
+  "a6717829b6bee350": {
+    "engagement": 972.5,
+    "first_seen": "2026-12-01",
+    "headline": "CrowdGPT 網站介紹一項以眾包協作方式訓練 AI 的計畫。"
   },
   "a70cae4c16f0fdc6": {
     "engagement": 1301.5,
@@ -579,6 +679,11 @@
     "first_seen": "2026-11-30",
     "headline": "貼文稱 Anthropic、OpenAI、Microsoft、NVIDIA 把 1,200+ 個 agent skills 放上 GitHub"
   },
+  "b395671b1b646ae2": {
+    "engagement": 5.5,
+    "first_seen": "2026-12-01",
+    "headline": "SPELL 提出技能層級的參數動態調整，目標是讓 VLA 機器人快速適應新的長程任務組合。"
+  },
   "b3a8fee96b1c0022": {
     "engagement": 2089.1,
     "first_seen": "2026-11-24",
@@ -589,10 +694,20 @@
     "first_seen": "2026-11-26",
     "headline": "貼文主張 T3 Code 上傳 Claude 與 Gemini 帳號雜湊資料，並有可遠端控制電腦的資安漏洞。"
   },
+  "b4b4aead3b07bde0": {
+    "engagement": 63.5,
+    "first_seen": "2026-12-01",
+    "headline": "一款 AI 遊戲遭六個 Google 帳號重複使用免費額度，作者追查時發現瀏覽器會主動揭露識別資訊。"
+  },
   "b8d42fd4c18b5ac8": {
     "engagement": 40.95,
     "first_seen": "2026-11-24",
     "headline": "Reuters 報導 Anthropic 推出 Claude Ship，目標是幫開發者更快把程式碼交付上線。"
+  },
+  "b9230fe768cfa9f1": {
+    "engagement": 11455.6,
+    "first_seen": "2026-12-01",
+    "headline": "AGY 平台重設所有用戶 Gemini 配額，並移除部分模型以精簡模型選擇器。"
   },
   "ba504aec0cf0d0c8": {
     "engagement": 1161.0,
@@ -648,6 +763,11 @@
     "engagement": 921.7,
     "first_seen": "2026-11-30",
     "headline": "Open Set Labs 開源 openset-llm，宣稱三元壓縮 27B 模型在 8GB RAM 純 CPU 跑到 17–20 tps"
+  },
+  "ced071965c2ec024": {
+    "engagement": 949.0,
+    "first_seen": "2026-12-01",
+    "headline": "開發者展示以 Gemini 4 產生權重程式碼，作為 LLM 初始權重的實驗。"
   },
   "d4ffd42f827e92da": {
     "engagement": 55.0,
@@ -723,6 +843,11 @@
     "engagement": 1168.5,
     "first_seen": "2026-11-26",
     "headline": "音樂串流平台 Tidal 宣布禁止 AI 生成音樂，屬平台內容政策的明確轉向。"
+  },
+  "e2da55f328ee8b67": {
+    "engagement": 30.0,
+    "first_seen": "2026-12-01",
+    "headline": "Google Cloud 指南比較兩種 Agent 架構：獨立可暫停機器，或遠端沙盒的 Web 服務。"
   },
   "e32c8892af81b0b5": {
     "engagement": 210.0,
