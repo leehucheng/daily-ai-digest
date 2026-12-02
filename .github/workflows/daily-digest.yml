@@ -2,8 +2,10 @@ name: Daily AI Editorial Digest
 
 on:
   schedule:
-    # 每日台灣時間 07:30（UTC 23:30）自動執行
-    - cron: "30 23 * * *"
+    # 雲端備援排程（避開整點/半點尖峰；主觸發由 Mac launchd 每日 07:30 呼叫 workflow_dispatch）
+    # 台灣時間 08:17（UTC 00:17）與 12:43（UTC 04:43）；當日已出刊會自動跳過
+    - cron: "17 0 * * *"
+    - cron: "43 4 * * *"
   workflow_dispatch:
     inputs:
       llm_provider:
@@ -24,6 +26,11 @@ on:
         required: false
         default: false
         type: boolean
+      force_run:
+        description: "強制重跑（即使今日已出刊也覆寫更新並再推播）"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -41,15 +48,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if today's issue already published
+        id: guard
+        env:
+          FORCE_RUN: ${{ inputs.force_run }}
+          TOPIC_OVERRIDE: ${{ inputs.topic_override }}
+        run: |
+          DATE_TW=$(TZ=Asia/Taipei date +%Y-%m-%d)
+          if [ -f "docs/archive/${DATE_TW}.json" ] && [ "$FORCE_RUN" != "true" ] && [ -z "$TOPIC_OVERRIDE" ]; then
+            echo "Digest for ${DATE_TW} already exists; skipping duplicate run."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install uv
+        if: steps.guard.outputs.should_run == 'true'
         uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
 
       - name: Install Python dependencies
+        if: steps.guard.outputs.should_run == 'true'
         run: uv sync --python 3.12
 
       - name: Run daily digest pipeline (fetch, synthesize, render)
+        if: steps.guard.outputs.should_run == 'true'
         env:
           LLM_PROVIDER: ${{ inputs.llm_provider || 'auto' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -69,6 +93,7 @@ jobs:
           uv run --python 3.12 python -u -m daily_digest.cli "${ARGS[@]}"
 
       - name: Commit updated digest & seen history
+        if: steps.guard.outputs.should_run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -82,22 +107,26 @@ jobs:
           fi
 
       - name: Setup Pages
+        if: steps.guard.outputs.should_run == 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: steps.guard.outputs.should_run == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: "docs"
 
       - name: Wait for artifact index propagation
+        if: steps.guard.outputs.should_run == 'true'
         run: sleep 8
 
       - name: Deploy to GitHub Pages
         id: deployment
+        if: steps.guard.outputs.should_run == 'true'
         uses: actions/deploy-pages@v4
 
       - name: Send ntfy and Gmail notifications (post-deploy)
-        if: ${{ !inputs.skip_notify }}
+        if: steps.guard.outputs.should_run == 'true' && !inputs.skip_notify
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_SERVER: ${{ vars.NTFY_SERVER || 'https://ntfy.sh' }}

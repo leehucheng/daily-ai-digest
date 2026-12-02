@@ -413,7 +413,7 @@ def test_per_source_sections_and_overview_assembly_and_tabs():
 
 
 def test_social_recency_filter_drops_old_ig_and_threads():
-    from datetime import datetime
+    from datetime import datetime, timedelta
     from zoneinfo import ZoneInfo
 
     from daily_digest.fetchers import is_within_max_age
@@ -425,11 +425,12 @@ def test_social_recency_filter_drops_old_ig_and_threads():
     assert is_within_max_age("2026-09-30 01:14", 7, now=now) is False
 
     cfg = load_config()
+    fresh_ts = (datetime.now(ZoneInfo("Asia/Taipei")) - timedelta(days=1)).strftime("%Y-%m-%d 10:00")
     items = [
         RawItem("ig-old", "Old IG", "https://instagram.com/reel/old/", "instagram", "industry", "AI", "2026-09-30 01:14", engagement_score=500),
         RawItem("th-old", "Old Threads", "https://threads.net/post/old", "threads", "agents", "AI", "2026-10-29 23:00", engagement_score=400),
-        RawItem("ig-new", "Fresh IG", "https://instagram.com/reel/new/", "instagram", "industry", "AI", "2026-11-23 10:00", engagement_score=100),
-        RawItem("hn-new", "Fresh HN", "https://news.ycombinator.com/item?id=99", "hackernews", "agents", "AI", "2026-11-23 11:00", engagement_score=120),
+        RawItem("ig-new", "Fresh IG", "https://instagram.com/reel/new/", "instagram", "industry", "AI", fresh_ts, engagement_score=100),
+        RawItem("hn-new", "Fresh HN", "https://news.ycombinator.com/item?id=99", "hackernews", "agents", "AI", fresh_ts, engagement_score=120),
     ]
     out = filter_and_deduplicate(items, cfg, {})
     ids = [x.id for x in out]
