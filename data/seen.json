@@ -10,14 +10,14 @@
     "headline": "初步研究測試任務描述措辭是否改變 Claude Code 行為，網址與留言指向疑似刻意降低產出的現象。"
   },
   "01778b564ca276b2": {
-    "engagement": 9488.07,
-    "first_seen": "2026-12-01",
-    "headline": "Claude-BugHunter 整理 85 個 skills 與 681 份揭露報告模式，供漏洞獵捕使用。"
+    "engagement": 9504.756000000001,
+    "first_seen": "2026-12-02",
+    "headline": "elementalsouls 發布 Claude-BugHunter，為 Claude Code 提供 85 個 Skill 與 16 個 Slash 指令。"
   },
   "01e478ba125afa0c": {
-    "engagement": 6261.327000000001,
-    "first_seen": "2026-12-01",
-    "headline": "last30days-skill 讓 Agent 同時搜尋 Reddit、X、YouTube、HN 與網頁並彙整摘要。"
+    "engagement": 6291.621,
+    "first_seen": "2026-12-02",
+    "headline": "mvanhorn 的 last30days-skill 讓 Agent 跨 Reddit、X、YouTube、HN 與網頁研究任一主題並產出摘要。"
   },
   "020ffbf7d0681286": {
     "engagement": 154.05,
@@ -75,9 +75,9 @@
     "headline": "Semantic Forcing 嘗試讓串流互動影片生成具備語意演進與長程規劃能力。"
   },
   "14f321c495182c59": {
-    "engagement": 6962.004000000001,
-    "first_seen": "2026-12-01",
-    "headline": "diagram-design 提供 52 種自含 HTML 與 SVG 圖型，供 Claude Code 等工具輸出。"
+    "engagement": 7000.0470000000005,
+    "first_seen": "2026-12-02",
+    "headline": "diagram-design 為多款 AI 編程工具提供 54 種 HTML 與 SVG 編輯風格圖表設計，今日 +897★。"
   },
   "1555ed6bcb1233ac": {
     "engagement": 5825.898,
@@ -135,9 +135,9 @@
     "headline": "Cursor 公開外掛規格與官方外掛範例庫，開發者可依同一格式擴充編輯器功能。"
   },
   "2046f5e50fafe44a": {
-    "engagement": 14519.952000000001,
-    "first_seen": "2026-12-01",
-    "headline": "obra/superpowers 以可重用 skills 定義 Agent 開發流程，今日單日新增 1,020 星。"
+    "engagement": 14518.008000000002,
+    "first_seen": "2026-12-02",
+    "headline": "obra 發布 superpowers，這是一套 agent skills 框架與軟體開發方法論，今日 GitHub 熱榜第 2 名。"
   },
   "20d604e4e7da95cb": {
     "engagement": 5474.3,
@@ -159,6 +159,11 @@
     "first_seen": "2026-11-24",
     "headline": "lastbook 開源專案提供離線知識 AI，附地圖與影片，目標用於緊急求生與重建情境。"
   },
+  "2404c057e0be019a": {
+    "engagement": 7269.6,
+    "first_seen": "2026-12-02",
+    "headline": "Google 在 OpenRouter 的每日 AI 模型支出首次超越 Anthropic，為 2026 年首見的排名變化。"
+  },
   "2432913e7e4cd140": {
     "engagement": 55.0,
     "first_seen": "2026-11-30",
@@ -169,6 +174,11 @@
     "first_seen": "2026-11-27",
     "headline": "OpenAI 調降 GPT-6.2 用量，Astra 觸頂速度快 40%，Sol 快 25%。"
   },
+  "2512d0171cbdd12a": {
+    "engagement": 2.5,
+    "first_seen": "2026-12-02",
+    "headline": "OnQue 提出串流 3D 視覺定位的空間記憶方法，避開 3DGS 預先儲存語意造成的儲存與運算負擔。"
+  },
   "25de172961fa6186": {
     "engagement": 21373.625,
     "first_seen": "2026-12-01",
@@ -178,6 +188,11 @@
     "engagement": 60.0,
     "first_seen": "2026-12-01",
     "headline": "一頁靜態網頁註冊四個 WebMCP 工具，Gemini Agent 在 20 次對話中全數正確呼叫。"
+  },
+  "2b5bf8eb1f715356": {
+    "engagement": 49.0,
+    "first_seen": "2026-12-02",
+    "headline": "Sarvar Nadaf 建立一道閘門，當 AI Agent 無法證明 PR 變更正確時，系統即拒絕合併。"
   },
   "2c62afac58703a56": {
     "engagement": 1010.5,
@@ -225,9 +240,9 @@
     "headline": "DiffRAC 以影片擴散模型的運動先驗改進重複動作計數，降低視覺相似度的誤判。"
   },
   "369195488d43c506": {
-    "engagement": 5266.161000000001,
-    "first_seen": "2026-12-01",
-    "headline": "CLI-Anything 主張讓各類軟體 Agent 原生化，並建立 CLI-Hub 集中管理工具。"
+    "engagement": 5283.711,
+    "first_seen": "2026-12-02",
+    "headline": "HKUDS 推出 CLI-Anything，主張讓所有軟體都能被 Agent 原生操作，並附 CLI-Hub 目錄。"
   },
   "37d5b5baeea4ae59": {
     "engagement": 976.5,
@@ -284,6 +299,11 @@
     "first_seen": "2026-11-25",
     "headline": "OpenAI 執行長 Sam Altman 在 IG 短片談雄心型專案的規模化難題，內容為觀點而非新技術發布。"
   },
+  "40329a5dd9821475": {
+    "engagement": 2488.0,
+    "first_seen": "2026-12-02",
+    "headline": "Scott Aaronson 部落格談 Anthropic 一項密碼分析成果，論文標題已外洩。"
+  },
   "405474d2787dc2f6": {
     "engagement": 231.725,
     "first_seen": "2026-11-28",
@@ -293,6 +313,11 @@
     "engagement": 2436.5,
     "first_seen": "2026-11-23",
     "headline": "一家約 400 人的科技公司收到通知，Anthropic 方案漲約 10 倍，一週內要改用其他模型。"
+  },
+  "4201f8a5c7b0e7d0": {
+    "engagement": 14.5,
+    "first_seen": "2026-12-02",
+    "headline": "DominoPlanner 讓程式工具組成規劃，驅動凍結的影片生成模型，提升物理動態與因果一致性。"
   },
   "42792ea1ec910a69": {
     "engagement": 183.0,
@@ -494,6 +519,16 @@
     "first_seen": "2026-11-30",
     "headline": "作者提出疑問：若 AI 取代大多數工作，誰來購買商品？"
   },
+  "70afe848cbff6a51": {
+    "engagement": 6.0,
+    "first_seen": "2026-12-02",
+    "headline": "研究提出以影片評測 VLM 安全推理的基準，檢驗模型能否判斷何時停止以避免傷害人類。"
+  },
+  "75241443d2c37196": {
+    "engagement": 68.5,
+    "first_seen": "2026-12-02",
+    "headline": "作者用 10 次請求測試，證明純請求數限流擋不住 LLM 端點的成本暴增，並提出四步防護。"
+  },
   "7679c60c5d1ac888": {
     "engagement": 1302.5,
     "first_seen": "2026-11-23",
@@ -533,6 +568,11 @@
     "engagement": 4407.0,
     "first_seen": "2026-11-24",
     "headline": "rust-anything 提供逐段把應用程式改寫成 Rust 的流程，每一步都比對原程式的行為紀錄。"
+  },
+  "8240c66d18948650": {
+    "engagement": 678.0,
+    "first_seen": "2026-12-02",
+    "headline": "Linux Squashfs 提交一批修補，標題列出 AI issues 與 AI style issues。"
   },
   "82a13b62ffcbeb2a": {
     "engagement": 1098.0,
@@ -608,6 +648,21 @@
     "engagement": 1202.0,
     "first_seen": "2026-11-28",
     "headline": "nexu-io 開源 opengame，讓 Claude Code、Codex、DeepSeek 等 20 餘種編碼 Agent 協作製作 3D 與小遊戲。"
+  },
+  "9cc4b87be9507f91": {
+    "engagement": 563.875,
+    "first_seen": "2026-12-02",
+    "headline": "Anthropic 執行長 Dario Amodei 發表第二篇文章，宣布下一代模型預訓練延後至少六週，以強化安全與對齊。"
+  },
+  "9d33bd6feb27be87": {
+    "engagement": 508.0,
+    "first_seen": "2026-12-02",
+    "headline": "Belfort Labs 展示同態加密 Llama 3.1 8B 推論，速度約每秒 1.7 個 token。"
+  },
+  "a20805e4e2a8c492": {
+    "engagement": 791.5,
+    "first_seen": "2026-12-02",
+    "headline": "Requesty 文章比較 Claude 5 分鐘與 GPT 30 分鐘 prompt cache，量化閒置停頓的成本。"
   },
   "a306cf002b916499": {
     "engagement": 982.0,
@@ -754,6 +809,11 @@
     "first_seen": "2026-11-30",
     "headline": "作者公開一個月個人實驗，涉及 10B 西里爾文模型中後訓練，回應 Claude 是否破壞 ML 研究的爭論"
   },
+  "cb29021968edc5fc": {
+    "engagement": 2.5,
+    "first_seen": "2026-12-02",
+    "headline": "HandsOffBench 測試 agent 能否從頭到尾完成多步驟日常專案，結果顯示前沿模型很少完整完成。"
+  },
   "cb5419413d76121f": {
     "engagement": 3259.0,
     "first_seen": "2026-11-28",
@@ -769,6 +829,11 @@
     "first_seen": "2026-12-01",
     "headline": "開發者展示以 Gemini 4 產生權重程式碼，作為 LLM 初始權重的實驗。"
   },
+  "d17405bdf403de9a": {
+    "engagement": 21.5,
+    "first_seen": "2026-12-02",
+    "headline": "ReWorldBench 推出基準，評測 coding agent 用程式碼重建與編輯 3D 場景的能力。"
+  },
   "d4ffd42f827e92da": {
     "engagement": 55.0,
     "first_seen": "2026-11-30",
@@ -783,6 +848,11 @@
     "engagement": 664.0,
     "first_seen": "2026-11-23",
     "headline": "Alessandro Masullo 手稿的 Lean 形式化進度圖公開上線"
+  },
+  "d8c1c57edd927f6a": {
+    "engagement": 1316.0,
+    "first_seen": "2026-12-02",
+    "headline": "weli.dev 部落格表示，其帳號在年度最忙碌的一週遭 Anthropic 暫停服務。"
   },
   "d8eff3477af09ca8": {
     "engagement": 615.0,
@@ -913,5 +983,10 @@
     "engagement": 9.0,
     "first_seen": "2026-11-30",
     "headline": "研究把視覺輸入下的安全判斷拆成四種干預動作，區分已確認危害與待驗證情境，不再只有拒答。"
+  },
+  "jingyaogong-minimind-1555ed6bcb1233ac": {
+    "engagement": 100.0,
+    "first_seen": "2026-12-02",
+    "headline": "jingyaogong 開源 minimind，主張兩小時內從零訓練 64M 參數 LLM，今日 +699★。"
   }
 }
