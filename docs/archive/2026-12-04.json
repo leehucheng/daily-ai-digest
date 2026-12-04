@@ -1,0 +1,1703 @@
+{
+  "issue_date": "2026-12-04",
+  "executive_takeaway_zh": "跨 X, HN, GH Trending, HF Papers, Lobsters, Dev.to, GitHub 共 7 個來源彙整；今日焦點集中在 Agent 技能框架、讓軟體 Agent 原生化、Claude Code 400k 壓縮。",
+  "top1_diagram": {
+    "story_id": "2046f5e50fafe44a",
+    "title_zh": "Agent 技能框架的落地路徑",
+    "nodes": [
+      {
+        "step": "01 BEFORE",
+        "label_zh": "Agent 流程不穩",
+        "detail_zh": "任務拆解與驗收靠臨時提示詞，難以重複",
+        "tone": "neutral"
+      },
+      {
+        "step": "02 CHANGE",
+        "label_zh": "打包成技能與方法論",
+        "detail_zh": "以 agentic skills 框架定義開發流程與步驟",
+        "tone": "change"
+      },
+      {
+        "step": "03 IMPACT",
+        "label_zh": "單日新增 904 星",
+        "detail_zh": "累計 332,262 星，29,728 次 fork，熱度高",
+        "tone": "impact"
+      },
+      {
+        "step": "04 DEBATE",
+        "label_zh": "效益缺乏公開實測",
+        "detail_zh": "原始資料無 benchmark，效果需自行驗證",
+        "tone": "tension"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "2046f5e50fafe44a",
+      "short_tag": "Agent 技能框架",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-04",
+      "importance_score": 88,
+      "popularity_score": 98,
+      "rank_reason_zh": "累計 33 萬星，技能框架與開發方法論可直接套用",
+      "headline_zh": "obra/superpowers 以 agentic skills 框架與軟體開發方法論登上熱榜，單日新增 904 星。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，原始資料未見留言討論。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "github",
+          "label": "GitHub Trending 今日 +904★ / 累計 332,262★ / 29,728 forks",
+          "published_at": "2026-12-04",
+          "url": "https://github.com/obra/superpowers"
+        }
+      ],
+      "primary_url": "https://github.com/obra/superpowers",
+      "wait_what": {
+        "premise_zh": "此專案屬於 Agent Harness 層的延伸，把任務拆解、驗收與流程寫成可重複載入的 skill 集合。它強調的是方法論，不只是單一工具。原始資料未提供版本或實測數據。",
+        "why_it_matters_to_you_zh": "可直接參考其流程規範來改善自己的 Agent 工作流與驗收步驟。實際成效需在自己的專案中實測。",
+        "glossary_notes": []
+      },
+      "community_voices": [],
+      "composite_score": 94.8,
+      "rank": 1,
+      "source_section": "github_trending"
+    },
+    {
+      "id": "369195488d43c506",
+      "short_tag": "讓軟體 Agent 原生化",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-04",
+      "importance_score": 86,
+      "popularity_score": 89,
+      "rank_reason_zh": "目標是讓既有軟體可被 Agent 直接呼叫，潛在應用廣",
+      "headline_zh": "HKUDS 發布 CLI-Anything，主張讓所有軟體都能被 Agent 原生操作，單日新增 585 星。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，原始資料未見留言討論。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "github",
+          "label": "GitHub Trending 今日 +585★ / 累計 70,555★ / 6,615 forks",
+          "published_at": "2026-12-04",
+          "url": "https://github.com/HKUDS/CLI-Anything"
+        }
+      ],
+      "primary_url": "https://github.com/HKUDS/CLI-Anything",
+      "wait_what": {
+        "premise_zh": "許多軟體只提供圖形介面，Agent 難以穩定地直接操作。此專案的目標是把既有軟體轉成 Agent 可呼叫的命令列形式。原始資料未說明實作範圍與涵蓋的軟體數量。",
+        "why_it_matters_to_you_zh": "若實作穩定，Agent 操作本機軟體的成本會下降，可減少脆弱的 GUI 自動化腳本。實際可用度與授權條款需看 repo 內容確認。",
+        "glossary_notes": [
+          {
+            "term": "CLI-Hub",
+            "explain_zh": "集中放置各軟體命令列入口的索引站，類似工具目錄。"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 89.5,
+      "rank": 2,
+      "source_section": "github_trending"
+    },
+    {
+      "id": "6d0c05fc529cb9f6",
+      "short_tag": "Claude Code 400k 壓縮",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-02 09:26",
+      "importance_score": 85,
+      "popularity_score": 84,
+      "rank_reason_zh": "Claude Code 預設壓縮策略變動，直接影響長會話工作流。",
+      "headline_zh": "Claude Code 開始對多數 1M 模型預設 400k 自動壓縮，可用 /autocompact 1m 切回完整視窗。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；官方帳號已直接說明適用的長會話情境。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "x",
+          "label": "X @lydiahallie 3,269 likes / 108 RT / 379 replies",
+          "published_at": "2026-12-02 09:26",
+          "url": "https://x.com/lydiahallie/status/2127937350835806672"
+        }
+      ],
+      "primary_url": "https://x.com/lydiahallie/status/2127937350835806672",
+      "wait_what": {
+        "premise_zh": "Claude Code 會在上下文接近上限時壓縮舊對話，騰出空間給新輪次。此次多數 1M 模型的預設自動壓縮點改為 400k。若要保留完整 1M 視窗，可執行 /autocompact 1m，或在 /config 設定。",
+        "why_it_matters_to_you_zh": "做長時間 Agent 任務的人，會直接感受到 token 用量與壓縮時機的改變。Harness 的 Fresh-context 驗收流程，需要重新檢查壓縮後的上下文完整性。",
+        "glossary_notes": [
+          {
+            "term": "auto-compact",
+            "explain_zh": "自動壓縮，類似會議先摘要、再丟掉逐字稿原文。"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 86.7,
+      "rank": 3,
+      "source_section": "x"
+    },
+    {
+      "id": "b810e4987099c7e7",
+      "short_tag": "MiniCPM5 裝置端Agent",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-03 21:30",
+      "importance_score": 88,
+      "popularity_score": 77,
+      "rank_reason_zh": "小參數裝置端 Agent 模型，直接對應 Edge 部署需求。",
+      "headline_zh": "OpenBMB 開源 MiniCPM5-15B-A2.5B，總參數 15B、啟用 2.5B，主打裝置端 Agent。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，其裝置端表現仍待獨立實測驗證。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "x",
+          "label": "X @OpenBMB 1,158 likes / 162 RT / 154 replies",
+          "published_at": "2026-12-03 21:30",
+          "url": "https://x.com/OpenBMB/status/2128481966773452987"
+        }
+      ],
+      "primary_url": "https://x.com/OpenBMB/status/2128481966773452987",
+      "wait_what": {
+        "premise_zh": "OpenBMB 發布開源基礎模型 MiniCPM5-15B-A2.5B，定位為裝置端 Agent。模型總參數 15B，每次推論僅啟用 2.5B 參數。官方引用 Artificial Analysis Intelligence Index v5.0.2 的排名作為能力依據。",
+        "why_it_matters_to_you_zh": "對記憶體受限的裝置，2.5B 啟用量意味顯存與推論成本的壓力可能降低。適合拿來做 Edge 端 Agent 工具呼叫的初步測試，但需實測延遲與顯存佔用才能確認。",
+        "glossary_notes": [
+          {
+            "term": "Capability Density",
+            "explain_zh": "能力密度，以小參數換取接近大模型的推理能力。"
+          },
+          {
+            "term": "Active Parameters",
+            "explain_zh": "啟用參數，指每次推論實際參與計算的參數量。"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 84.7,
+      "rank": 4,
+      "source_section": "x"
+    },
+    {
+      "id": "d98472028de2b0d2",
+      "short_tag": "Rust 版無頭 Blender",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-04 05:46",
+      "importance_score": 78,
+      "popularity_score": 83,
+      "rank_reason_zh": "MCP 介面加純 Rust 小體積，Agent 工具鏈新選項。",
+      "headline_zh": "wrong-nebula 釋出 forma，以純 Rust 重寫無頭 Blender，體積約 1.2 MB，專供 AI Agent 呼叫。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；多數互動集中在星數與 fork 數上。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "github",
+          "label": "GitHub 5128 stars / 409 forks",
+          "published_at": "2026-12-04 05:46",
+          "url": "https://github.com/wrong-nebula/forma"
+        }
+      ],
+      "primary_url": "https://github.com/wrong-nebula/forma",
+      "wait_what": {
+        "premise_zh": "Blender 是常見的開源 3D 建模軟體，主要靠圖形介面操作。headless 模式可在沒有視窗的伺服器上執行，但程式本體仍然龐大。forma 用 Rust 從頭重寫這類建模核心，並附上 CLI 與 MCP server，讓 AI Agent 能直接下指令建模。",
+        "why_it_matters_to_you_zh": "若你的 Agent 需要產生或修改 3D 零件，這類小體積 CLI 與 MCP 介面可直接接入工作流。原始資料未提供延遲或記憶體實測，部署前需自行壓測。",
+        "glossary_notes": [
+          {
+            "term": "B-rep（邊界表示法）",
+            "explain_zh": "用面、邊、頂點描述實體外殼的 CAD 表示法"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 82.3,
+      "rank": 5,
+      "source_section": "github"
+    },
+    {
+      "id": "a841d25e346f7244",
+      "short_tag": "程式碼插圖勝影像模型",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-02 09:56",
+      "importance_score": 84,
+      "popularity_score": 75,
+      "rank_reason_zh": "直接影響 Agent 產出圖表的工作流，且留言有具體討論。",
+      "headline_zh": "Simon Willison 主張用程式碼產生插圖，比影像模型更便於反覆編輯與修正。",
+      "community_consensus_zh": "社群多數認同可編輯性勝過外觀精緻，但也有人指出細節仍需人工逐項校對與審查。",
+      "sentiment_tag": "mostly_positive",
+      "sources": [
+        {
+          "platform": "hackernews",
+          "label": "Hacker News 463▲ / 201則留言",
+          "published_at": "2026-12-02 09:56",
+          "url": "https://news.ycombinator.com/item?id=50724017"
+        }
+      ],
+      "primary_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "wait_what": {
+        "premise_zh": "文章比較兩種插圖做法：直接用影像模型出圖，或讓模型寫程式碼產生圖形。作者發現程式碼版本更容易修改。HN 討論的焦點是可編輯性與視覺精緻度之間的取捨。",
+        "why_it_matters_to_you_zh": "如果你的 Agent 需要產出示意圖或圖表，程式碼輸出可以進版控並逐行修改，不必每次重新生成整張圖。外觀精緻度可能較低，需要先評估用途。",
+        "glossary_notes": []
+      },
+      "community_voices": [
+        {
+          "stance": "pro",
+          "platform": "hackernews",
+          "author": "sourav_biswas",
+          "quote_zh": "可編輯性與外觀精緻之間的取捨很明確，留言者認同這個判斷。",
+          "url": "https://news.ycombinator.com/item?id=50724326"
+        },
+        {
+          "stance": "nuance",
+          "platform": "hackernews",
+          "author": "_kb",
+          "quote_zh": "類似於要模型一次生成完整二元檔，可迭代的程式碼在各領域都更有用。",
+          "url": "https://news.ycombinator.com/item?id=50724514"
+        },
+        {
+          "stance": "nuance",
+          "platform": "hackernews",
+          "author": "EdwardDiego",
+          "quote_zh": "Neon 補上提示詞缺少的長音符號，顯示語言細節仍需要人工審視。",
+          "url": "https://news.ycombinator.com/item?id=50724647"
+        }
+      ],
+      "composite_score": 81.9,
+      "rank": 6,
+      "source_section": "hackernews"
+    },
+    {
+      "id": "de23576704ff34f8",
+      "short_tag": "內部模型該不該公開",
+      "topic_id": "industry",
+      "topic_name": "AI 產業與新模型發布",
+      "published_at_display": "2026-12-03 04:28",
+      "importance_score": 80,
+      "popularity_score": 82,
+      "rank_reason_zh": "直接涉及頂尖實驗室的模型公開策略，且社群立場分歧明顯。",
+      "headline_zh": "Dwarkesh 文章討論 Anthropic 與 OpenAI 內部模型與對外版本的落差，並主張公開。",
+      "community_consensus_zh": "留言呈現兩極，有人批評 AI 圈忽略現實世界，也有人預期白領工作在一兩年內開始被自動化。",
+      "sentiment_tag": "mixed",
+      "sources": [
+        {
+          "platform": "hackernews",
+          "label": "Hacker News 852▲ / 554則留言",
+          "published_at": "2026-12-03 04:28",
+          "url": "https://news.ycombinator.com/item?id=50735572"
+        }
+      ],
+      "primary_url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+      "wait_what": {
+        "premise_zh": "文章討論實驗室內部使用的模型，與對外提供的版本之間的能力差距。作者認為這種差距應該縮小，讓外界更清楚實際能力。HN 留言多半圍繞風險與社會影響展開。",
+        "why_it_matters_to_you_zh": "如果內部模型明顯領先，你現在用的 API 模型與最強能力之間可能有落差，會影響選型與成本預估。實際公開與否目前仍是推測。",
+        "glossary_notes": [
+          {
+            "term": "Recursive self-improvement",
+            "explain_zh": "模型協助改良下一代模型，形成加速循環，像機器自己製造更好的機器。"
+          }
+        ]
+      },
+      "community_voices": [
+        {
+          "stance": "con",
+          "platform": "hackernews",
+          "author": "bluegatty",
+          "quote_zh": "認為 AI 研究者應多接觸現實世界，不應只談遞迴自我改進的風險。",
+          "url": "https://news.ycombinator.com/item?id=50736127"
+        },
+        {
+          "stance": "nuance",
+          "platform": "hackernews",
+          "author": "nemomarx",
+          "quote_zh": "預測一兩年內 AI 可能自動化部分白領工作，實驗室也可能擔心政府反應。",
+          "url": "https://news.ycombinator.com/item?id=50736138"
+        }
+      ],
+      "composite_score": 81.7,
+      "rank": 7,
+      "source_section": "hackernews"
+    },
+    {
+      "id": "76ffde88083bc3dc",
+      "short_tag": "8GB 顯卡跑 Gemma 4 Agent",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-02 23:36",
+      "importance_score": 88,
+      "popularity_score": 50,
+      "rank_reason_zh": "附 500 題實測數據，直接對應 8 GB 顯存的 Agent 選型。",
+      "headline_zh": "Gemma 4 12B 在 8 GB RTX 3050 上跑工具呼叫，500 題答對 485 題。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；留言內容未在本批資料中提供。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "devto",
+          "label": "Dev.to 24 讚 / 15 則留言",
+          "published_at": "2026-12-02 23:36",
+          "url": "https://dev.to/gde/gemma-4-as-an-agent-on-an-8-gb-gpu-e2b-e4b-or-12b-4l8"
+        }
+      ],
+      "primary_url": "https://dev.to/gde/gemma-4-as-an-agent-on-an-8-gb-gpu-e2b-e4b-or-12b-4l8",
+      "wait_what": {
+        "premise_zh": "Gemma 4 是 Google 的開放權重模型，分 E2B、E4B 與 12B 等尺寸。作者用 8 GB 顯卡跑 500 題工具呼叫測試，比較三種尺寸。E4B 需開啟 thinking 才接近 12B 的成績。",
+        "why_it_matters_to_you_zh": "8 GB 顯存能跑 12B 工具呼叫 Agent，會影響本地部署的模型選擇。E4B 開 thinking 雖可提高準確率，但耗時約 2.19 倍，需要在準確率與延遲間取捨。",
+        "glossary_notes": [
+          {
+            "term": "drafter",
+            "explain_zh": "像推測解碼的草稿模型，先快速猜，再由大模型驗證。"
+          },
+          {
+            "term": "thinking 模式",
+            "explain_zh": "像先在草稿紙上推算再作答，準確率上升但回應變慢。"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 72.3,
+      "rank": 8,
+      "source_section": "devto"
+    }
+  ],
+  "sections": [
+    {
+      "source": "x",
+      "label": "X",
+      "takeaway_zh": "小參數裝置端 Agent 模型與 Claude Code 上下文壓縮，是今日兩個實用訊號。",
+      "top_diagram": {
+        "story_id": "b810e4987099c7e7",
+        "title_zh": "MiniCPM5 裝置端 Agent 架構重點",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "大模型吃記憶體",
+            "detail_zh": "總參數大，裝置記憶體與算力容易吃緊",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "僅啟用 2.5B 參數",
+            "detail_zh": "總量 15B，單次推論只動用 2.5B",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "同級排名領先",
+            "detail_zh": "官方稱 20B 以下模型 AA 指數排名第一",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "數據來自官方",
+            "detail_zh": "排名與實測條件仍待獨立驗證",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "6d0c05fc529cb9f6",
+          "short_tag": "Claude Code 400k 壓縮",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-02 09:26",
+          "importance_score": 85,
+          "popularity_score": 84,
+          "rank_reason_zh": "Claude Code 預設壓縮策略變動，直接影響長會話工作流。",
+          "headline_zh": "Claude Code 開始對多數 1M 模型預設 400k 自動壓縮，可用 /autocompact 1m 切回完整視窗。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；官方帳號已直接說明適用的長會話情境。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "x",
+              "label": "X @lydiahallie 3,269 likes / 108 RT / 379 replies",
+              "published_at": "2026-12-02 09:26",
+              "url": "https://x.com/lydiahallie/status/2127937350835806672"
+            }
+          ],
+          "primary_url": "https://x.com/lydiahallie/status/2127937350835806672",
+          "wait_what": {
+            "premise_zh": "Claude Code 會在上下文接近上限時壓縮舊對話，騰出空間給新輪次。此次多數 1M 模型的預設自動壓縮點改為 400k。若要保留完整 1M 視窗，可執行 /autocompact 1m，或在 /config 設定。",
+            "why_it_matters_to_you_zh": "做長時間 Agent 任務的人，會直接感受到 token 用量與壓縮時機的改變。Harness 的 Fresh-context 驗收流程，需要重新檢查壓縮後的上下文完整性。",
+            "glossary_notes": [
+              {
+                "term": "auto-compact",
+                "explain_zh": "自動壓縮，類似會議先摘要、再丟掉逐字稿原文。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 86.7,
+          "rank": 1,
+          "source_section": "x"
+        },
+        {
+          "id": "b810e4987099c7e7",
+          "short_tag": "MiniCPM5 裝置端Agent",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-03 21:30",
+          "importance_score": 88,
+          "popularity_score": 77,
+          "rank_reason_zh": "小參數裝置端 Agent 模型，直接對應 Edge 部署需求。",
+          "headline_zh": "OpenBMB 開源 MiniCPM5-15B-A2.5B，總參數 15B、啟用 2.5B，主打裝置端 Agent。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，其裝置端表現仍待獨立實測驗證。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "x",
+              "label": "X @OpenBMB 1,158 likes / 162 RT / 154 replies",
+              "published_at": "2026-12-03 21:30",
+              "url": "https://x.com/OpenBMB/status/2128481966773452987"
+            }
+          ],
+          "primary_url": "https://x.com/OpenBMB/status/2128481966773452987",
+          "wait_what": {
+            "premise_zh": "OpenBMB 發布開源基礎模型 MiniCPM5-15B-A2.5B，定位為裝置端 Agent。模型總參數 15B，每次推論僅啟用 2.5B 參數。官方引用 Artificial Analysis Intelligence Index v5.0.2 的排名作為能力依據。",
+            "why_it_matters_to_you_zh": "對記憶體受限的裝置，2.5B 啟用量意味顯存與推論成本的壓力可能降低。適合拿來做 Edge 端 Agent 工具呼叫的初步測試，但需實測延遲與顯存佔用才能確認。",
+            "glossary_notes": [
+              {
+                "term": "Capability Density",
+                "explain_zh": "能力密度，以小參數換取接近大模型的推理能力。"
+              },
+              {
+                "term": "Active Parameters",
+                "explain_zh": "啟用參數，指每次推論實際參與計算的參數量。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 84.7,
+          "rank": 2,
+          "source_section": "x"
+        },
+        {
+          "id": "d1a7d9add4392ca0",
+          "short_tag": "Anthropic Agent 八模式",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-03 07:06",
+          "importance_score": 74,
+          "popularity_score": 81,
+          "rank_reason_zh": "Agent 設計原則可轉為 Harness 檢查表，但成本數據未驗證。",
+          "headline_zh": "據 X 轉述，Anthropic 發布 8 頁 Agent 設計藍圖，列出 8 種模式與對應提示詞範例。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；貼文提到的 token 成本下降數據未附佐證。",
+          "sentiment_tag": "mixed",
+          "sources": [
+            {
+              "platform": "x",
+              "label": "X @hanakoxbt 2,478 likes / 302 RT / 68 replies",
+              "published_at": "2026-12-03 07:06",
+              "url": "https://x.com/hanakoxbt/status/2128264504743997575"
+            }
+          ],
+          "primary_url": "https://x.com/hanakoxbt/status/2128264504743997575",
+          "wait_what": {
+            "premise_zh": "原始貼文描述 Anthropic 的 8 頁 Agent 藍圖，每頁一種模式，包含流程圖、適用時機與可測試的提示詞。核心原則是先用單一 Agent 加單一迴圈，只有單次呼叫明確失敗時才加結構。",
+            "why_it_matters_to_you_zh": "這類原則可直接轉成 Agent Harness 設計的檢查表。貼文宣稱的 token 成本下降沒有附數據，採用前需要自己量測。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 79.1,
+          "rank": 3,
+          "source_section": "x"
+        },
+        {
+          "id": "094e1d4f97df219f",
+          "short_tag": "MiniMax M4 蒸餾爭議",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-04 03:00",
+          "importance_score": 70,
+          "popularity_score": 68,
+          "rank_reason_zh": "新模型發布，但蒸餾指控僅有個人測試，需保留判斷。",
+          "headline_zh": "MiniMax 釋出 M4，X 作者以個人測試主張其蒸餾自 Claude Fable 5.1 與 Opus 5.5。",
+          "community_consensus_zh": "社群有 151 則回覆，但本次原始資料未附留言內容，無法判定正反立場。",
+          "sentiment_tag": "mixed",
+          "sources": [
+            {
+              "platform": "x",
+              "label": "X @Da7_Tech 317 likes / 25 RT / 151 replies",
+              "published_at": "2026-12-04 03:00",
+              "url": "https://x.com/Da7_Tech/status/2128564987342012631"
+            }
+          ],
+          "primary_url": "https://x.com/Da7_Tech/status/2128564987342012631",
+          "wait_what": {
+            "premise_zh": "MiniMax 今日釋出 M4 模型。作者沿用先前對 GLM-5.4 的測試方法，宣稱 M4 的輸出與 Claude 系列高度相近，並主張其為蒸餾來源。蒸餾是讓小模型模仿大模型輸出的訓練方式，來源歸屬常是爭議點。",
+            "why_it_matters_to_you_zh": "若要評估 M4 作為推論或 Agent 後端，需先確認授權條款與模型來源。來源爭議會影響商用風險評估，單靠貼文中的測試不足以下結論。",
+            "glossary_notes": [
+              {
+                "term": "Distillation",
+                "explain_zh": "蒸餾，像學生抄寫老師的解題過程，讓小模型模仿大模型。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 70.8,
+          "rank": 4,
+          "source_section": "x"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "label": "HN",
+      "takeaway_zh": "社群重視 AI 工具的可編輯與可控性，勝過單次展示的精緻結果。",
+      "top_diagram": {
+        "story_id": "a841d25e346f7244",
+        "title_zh": "程式碼生成插圖的改動流程",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "影像模型輸出點陣",
+            "detail_zh": "成品不可編輯，要改就得整張重生",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "模型改寫生成程式碼",
+            "detail_zh": "輸出可迭代的程式碼與圖形定義",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "修改快且可版本控管",
+            "detail_zh": "局部調整不必重出，差異可追蹤",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "外觀精緻度可能較弱",
+            "detail_zh": "社群指出可編輯性與精緻度需要取捨",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "a841d25e346f7244",
+          "short_tag": "程式碼插圖勝影像模型",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-02 09:56",
+          "importance_score": 84,
+          "popularity_score": 75,
+          "rank_reason_zh": "直接影響 Agent 產出圖表的工作流，且留言有具體討論。",
+          "headline_zh": "Simon Willison 主張用程式碼產生插圖，比影像模型更便於反覆編輯與修正。",
+          "community_consensus_zh": "社群多數認同可編輯性勝過外觀精緻，但也有人指出細節仍需人工逐項校對與審查。",
+          "sentiment_tag": "mostly_positive",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "Hacker News 463▲ / 201則留言",
+              "published_at": "2026-12-02 09:56",
+              "url": "https://news.ycombinator.com/item?id=50724017"
+            }
+          ],
+          "primary_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "wait_what": {
+            "premise_zh": "文章比較兩種插圖做法：直接用影像模型出圖，或讓模型寫程式碼產生圖形。作者發現程式碼版本更容易修改。HN 討論的焦點是可編輯性與視覺精緻度之間的取捨。",
+            "why_it_matters_to_you_zh": "如果你的 Agent 需要產出示意圖或圖表，程式碼輸出可以進版控並逐行修改，不必每次重新生成整張圖。外觀精緻度可能較低，需要先評估用途。",
+            "glossary_notes": []
+          },
+          "community_voices": [
+            {
+              "stance": "pro",
+              "platform": "hackernews",
+              "author": "sourav_biswas",
+              "quote_zh": "可編輯性與外觀精緻之間的取捨很明確，留言者認同這個判斷。",
+              "url": "https://news.ycombinator.com/item?id=50724326"
+            },
+            {
+              "stance": "nuance",
+              "platform": "hackernews",
+              "author": "_kb",
+              "quote_zh": "類似於要模型一次生成完整二元檔，可迭代的程式碼在各領域都更有用。",
+              "url": "https://news.ycombinator.com/item?id=50724514"
+            },
+            {
+              "stance": "nuance",
+              "platform": "hackernews",
+              "author": "EdwardDiego",
+              "quote_zh": "Neon 補上提示詞缺少的長音符號，顯示語言細節仍需要人工審視。",
+              "url": "https://news.ycombinator.com/item?id=50724647"
+            }
+          ],
+          "composite_score": 81.9,
+          "rank": 1,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "de23576704ff34f8",
+          "short_tag": "內部模型該不該公開",
+          "topic_id": "industry",
+          "topic_name": "AI 產業與新模型發布",
+          "published_at_display": "2026-12-03 04:28",
+          "importance_score": 80,
+          "popularity_score": 82,
+          "rank_reason_zh": "直接涉及頂尖實驗室的模型公開策略，且社群立場分歧明顯。",
+          "headline_zh": "Dwarkesh 文章討論 Anthropic 與 OpenAI 內部模型與對外版本的落差，並主張公開。",
+          "community_consensus_zh": "留言呈現兩極，有人批評 AI 圈忽略現實世界，也有人預期白領工作在一兩年內開始被自動化。",
+          "sentiment_tag": "mixed",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "Hacker News 852▲ / 554則留言",
+              "published_at": "2026-12-03 04:28",
+              "url": "https://news.ycombinator.com/item?id=50735572"
+            }
+          ],
+          "primary_url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+          "wait_what": {
+            "premise_zh": "文章討論實驗室內部使用的模型，與對外提供的版本之間的能力差距。作者認為這種差距應該縮小，讓外界更清楚實際能力。HN 留言多半圍繞風險與社會影響展開。",
+            "why_it_matters_to_you_zh": "如果內部模型明顯領先，你現在用的 API 模型與最強能力之間可能有落差，會影響選型與成本預估。實際公開與否目前仍是推測。",
+            "glossary_notes": [
+              {
+                "term": "Recursive self-improvement",
+                "explain_zh": "模型協助改良下一代模型，形成加速循環，像機器自己製造更好的機器。"
+              }
+            ]
+          },
+          "community_voices": [
+            {
+              "stance": "con",
+              "platform": "hackernews",
+              "author": "bluegatty",
+              "quote_zh": "認為 AI 研究者應多接觸現實世界，不應只談遞迴自我改進的風險。",
+              "url": "https://news.ycombinator.com/item?id=50736127"
+            },
+            {
+              "stance": "nuance",
+              "platform": "hackernews",
+              "author": "nemomarx",
+              "quote_zh": "預測一兩年內 AI 可能自動化部分白領工作，實驗室也可能擔心政府反應。",
+              "url": "https://news.ycombinator.com/item?id=50736138"
+            }
+          ],
+          "composite_score": 81.7,
+          "rank": 2,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "69a7a6e56b252126",
+          "short_tag": "Agent harness 需要核心層觀測",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-03 11:55",
+          "importance_score": 82,
+          "popularity_score": 69,
+          "rank_reason_zh": "直接對應 Agent 權限控管與審計，屬於實戰工程工具議題。",
+          "headline_zh": "文章主張 Agent harness 應借用 eBPF 等核心層機制，補強應用層的約束與觀測。",
+          "community_consensus_zh": "留言者認為約束問題早有經典解法，重點是設定要強型別並強制執行，另有人質疑工具選擇。",
+          "sentiment_tag": "mixed",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "Hacker News 283▲ / 82則留言",
+              "published_at": "2026-12-03 11:55",
+              "url": "https://news.ycombinator.com/item?id=50740535"
+            }
+          ],
+          "primary_url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+          "wait_what": {
+            "premise_zh": "Agent harness 負責派工、工具呼叫與 Context 管理，通常在應用層做約束。eBPF 是 Linux 核心的可程式化掛鉤機制，能在系統呼叫層級觀察與攔截程序行為。文章主張 harness 應該結合這類核心層能力。",
+            "why_it_matters_to_you_zh": "如果你的 Agent 會執行 shell 指令或寫檔，核心層觀測能補足應用層日誌的盲點，方便審計與限制權限。導入前要評估權限設定與維運複雜度。",
+            "glossary_notes": [
+              {
+                "term": "eBPF",
+                "explain_zh": "像在 Linux 核心裝入可程式化的感測器與閘門，不必改應用程式本身。"
+              }
+            ]
+          },
+          "community_voices": [
+            {
+              "stance": "con",
+              "platform": "hackernews",
+              "author": "agentdev001",
+              "quote_zh": "質疑為何要用 Claude Code 做這類工作，因為無法讀取其原始碼，難以驗證。",
+              "url": "https://news.ycombinator.com/item?id=50740809"
+            },
+            {
+              "stance": "nuance",
+              "platform": "hackernews",
+              "author": "nostrebored",
+              "quote_zh": "Harness 的問題早有古典規劃與 SMT 約束的解法，設定應強型別並強制執行。",
+              "url": "https://news.ycombinator.com/item?id=50740901"
+            }
+          ],
+          "composite_score": 78.1,
+          "rank": 3,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "488644cd2609e754",
+          "short_tag": "手工 AI 工廠恐被取代",
+          "topic_id": "industry",
+          "topic_name": "AI 產業與新模型發布",
+          "published_at_display": "2026-12-02 19:52",
+          "importance_score": 74,
+          "popularity_score": 76,
+          "rank_reason_zh": "觀點型文章，點出手工流程被通用方法取代的風險，但缺乏實測數據。",
+          "headline_zh": "文章援引 Bitter Lesson 論點，質疑手工打造的 AI 工廠式流程能否長期存活。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "Hacker News 418▲ / 297則留言",
+              "published_at": "2026-12-02 19:52",
+              "url": "https://news.ycombinator.com/item?id=50727922"
+            }
+          ],
+          "primary_url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+          "wait_what": {
+            "premise_zh": "Bitter Lesson 是 Rich Sutton 在 2019 年提出的觀點，認為長期來看，依賴算力與通用搜尋學習的方法，會勝過人工設計的領域知識。本文沿用這個論點，檢視工程團隊的 AI 工廠式架構。",
+            "why_it_matters_to_you_zh": "如果你的團隊正在堆疊大量手寫規則與流程，這篇提醒你評估哪些人工設計可能被模型能力取代。實際影響取決於任務型態。",
+            "glossary_notes": [
+              {
+                "term": "Bitter lesson",
+                "explain_zh": "與其把工時花在手寫規則，通用方法加算力通常更耐久。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 75.6,
+          "rank": 4,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "5124a3a671b1ade4",
+          "short_tag": "引擎採用 Godot 的 AI 政策",
+          "topic_id": "industry",
+          "topic_name": "AI 產業與新模型發布",
+          "published_at_display": "2026-12-02 22:48",
+          "importance_score": 70,
+          "popularity_score": 74,
+          "rank_reason_zh": "工具鏈與開源治理的政策變動，對接受外部貢獻的專案有參考價值。",
+          "headline_zh": "GameMaker 宣布沿用 Godot 的 AI 貢獻政策，希望讓引擎社群規範趨於一致。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "Hacker News 238▲ / 269則留言",
+              "published_at": "2026-12-02 22:48",
+              "url": "https://news.ycombinator.com/item?id=50729675"
+            }
+          ],
+          "primary_url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+          "wait_what": {
+            "premise_zh": "GameMaker 是遊戲開發引擎。Godot 是另一個開源遊戲引擎，已經訂出 AI 貢獻政策。GameMaker 選擇沿用該政策，目的是讓不同引擎的社群規範更一致。",
+            "why_it_matters_to_you_zh": "如果你維護開源專案或接受外部貢獻，引擎層級的 AI 政策會影響 PR 審查與授權風險。可以參考其條文來制定自家規範。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 72.5,
+          "rank": 5,
+          "source_section": "hackernews"
+        }
+      ]
+    },
+    {
+      "source": "github_trending",
+      "label": "GH Trending",
+      "takeaway_zh": "Agent 技能框架與 Claude Code 工具集同時爆紅，社群焦點從模型轉向工作流",
+      "top_diagram": {
+        "story_id": "2046f5e50fafe44a",
+        "title_zh": "Agent 技能框架的落地路徑",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "Agent 流程不穩",
+            "detail_zh": "任務拆解與驗收靠臨時提示詞，難以重複",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "打包成技能與方法論",
+            "detail_zh": "以 agentic skills 框架定義開發流程與步驟",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "單日新增 904 星",
+            "detail_zh": "累計 332,262 星，29,728 次 fork，熱度高",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "效益缺乏公開實測",
+            "detail_zh": "原始資料無 benchmark，效果需自行驗證",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "2046f5e50fafe44a",
+          "short_tag": "Agent 技能框架",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-04",
+          "importance_score": 88,
+          "popularity_score": 98,
+          "rank_reason_zh": "累計 33 萬星，技能框架與開發方法論可直接套用",
+          "headline_zh": "obra/superpowers 以 agentic skills 框架與軟體開發方法論登上熱榜，單日新增 904 星。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，原始資料未見留言討論。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +904★ / 累計 332,262★ / 29,728 forks",
+              "published_at": "2026-12-04",
+              "url": "https://github.com/obra/superpowers"
+            }
+          ],
+          "primary_url": "https://github.com/obra/superpowers",
+          "wait_what": {
+            "premise_zh": "此專案屬於 Agent Harness 層的延伸，把任務拆解、驗收與流程寫成可重複載入的 skill 集合。它強調的是方法論，不只是單一工具。原始資料未提供版本或實測數據。",
+            "why_it_matters_to_you_zh": "可直接參考其流程規範來改善自己的 Agent 工作流與驗收步驟。實際成效需在自己的專案中實測。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 94.8,
+          "rank": 1,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "369195488d43c506",
+          "short_tag": "讓軟體 Agent 原生化",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-04",
+          "importance_score": 86,
+          "popularity_score": 89,
+          "rank_reason_zh": "目標是讓既有軟體可被 Agent 直接呼叫，潛在應用廣",
+          "headline_zh": "HKUDS 發布 CLI-Anything，主張讓所有軟體都能被 Agent 原生操作，單日新增 585 星。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，原始資料未見留言討論。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +585★ / 累計 70,555★ / 6,615 forks",
+              "published_at": "2026-12-04",
+              "url": "https://github.com/HKUDS/CLI-Anything"
+            }
+          ],
+          "primary_url": "https://github.com/HKUDS/CLI-Anything",
+          "wait_what": {
+            "premise_zh": "許多軟體只提供圖形介面，Agent 難以穩定地直接操作。此專案的目標是把既有軟體轉成 Agent 可呼叫的命令列形式。原始資料未說明實作範圍與涵蓋的軟體數量。",
+            "why_it_matters_to_you_zh": "若實作穩定，Agent 操作本機軟體的成本會下降，可減少脆弱的 GUI 自動化腳本。實際可用度與授權條款需看 repo 內容確認。",
+            "glossary_notes": [
+              {
+                "term": "CLI-Hub",
+                "explain_zh": "集中放置各軟體命令列入口的索引站，類似工具目錄。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 89.5,
+          "rank": 2,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "01778b564ca276b2",
+          "short_tag": "Claude Code 漏洞獵捕套件",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-04",
+          "importance_score": 78,
+          "popularity_score": 94,
+          "rank_reason_zh": "85 個安全相關 skill，弱點盤點場景實用",
+          "headline_zh": "Claude-BugHunter 收錄 85 個 Claude Code skill，主打漏洞獵捕與外部紅隊測試，單日新增 1,422 星。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，原始資料未見留言討論。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +1,422★ / 累計 34,469★ / 3,370 forks",
+              "published_at": "2026-12-04",
+              "url": "https://github.com/elementalsouls/Claude-BugHunter"
+            }
+          ],
+          "primary_url": "https://github.com/elementalsouls/Claude-BugHunter",
+          "wait_what": {
+            "premise_zh": "紅隊測試指在授權下模擬攻擊者，找出系統弱點。此 skill 包把 24 類核心漏洞與 681 則已公開報告模式整理成可重複呼叫的指令。16 個 slash command 用於快速觸發流程。",
+            "why_it_matters_to_you_zh": "安全團隊可把 Agent 當成初篩工具，加速弱點盤點。使用前必須確認測試目標已取得授權，未授權測試屬違法。",
+            "glossary_notes": [
+              {
+                "term": "Red-team",
+                "explain_zh": "受授權的攻擊模擬，像請內部人員假扮駭客測系統。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 87.3,
+          "rank": 3,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "01e478ba125afa0c",
+          "short_tag": "跨平台社群搜尋技能",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-04",
+          "importance_score": 80,
+          "popularity_score": 90,
+          "rank_reason_zh": "讓 Agent 即時搜尋社群近期討論，工作流用途明確",
+          "headline_zh": "mvanhorn 的 last30days-skill 讓 Agent 跨 Reddit、X、YouTube 等 15 個以上來源搜尋近期資訊。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，原始資料未見留言討論。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +689★ / 累計 80,230★ / 7,391 forks",
+              "published_at": "2026-12-04",
+              "url": "https://github.com/mvanhorn/last30days-skill"
+            }
+          ],
+          "primary_url": "https://github.com/mvanhorn/last30days-skill",
+          "wait_what": {
+            "premise_zh": "一般 RAG 依賴預先建好的索引與向量資料庫。此 skill 改為即時搜尋社群與平台內容，再交給 Agent 整理成摘要。原始資料未說明搜尋結果的排序與去重方式。",
+            "why_it_matters_to_you_zh": "做技術追蹤或市場研究的 Agent 可直接接上，省去自建爬蟲。各平台的 API 條款與速率限制需自行確認。",
+            "glossary_notes": [
+              {
+                "term": "Polymarket",
+                "explain_zh": "預測市場平台，用真實下注價格反映事件發生的機率。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 86.6,
+          "rank": 4,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "1555ed6bcb1233ac",
+          "short_tag": "從零訓練 64M LLM",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-04",
+          "importance_score": 80,
+          "popularity_score": 89,
+          "rank_reason_zh": "小型模型從零訓練的完整流程，適合學習與小型驗證",
+          "headline_zh": "jingyaogong 的 minimind 主打兩小時從零訓練 64M 參數 LLM，單日新增 513 星，累計 75,288 星。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，原始資料未見留言討論。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +513★ / 累計 75,288★ / 9,974 forks",
+              "published_at": "2026-12-04",
+              "url": "https://github.com/jingyaogong/minimind"
+            }
+          ],
+          "primary_url": "https://github.com/jingyaogong/minimind",
+          "wait_what": {
+            "premise_zh": "從零訓練指不載入既有權重，直接用資料與算力建出模型。64M 指約六千四百萬個參數，遠小於主流大模型。原始資料未附硬體規格與資料集細節，兩小時的前提無法驗證。",
+            "why_it_matters_to_you_zh": "可作為理解預訓練流程與成本結構的入門材料，也能用來驗證 Edge 小模型的訓練管線。實際所需算力需依自己的硬體重新評估。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 85.7,
+          "rank": 5,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "14f321c495182c59",
+          "short_tag": "自含 HTML 架構圖技能",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-04",
+          "importance_score": 72,
+          "popularity_score": 91,
+          "rank_reason_zh": "統一支援多種 Coding Agent 的圖表輸出，文件場景實用",
+          "headline_zh": "diagram-design 讓 Claude Code、Codex、Cursor 等工具產出 54 種自含 HTML 與 SVG 圖表，單日新增 759 星。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，原始資料未見留言討論。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +759★ / 累計 78,582★ / 5,463 forks",
+              "published_at": "2026-12-04",
+              "url": "https://github.com/cathrynlavery/diagram-design"
+            }
+          ],
+          "primary_url": "https://github.com/cathrynlavery/diagram-design",
+          "wait_what": {
+            "premise_zh": "Coding Agent 產生的圖表常依賴 Mermaid 等文字語法，樣式與版面控制有限。此 skill 改以自含 HTML 與 SVG 輸出，單檔即可開啟。原始資料未說明互動功能的支援程度。",
+            "why_it_matters_to_you_zh": "撰寫架構文件時，可直接產出單檔圖表，省去額外的渲染環境。若需要互動式流程圖，仍需自行驗證其能力。",
+            "glossary_notes": [
+              {
+                "term": "Mermaid",
+                "explain_zh": "用文字描述圖表的語法，類似用 Markdown 畫圖。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 82.6,
+          "rank": 6,
+          "source_section": "github_trending"
+        }
+      ]
+    },
+    {
+      "source": "hf_papers",
+      "label": "HF Papers",
+      "takeaway_zh": "手機端已能跑千億參數模型並達百萬 Token，但記憶體與儲存頻寬仍是硬限制。",
+      "top_diagram": {
+        "story_id": "caf03b4d37488516",
+        "title_zh": "端側串流跑百萬 Token 模型",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "手機放不下大模型",
+            "detail_zh": "12 GB RAM 無法整包載入 177B 權重",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "壓縮加串流讀取",
+            "detail_zh": "權重與注意力資料壓縮後依需求串流讀取",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "端側跑百萬 Token",
+            "detail_zh": "iPhone 18 Pro 上達 14.1 與 9.9 tokens/s",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "速度與資料量仍有代價",
+            "detail_zh": "壓縮後仍 69.5 GB，目前只有論文自報數據",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "042dbbda9d5941a9",
+          "short_tag": "ML研究Agent評測",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-02 03:00",
+          "importance_score": 80,
+          "popularity_score": 40,
+          "rank_reason_zh": "提出專家驗證的 Agent 評測思路，直接關係到 Agent 研究產出可信度。",
+          "headline_zh": "論文指出實證 ML 缺乏可信驗證，提出專家驗證的 Agent 評測以衡量前沿 ML 研究能力。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，僅 1 則留言且無可引用內容。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 15▲ / 1則留言",
+              "published_at": "2026-12-02 03:00",
+              "url": "https://huggingface.co/papers/2612.03329"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2612.03329",
+          "wait_what": {
+            "premise_zh": "大型語言模型在數學與理論電腦科學這類可靠驗證的領域表現很強。實證機器學習的進步難以可靠驗證，因此 LLM 尚未在此領域出現類似突破。摘要提到許多既有 benchmark 的可信度有待檢視。",
+            "why_it_matters_to_you_zh": "若你用 Agent 自動跑實驗或改模型，評測標準決定你能否相信它的結論。這篇指出驗證缺口，對判斷 Agent 研究產出的可用性有參考價值。",
+            "glossary_notes": [
+              {
+                "term": "Expert-verified evaluation",
+                "explain_zh": "請領域專家逐項確認結果，而非只看自動分數。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 63.5,
+          "rank": 1,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "caf03b4d37488516",
+          "short_tag": "手機跑177B百萬Token",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-11-30 03:00",
+          "importance_score": 90,
+          "popularity_score": 25,
+          "rank_reason_zh": "實機跑千億參數與百萬 Token，直接影響端側部署判斷。",
+          "headline_zh": "Millie 2 在 12 GB RAM 手機上串流執行 177B 模型，百萬 Token 下仍達 9.9 tokens/s。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，僅有 1 則留言且無可引用內容。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 0▲ / 1則留言",
+              "published_at": "2026-11-30 03:00",
+              "url": "https://huggingface.co/papers/2611.41874"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2611.41874",
+          "wait_what": {
+            "premise_zh": "手機記憶體通常只有數 GB 到十幾 GB，放不下百億參數以上的權重。摘要顯示這套做法會把權重與注意力資料壓縮，並以串流方式讀取。壓縮後資料仍有 69.5 GB，因此速度可能受儲存讀取頻寬限制，但原文細節未在提供資料中。",
+            "why_it_matters_to_you_zh": "對 Edge AI 部署來說，端側模型的上限被往上推，但 9.9 tokens/s 仍偏慢，較適合離線或低頻任務。對推論成本而言，儲存讀取頻寬與壓縮格式會變成主要瓶頸。",
+            "glossary_notes": [
+              {
+                "term": "Weight streaming",
+                "explain_zh": "類似串流影片，只載入當下需要的權重片段到記憶體。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 62.0,
+          "rank": 2,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "08a28fad0de9f75c",
+          "short_tag": "多Agent交接漏守規則",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-02 03:00",
+          "importance_score": 86,
+          "popularity_score": 29,
+          "rank_reason_zh": "多 Agent 拆任務後常破壞全域規則，且有預註冊實測。",
+          "headline_zh": "研究測試多 Agent 交接設計，發現各子任務都通過檢查，合併後的計畫仍可能違反整體規則。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言內容未提供可引用觀點。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 2▲ / 1則留言",
+              "published_at": "2026-12-02 03:00",
+              "url": "https://huggingface.co/papers/2612.04274"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2612.04274",
+          "wait_what": {
+            "premise_zh": "Orchestrator 會把一個請求拆給多個平行 subagent 處理。每個子任務各自通過檢查，合併後的計畫卻可能違反原本的規則。摘要的例子是使用者說延遲一週可以、包裝更動也可以，但兩者同時發生就不行。",
+            "why_it_matters_to_you_zh": "若你的 Agent 工作流靠 subagent 平行派工，單點驗收通過不代表整體正確，需要在合併層加驗證。這直接影響自動化流程的可靠度。",
+            "glossary_notes": [
+              {
+                "term": "Preregistered testing",
+                "explain_zh": "實驗前先公開定義判準與設計，避免事後挑選數據。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 61.9,
+          "rank": 3,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "d472804811276778",
+          "short_tag": "線性注意力加滑動視窗",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-11-30 03:00",
+          "importance_score": 78,
+          "popularity_score": 33,
+          "rank_reason_zh": "線性注意力架構改良，宣稱多項基準優於基線，仍需實測驗證。",
+          "headline_zh": "SWGDN 在 Gated Delta Networks 加入滑動視窗注意力，多項基準優於基線模型。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，僅 2 則留言且無可引用內容。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 3▲ / 2則留言",
+              "published_at": "2026-11-30 03:00",
+              "url": "https://huggingface.co/papers/2611.33257"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2611.33257",
+          "wait_what": {
+            "premise_zh": "標準注意力的計算與記憶體成本會隨序列變長而上升。線性注意力改用固定大小的狀態來取代完整的 KV-Cache，速度較快但記憶能力較弱。本文在 Gated Delta Networks 這類改良上加入滑動視窗注意力，以改善 key-value 學習對的建構。",
+            "why_it_matters_to_you_zh": "若你的推論服務受長上下文顯存與延遲限制，這類架構值得關注。目前只有摘要資料，沒有可直接用於部署的延遲或顯存數字。",
+            "glossary_notes": [
+              {
+                "term": "Gated Delta Networks",
+                "explain_zh": "一種線性注意力變體，用門控機制更新內部狀態。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 58.9,
+          "rank": 4,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "3836c0261d919094",
+          "short_tag": "駕駛VLM讀取雷達嗎",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-01 03:00",
+          "importance_score": 74,
+          "popularity_score": 29,
+          "rank_reason_zh": "檢驗駕駛 VLM 是否真的讀取 LiDAR 與雷達數值，而非只用到輸入。",
+          "headline_zh": "研究測試駕駛用 VLM 能否準確回報 LiDAR 與雷達測量值，單純移除輸入只能證明模型有用到它。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，僅 1 則留言且無可引用內容。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 2▲ / 1則留言",
+              "published_at": "2026-12-01 03:00",
+              "url": "https://huggingface.co/papers/2612.01612"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2612.01612",
+          "wait_what": {
+            "premise_zh": "自駕感知常讓相機、LiDAR 與雷達互補。相機在暗光或模糊時會失效，LiDAR 與雷達仍能提供距離與速度。VLM 若能正確讀出這些數值，才算真正利用了感測資訊。",
+            "why_it_matters_to_you_zh": "若你做車用或 Edge VLM 部署，只看輸入消融的結果可能高估模型的感測理解。這會影響評測設計，也影響你是否信任模型給出的距離判斷。",
+            "glossary_notes": [
+              {
+                "term": "Ablation（消融實驗）",
+                "explain_zh": "拿掉某個輸入再看結果變化，用來判斷它的影響力。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 54.8,
+          "rank": 5,
+          "source_section": "hf_papers"
+        }
+      ]
+    },
+    {
+      "source": "lobsters",
+      "label": "Lobsters",
+      "takeaway_zh": "Agent 開始接管 property-based 測試，但實測數據仍未公開。",
+      "top_diagram": {
+        "story_id": "c999b6e7ffa304f0",
+        "title_zh": "Agent 驅動的性質測試流程",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "人工寫性質與生成器",
+            "detail_zh": "工程師要手寫測試性質，覆蓋邊界條件耗時",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "Agent 自動產生測試",
+            "detail_zh": "Agent 推導性質並產生輸入，找出既有測試漏掉的案例",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "宣稱能找出遺漏 bug",
+            "detail_zh": "官方宣稱能補強測試覆蓋，文中未見量化結果",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "誤報率與成本待驗證",
+            "detail_zh": "留言區尚無實測比對，Agent 推理成本與誤報率未知",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "d8bb7396cecc912d",
+          "short_tag": "Slay the Spire AI 引擎",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-03 02:31",
+          "importance_score": 58,
+          "popularity_score": 44,
+          "rank_reason_zh": "AI 自動對戰案例，工程參考價值有限，但有可讀的社群討論。",
+          "headline_zh": "Amber Eye 是 Slay the Spire 的遊戲引擎，標題宣稱其對戰水準逼近頂尖玩家。",
+          "community_consensus_zh": "留言多為好奇與玩笑，討論者想把此法延伸到 Chrono Ark 與 M:TG 等更複雜遊戲。",
+          "sentiment_tag": "mostly_positive",
+          "sources": [
+            {
+              "platform": "lobsters",
+              "label": "Lobsters 18▲ / 4則留言",
+              "published_at": "2026-12-03 02:31",
+              "url": "https://lobste.rs/s/bi3qf0/amber_eye_slay_spire_engine_approaching"
+            }
+          ],
+          "primary_url": "https://8e9f.github.io/amber_eye/",
+          "wait_what": {
+            "premise_zh": "Slay the Spire 是回合制卡牌 roguelike，每局地圖與牌組都不同，玩家要在有限資訊下組牌並逐層戰鬥。此專案用自製引擎自動打牌，目標是接近頂尖人類玩家的水準。",
+            "why_it_matters_to_you_zh": "對推論延遲與部署成本沒有直接影響。若要參考，可借鏡其在不完整資訊下做序列決策的做法，用於其他規劃型 Agent 任務。",
+            "glossary_notes": [
+              {
+                "term": "Roguelike",
+                "explain_zh": "每次重開都隨機生成地圖與道具的遊戲類型"
+              }
+            ]
+          },
+          "community_voices": [
+            {
+              "stance": "pro",
+              "platform": "lobsters",
+              "author": "Cloudef",
+              "quote_zh": "作者方法若套用到 Chrono Ark 這類更複雜遊戲，會有值得看的成果。",
+              "url": "https://lobste.rs/c/3hqox5"
+            },
+            {
+              "stance": "con",
+              "platform": "lobsters",
+              "author": "jzb",
+              "quote_zh": "有人諷刺地質疑，連玩遊戲都要交給 LLM 代打，人類還剩什麼休閒。",
+              "url": "https://lobste.rs/c/aplf95"
+            },
+            {
+              "stance": "nuance",
+              "platform": "lobsters",
+              "author": "mdaniel",
+              "quote_zh": "TCG bot 的進展可能讓 M:TG 機器人更可行，但難題是能否調整對手強度。",
+              "url": "https://lobste.rs/c/cmwdp8"
+            }
+          ],
+          "composite_score": 53.0,
+          "rank": 1,
+          "source_section": "lobsters"
+        },
+        {
+          "id": "c999b6e7ffa304f0",
+          "short_tag": "Agent 生成性質測試",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-04 03:21",
+          "importance_score": 70,
+          "popularity_score": 28,
+          "rank_reason_zh": "直接影響測試工作流，可接進 CI 補強覆蓋，但缺實測數據。",
+          "headline_zh": "Datadog 推出 Ephyra，以 Agent 自動產生 property-based 測試，目標找出既有測試漏掉的 bug。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言區沒有實測數據可比對。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "lobsters",
+              "label": "Lobsters 4▲ / 0則留言",
+              "published_at": "2026-12-04 03:21",
+              "url": "https://lobste.rs/s/qinm2c/ephyra_new_agentic_property_based"
+            }
+          ],
+          "primary_url": "https://www.datadoghq.com/blog/ai/agentic-property-based-testing-with-ephyra/",
+          "wait_what": {
+            "premise_zh": "Property-based testing 不寫死單一輸入，而是定義程式必須成立的性質，再由工具大量產生輸入驗證。Ephyra 讓 Agent 參與產生性質或生成器，把原本需要人工設計的部分交給模型。",
+            "why_it_matters_to_you_zh": "若 Agent 能穩定產生有效性質，就能在寫功能時同步補測試，減少手寫邊界案例的時間。實際效果仍需看誤報率與每次執行的 token 成本。",
+            "glossary_notes": [
+              {
+                "term": "Property-based testing",
+                "explain_zh": "不手寫單題，而是用隨機題庫灌入大量輸入驗證規則"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 52.4,
+          "rank": 2,
+          "source_section": "lobsters"
+        }
+      ]
+    },
+    {
+      "source": "devto",
+      "label": "Dev.to",
+      "takeaway_zh": "本地 8 GB 顯卡已能用 12B 模型跑工具呼叫 Agent，準確率高於小模型。",
+      "top_diagram": {
+        "story_id": "76ffde88083bc3dc",
+        "title_zh": "8 GB 顯卡跑 Gemma 4 Agent 的選型",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "小模型工具呼叫失準",
+            "detail_zh": "E2B 在 500 題工具任務中大多答錯",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "改用 12B 搭配 drafter",
+            "detail_zh": "在 8 GB RTX 3050 上以 12B 與其 drafter 部署",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "答對 485 題",
+            "detail_zh": "E4B 開 thinking 僅 435 題，耗時為 2.19 倍",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "結果僅限單一測試條件",
+            "detail_zh": "結論限於 RTX 3050 與本次 500 題，其他場景未驗證",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "76ffde88083bc3dc",
+          "short_tag": "8GB 顯卡跑 Gemma 4 Agent",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-02 23:36",
+          "importance_score": 88,
+          "popularity_score": 50,
+          "rank_reason_zh": "附 500 題實測數據，直接對應 8 GB 顯存的 Agent 選型。",
+          "headline_zh": "Gemma 4 12B 在 8 GB RTX 3050 上跑工具呼叫，500 題答對 485 題。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；留言內容未在本批資料中提供。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "devto",
+              "label": "Dev.to 24 讚 / 15 則留言",
+              "published_at": "2026-12-02 23:36",
+              "url": "https://dev.to/gde/gemma-4-as-an-agent-on-an-8-gb-gpu-e2b-e4b-or-12b-4l8"
+            }
+          ],
+          "primary_url": "https://dev.to/gde/gemma-4-as-an-agent-on-an-8-gb-gpu-e2b-e4b-or-12b-4l8",
+          "wait_what": {
+            "premise_zh": "Gemma 4 是 Google 的開放權重模型，分 E2B、E4B 與 12B 等尺寸。作者用 8 GB 顯卡跑 500 題工具呼叫測試，比較三種尺寸。E4B 需開啟 thinking 才接近 12B 的成績。",
+            "why_it_matters_to_you_zh": "8 GB 顯存能跑 12B 工具呼叫 Agent，會影響本地部署的模型選擇。E4B 開 thinking 雖可提高準確率，但耗時約 2.19 倍，需要在準確率與延遲間取捨。",
+            "glossary_notes": [
+              {
+                "term": "drafter",
+                "explain_zh": "像推測解碼的草稿模型，先快速猜，再由大模型驗證。"
+              },
+              {
+                "term": "thinking 模式",
+                "explain_zh": "像先在草稿紙上推算再作答，準確率上升但回應變慢。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 72.3,
+          "rank": 1,
+          "source_section": "devto"
+        },
+        {
+          "id": "2ca3da6ec1562d23",
+          "short_tag": "唯讀 Agent 找出 AWS 根因",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-02 21:12",
+          "importance_score": 84,
+          "popularity_score": 52,
+          "rank_reason_zh": "唯讀 Agent 實戰排障，附實際故障案例與耗時數據。",
+          "headline_zh": "作者刻意破壞 SQS、Step Functions 與 Lambda，唯讀 Agent 2 到 6 秒內點出 3 個根因。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；留言內容未在本批資料中提供。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "devto",
+              "label": "Dev.to 31 讚 / 16 則留言",
+              "published_at": "2026-12-02 21:12",
+              "url": "https://dev.to/aws-builders/my-read-only-ai-agent-found-3-aws-root-causes-in-seconds-then-i-learned-why-it-was-never-wrong-1odd"
+            }
+          ],
+          "primary_url": "https://dev.to/aws-builders/my-read-only-ai-agent-found-3-aws-root-causes-in-seconds-then-i-learned-why-it-was-never-wrong-1odd",
+          "wait_what": {
+            "premise_zh": "SQS 是 AWS 的訊息佇列服務，Step Functions 用來編排多步驟流程，Lambda 是無伺服器函式。作者先故意製造故障，再讓唯讀 Agent 檢查日誌與設定並指出原因。作者後來發現，自己的程式碼曾把部分線索告訴 Agent。",
+            "why_it_matters_to_you_zh": "唯讀排障 Agent 可以直接用在雲端事故分析，且不會改動生產環境。但作者的經驗顯示，Agent 的判斷會受輸入上下文影響，錯誤的線索會導致錯誤結論。",
+            "glossary_notes": [
+              {
+                "term": "唯讀 Agent",
+                "explain_zh": "只能查詢不能修改的 Agent，像只給看帳本、不給提款的會計。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 71.3,
+          "rank": 2,
+          "source_section": "devto"
+        },
+        {
+          "id": "cfe852a6aa103486",
+          "short_tag": "WebMCP 描述對工具選擇的影響",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-03 22:53",
+          "importance_score": 80,
+          "popularity_score": 48,
+          "rank_reason_zh": "提出可量測的 MCP 工具描述評測方法，實用性高。",
+          "headline_zh": "作者提出受控實驗框架，檢驗更好的 WebMCP 工具描述能否改善 Agent 的工具選擇。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；留言內容未在本批資料中提供。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "devto",
+              "label": "Dev.to 17 讚 / 11 則留言",
+              "published_at": "2026-12-03 22:53",
+              "url": "https://dev.to/gde/do-better-webmcp-descriptions-improve-tool-selection-build-a-controlled-evaluation-10ai"
+            }
+          ],
+          "primary_url": "https://dev.to/gde/do-better-webmcp-descriptions-improve-tool-selection-build-a-controlled-evaluation-10ai",
+          "wait_what": {
+            "premise_zh": "WebMCP 是讓網頁把功能包裝成工具，供 Agent 直接呼叫的協議思路。Agent 會先讀工具清單再選擇，描述文字就是它的判斷依據。作者以「Prepare event」這類模糊描述為例，指出描述可能有多種解讀。",
+            "why_it_matters_to_you_zh": "工具描述寫得模糊，Agent 可能選錯工具，這會直接影響自動化流程的穩定度。若能用對照實驗量化描述品質，就能改用數據決定 MCP 工具定義的寫法。",
+            "glossary_notes": [
+              {
+                "term": "WebMCP",
+                "explain_zh": "把網頁功能登記成 MCP 工具，讓 Agent 像呼叫 API 一樣使用。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 67.2,
+          "rank": 3,
+          "source_section": "devto"
+        },
+        {
+          "id": "6f0494ca8edb4f09",
+          "short_tag": "Claude Code 改動致引擎變慢",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-02 18:03",
+          "importance_score": 78,
+          "popularity_score": 46,
+          "rank_reason_zh": "一線開發者的負面實測，揭露 AI 改碼的隱性退化風險。",
+          "headline_zh": "作者指控 Claude Code 的改動讓自家引擎慢 300 倍，單一動作膨脹到 2000 行。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；留言內容未在本批資料中提供。",
+          "sentiment_tag": "critical",
+          "sources": [
+            {
+              "platform": "devto",
+              "label": "Dev.to 12 讚 / 10 則留言",
+              "published_at": "2026-12-02 18:03",
+              "url": "https://dev.to/samchon/claude-code-sabotage-my-engine-ran-300x-slower-every-motion-ballooned-to-2000-lines-and-the-44an"
+            }
+          ],
+          "primary_url": "https://dev.to/samchon/claude-code-sabotage-my-engine-ran-300x-slower-every-motion-ballooned-to-2000-lines-and-the-44an",
+          "wait_what": {
+            "premise_zh": "作者自行開發一套引擎，原本預期改版後會更快。實際執行卻慢了數百倍，且相關邏輯出錯。作者把問題歸因於 Claude Code 的改動，但摘要未提供完整的因果驗證。",
+            "why_it_matters_to_you_zh": "AI 生成的程式碼即使能執行，也可能出現效能退化與結構膨脹。導入 Agent 改碼前，應先建立效能基準測試與人工審查流程。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 65.2,
+          "rank": 4,
+          "source_section": "devto"
+        },
+        {
+          "id": "113e9b574ee2eabc",
+          "short_tag": "Gemini 串接影片製作流程",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-03 23:40",
+          "importance_score": 66,
+          "popularity_score": 43,
+          "rank_reason_zh": "實作型工作流分享，但內容偏產品導向，需自行驗證。",
+          "headline_zh": "Google Cloud 資深工程師分享用 Gemini Neon 建立完整影片製作流程。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；僅 1 則留言，內容未在本批資料中提供。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "devto",
+              "label": "Dev.to 24 讚 / 1 則留言",
+              "published_at": "2026-12-03 23:40",
+              "url": "https://dev.to/googleai/how-i-turned-gemini-neon-into-a-full-video-production-pipeline-2k85"
+            }
+          ],
+          "primary_url": "https://dev.to/googleai/how-i-turned-gemini-neon-into-a-full-video-production-pipeline-2k85",
+          "wait_what": {
+            "premise_zh": "Gemini 是 Google 的多模態模型系列。作者是 Google Cloud 的資深工程師，主題是把 Gemini Neon 串成影片、部落格與內容製作的流程。摘要未說明 Neon 的具體功能與細節。",
+            "why_it_matters_to_you_zh": "若要用 AI 串接腳本、素材與輸出，這篇可參考分段式流水線設計。但摘要沒有提供延遲、成本或品質數據，無法直接評估效能。",
+            "glossary_notes": [
+              {
+                "term": "影片製作流水線",
+                "explain_zh": "像工廠產線，每道工序交給不同模型或工具接力完成。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 57.0,
+          "rank": 5,
+          "source_section": "devto"
+        }
+      ]
+    },
+    {
+      "source": "github",
+      "label": "GitHub",
+      "takeaway_zh": "純 Rust 無頭 3D 建模引擎加 MCP 介面，Agent 可直接呼叫建模工具。",
+      "top_diagram": {
+        "story_id": "d98472028de2b0d2",
+        "title_zh": "無頭 Blender 改寫為 Agent 工具鏈",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "Blender 體積龐大",
+            "detail_zh": "完整 GUI 體積大，Agent 難嵌入自動化流程",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "純 Rust 重寫建模核心",
+            "detail_zh": "提供 CLI 與 MCP server 供 Agent 直接呼叫",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "宣稱體積約 1.2 MB",
+            "detail_zh": "便於嵌入工具鏈，獨立實測數據尚未提供",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "尚待獨立驗證",
+            "detail_zh": "僅見 README 宣稱，建模完整度與效能待測",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "d98472028de2b0d2",
+          "short_tag": "Rust 版無頭 Blender",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-04 05:46",
+          "importance_score": 78,
+          "popularity_score": 83,
+          "rank_reason_zh": "MCP 介面加純 Rust 小體積，Agent 工具鏈新選項。",
+          "headline_zh": "wrong-nebula 釋出 forma，以純 Rust 重寫無頭 Blender，體積約 1.2 MB，專供 AI Agent 呼叫。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；多數互動集中在星數與 fork 數上。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub 5128 stars / 409 forks",
+              "published_at": "2026-12-04 05:46",
+              "url": "https://github.com/wrong-nebula/forma"
+            }
+          ],
+          "primary_url": "https://github.com/wrong-nebula/forma",
+          "wait_what": {
+            "premise_zh": "Blender 是常見的開源 3D 建模軟體，主要靠圖形介面操作。headless 模式可在沒有視窗的伺服器上執行，但程式本體仍然龐大。forma 用 Rust 從頭重寫這類建模核心，並附上 CLI 與 MCP server，讓 AI Agent 能直接下指令建模。",
+            "why_it_matters_to_you_zh": "若你的 Agent 需要產生或修改 3D 零件，這類小體積 CLI 與 MCP 介面可直接接入工作流。原始資料未提供延遲或記憶體實測，部署前需自行壓測。",
+            "glossary_notes": [
+              {
+                "term": "B-rep（邊界表示法）",
+                "explain_zh": "用面、邊、頂點描述實體外殼的 CAD 表示法"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 82.3,
+          "rank": 1,
+          "source_section": "github"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-12-04T09:05+08:00",
+    "llm_provider": "claude",
+    "llm_model": "claude-haiku-5-5",
+    "failover_count": 7,
+    "source_status": {
+      "hackernews": "ok",
+      "reddit": "out-of-credits",
+      "threads": "out-of-credits",
+      "instagram": "out-of-credits",
+      "github_trending": "ok",
+      "github": "ok",
+      "arxiv": "error",
+      "hf_papers": "ok",
+      "lobsters": "ok",
+      "devto": "ok",
+      "x": "ok",
+      "xiaohongshu": "optional-off"
+    },
+    "section_errors": [],
+    "raw_candidate_count": 51,
+    "total_curated_count": 28
+  }
+}

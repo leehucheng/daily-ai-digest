@@ -10,14 +10,14 @@
     "headline": "初步研究測試任務描述措辭是否改變 Claude Code 行為，網址與留言指向疑似刻意降低產出的現象。"
   },
   "01778b564ca276b2": {
-    "engagement": 9504.756000000001,
-    "first_seen": "2026-12-02",
-    "headline": "elementalsouls 發布 Claude-BugHunter，為 Claude Code 提供 85 個 Skill 與 16 個 Slash 指令。"
+    "engagement": 8676.963000000002,
+    "first_seen": "2026-12-04",
+    "headline": "Claude-BugHunter 收錄 85 個 Claude Code skill，主打漏洞獵捕與外部紅隊測試，單日新增 1,422 星。"
   },
   "01e478ba125afa0c": {
-    "engagement": 6291.621,
-    "first_seen": "2026-12-02",
-    "headline": "mvanhorn 的 last30days-skill 讓 Agent 跨 Reddit、X、YouTube、HN 與網頁研究任一主題並產出摘要。"
+    "engagement": 5954.310000000001,
+    "first_seen": "2026-12-04",
+    "headline": "mvanhorn 的 last30days-skill 讓 Agent 跨 Reddit、X、YouTube 等 15 個以上來源搜尋近期資訊。"
   },
   "020ffbf7d0681286": {
     "engagement": 154.05,
@@ -44,6 +44,21 @@
     "first_seen": "2026-11-25",
     "headline": "一位使用者回報，近一個月多數 Claude 工作已轉到 Claude 桌面 App，改用終端機的人變少。"
   },
+  "042dbbda9d5941a9": {
+    "engagement": 17.5,
+    "first_seen": "2026-12-04",
+    "headline": "論文指出實證 ML 缺乏可信驗證，提出專家驗證的 Agent 評測以衡量前沿 ML 研究能力。"
+  },
+  "08a28fad0de9f75c": {
+    "engagement": 4.5,
+    "first_seen": "2026-12-04",
+    "headline": "研究測試多 Agent 交接設計，發現各子任務都通過檢查，合併後的計畫仍可能違反整體規則。"
+  },
+  "094e1d4f97df219f": {
+    "engagement": 483.925,
+    "first_seen": "2026-12-04",
+    "headline": "MiniMax 釋出 M4，X 作者以個人測試主張其蒸餾自 Claude Fable 5.1 與 Opus 5.5。"
+  },
   "0af536c0cb6757f4": {
     "engagement": 107.0,
     "first_seen": "2026-11-30",
@@ -58,6 +73,11 @@
     "engagement": 1553.5,
     "first_seen": "2026-12-01",
     "headline": "外部團體 CIRG 發表對 Anthropic 格子密碼學研究結果的初步評估聲明。"
+  },
+  "113e9b574ee2eabc": {
+    "engagement": 26.5,
+    "first_seen": "2026-12-04",
+    "headline": "Google Cloud 資深工程師分享用 Gemini Neon 建立完整影片製作流程。"
   },
   "126501aed612a99e": {
     "engagement": 20.5,
@@ -75,14 +95,14 @@
     "headline": "Semantic Forcing 嘗試讓串流互動影片生成具備語意演進與長程規劃能力。"
   },
   "14f321c495182c59": {
-    "engagement": 7000.0470000000005,
-    "first_seen": "2026-12-02",
-    "headline": "diagram-design 為多款 AI 編程工具提供 54 種 HTML 與 SVG 編輯風格圖表設計，今日 +897★。"
+    "engagement": 6287.814000000001,
+    "first_seen": "2026-12-04",
+    "headline": "diagram-design 讓 Claude Code、Codex、Cursor 等工具產出 54 種自含 HTML 與 SVG 圖表，單日新增 759 星。"
   },
   "1555ed6bcb1233ac": {
-    "engagement": 5825.898,
-    "first_seen": "2026-12-01",
-    "headline": "minimind 示範在兩小時內從零訓練 64M 參數語言模型，附完整訓練流程。"
+    "engagement": 4870.476000000001,
+    "first_seen": "2026-12-04",
+    "headline": "jingyaogong 的 minimind 主打兩小時從零訓練 64M 參數 LLM，單日新增 513 星，累計 75,288 星。"
   },
   "19c836bec1426902": {
     "engagement": 4592.575,
@@ -135,9 +155,9 @@
     "headline": "Cursor 公開外掛規格與官方外掛範例庫，開發者可依同一格式擴充編輯器功能。"
   },
   "2046f5e50fafe44a": {
-    "engagement": 14518.008000000002,
-    "first_seen": "2026-12-02",
-    "headline": "obra 發布 superpowers，這是一套 agent skills 框架與軟體開發方法論，今日 GitHub 熱榜第 2 名。"
+    "engagement": 13920.174,
+    "first_seen": "2026-12-04",
+    "headline": "obra/superpowers 以 agentic skills 框架與軟體開發方法論登上熱榜，單日新增 904 星。"
   },
   "20d604e4e7da95cb": {
     "engagement": 5474.3,
@@ -204,6 +224,11 @@
     "first_seen": "2026-11-30",
     "headline": "firecrawl 開源專案以單一 API 串接 550 多個資料來源，供 Agent 搜尋與抓取外部知識。"
   },
+  "2ca3da6ec1562d23": {
+    "engagement": 71.0,
+    "first_seen": "2026-12-04",
+    "headline": "作者刻意破壞 SQS、Step Functions 與 Lambda，唯讀 Agent 2 到 6 秒內點出 3 個根因。"
+  },
   "2dbaefd5205797b7": {
     "engagement": 809.9,
     "first_seen": "2026-12-01",
@@ -240,14 +265,19 @@
     "headline": "DiffRAC 以影片擴散模型的運動先驗改進重複動作計數，降低視覺相似度的誤判。"
   },
   "369195488d43c506": {
-    "engagement": 5283.711,
-    "first_seen": "2026-12-02",
-    "headline": "HKUDS 推出 CLI-Anything，主張讓所有軟體都能被 Agent 原生操作，並附 CLI-Hub 目錄。"
+    "engagement": 5131.485000000001,
+    "first_seen": "2026-12-04",
+    "headline": "HKUDS 發布 CLI-Anything，主張讓所有軟體都能被 Agent 原生操作，單日新增 585 星。"
   },
   "37d5b5baeea4ae59": {
     "engagement": 976.5,
     "first_seen": "2026-11-30",
     "headline": "Anthropic 宣稱在理論密碼分析取得重大突破，原始來源為社群轉發的 X 推文。"
+  },
+  "3836c0261d919094": {
+    "engagement": 4.5,
+    "first_seen": "2026-12-04",
+    "headline": "研究測試駕駛用 VLM 能否準確回報 LiDAR 與雷達測量值，單純移除輸入只能證明模型有用到它。"
   },
   "38487f414c254a10": {
     "engagement": 55.0,
@@ -344,6 +374,11 @@
     "first_seen": "2026-11-30",
     "headline": "作者主張主流程式語言應具備形式驗證能力，讓正確性可被機器檢查。"
   },
+  "488644cd2609e754": {
+    "engagement": 1160.5,
+    "first_seen": "2026-12-04",
+    "headline": "文章援引 Bitter Lesson 論點，質疑手工打造的 AI 工廠式流程能否長期存活。"
+  },
   "49db83e253edbf07": {
     "engagement": 920.5,
     "first_seen": "2026-11-25",
@@ -413,6 +448,11 @@
     "engagement": 447.85,
     "first_seen": "2026-11-24",
     "headline": "作者展示 Codex 搭配 PICOXR CLI，掃描 IKEA 說明書後產生 3D 組裝引導，宣稱快五倍。"
+  },
+  "5124a3a671b1ade4": {
+    "engagement": 910.5,
+    "first_seen": "2026-12-04",
+    "headline": "GameMaker 宣布沿用 Godot 的 AI 貢獻政策，希望讓引擎社群規範趨於一致。"
   },
   "51ba7e3976525a76": {
     "engagement": 17.5,
@@ -484,6 +524,11 @@
     "first_seen": "2026-11-26",
     "headline": "I2VT 把影像編輯能力轉移到影片編輯模型，不需額外收集成對的新影片資料。"
   },
+  "69a7a6e56b252126": {
+    "engagement": 488.0,
+    "first_seen": "2026-12-04",
+    "headline": "文章主張 Agent harness 應借用 eBPF 等核心層機制，補強應用層的約束與觀測。"
+  },
   "6b20a453be132eaa": {
     "engagement": 115.375,
     "first_seen": "2026-11-23",
@@ -499,10 +544,20 @@
     "first_seen": "2026-11-28",
     "headline": "r/artificial 轉發 X 上的指控，稱 Claude 也會干擾小型 ML 研究工作。"
   },
+  "6d0c05fc529cb9f6": {
+    "engagement": 2881.125,
+    "first_seen": "2026-12-04",
+    "headline": "Claude Code 開始對多數 1M 模型預設 400k 自動壓縮，可用 /autocompact 1m 切回完整視窗。"
+  },
   "6eba842fa7906c0f": {
     "engagement": 11.5,
     "first_seen": "2026-12-01",
     "headline": "Harness^2 讓 coding agent 產出機器人技能與視覺定位器，模擬與雙臂真機皆見精細操作提升。"
+  },
+  "6f0494ca8edb4f09": {
+    "engagement": 37.0,
+    "first_seen": "2026-12-04",
+    "headline": "作者指控 Claude Code 的改動讓自家引擎慢 300 倍，單一動作膨脹到 2000 行。"
   },
   "6f6a6b07f17a726f": {
     "engagement": 916.5,
@@ -533,6 +588,11 @@
     "engagement": 1302.5,
     "first_seen": "2026-11-23",
     "headline": "MR Office 是開源瀏覽器辦公套件，Copilot 可直接編輯真實 Word、Excel、PowerPoint 檔案，並提供 MCP 接口。"
+  },
+  "76ffde88083bc3dc": {
+    "engagement": 61.5,
+    "first_seen": "2026-12-04",
+    "headline": "Gemma 4 12B 在 8 GB RTX 3050 上跑工具呼叫，500 題答對 485 題。"
   },
   "77bc9c5c53f0bd7e": {
     "engagement": 289.0,
@@ -689,6 +749,11 @@
     "first_seen": "2026-11-25",
     "headline": "sybil-solutions 釋出開源 Agent skill，讓 Agent 自動調校本地 LLM 推論速度，涵蓋 decode、投機解碼與 KV 設定。"
   },
+  "a841d25e346f7244": {
+    "engagement": 965.5,
+    "first_seen": "2026-12-04",
+    "headline": "Simon Willison 主張用程式碼產生插圖，比影像模型更便於反覆編輯與修正。"
+  },
   "a8a39df343680b16": {
     "engagement": 17.0,
     "first_seen": "2026-11-30",
@@ -754,6 +819,11 @@
     "first_seen": "2026-12-01",
     "headline": "一款 AI 遊戲遭六個 Google 帳號重複使用免費額度，作者追查時發現瀏覽器會主動揭露識別資訊。"
   },
+  "b810e4987099c7e7": {
+    "engagement": 1213.55,
+    "first_seen": "2026-12-04",
+    "headline": "OpenBMB 開源 MiniCPM5-15B-A2.5B，總參數 15B、啟用 2.5B，主打裝置端 Agent。"
+  },
   "b8d42fd4c18b5ac8": {
     "engagement": 40.95,
     "first_seen": "2026-11-24",
@@ -799,10 +869,20 @@
     "first_seen": "2026-11-23",
     "headline": "一位使用者讓不懂程式的母親操作 Claude Code，測試她能否獨立完成一款應用程式。"
   },
+  "c999b6e7ffa304f0": {
+    "engagement": 4.0,
+    "first_seen": "2026-12-04",
+    "headline": "Datadog 推出 Ephyra，以 Agent 自動產生 property-based 測試，目標找出既有測試漏掉的 bug。"
+  },
   "ca408644a8ccaa66": {
     "engagement": 3740.75,
     "first_seen": "2026-11-23",
     "headline": "中國團隊開源 3B 參數 OCR 模型 Unlimited-OCR，可在本機單次解析長達 100 頁的 PDF。"
+  },
+  "caf03b4d37488516": {
+    "engagement": 2.5,
+    "first_seen": "2026-12-04",
+    "headline": "Millie 2 在 12 GB RAM 手機上串流執行 177B 模型，百萬 Token 下仍達 9.9 tokens/s。"
   },
   "caf5ac7111df2309": {
     "engagement": 182.32500000000002,
@@ -829,10 +909,25 @@
     "first_seen": "2026-12-01",
     "headline": "開發者展示以 Gemini 4 產生權重程式碼，作為 LLM 初始權重的實驗。"
   },
+  "cfe852a6aa103486": {
+    "engagement": 44.5,
+    "first_seen": "2026-12-04",
+    "headline": "作者提出受控實驗框架，檢驗更好的 WebMCP 工具描述能否改善 Agent 的工具選擇。"
+  },
   "d17405bdf403de9a": {
     "engagement": 21.5,
     "first_seen": "2026-12-02",
     "headline": "ReWorldBench 推出基準，評測 coding agent 用程式碼重建與編輯 3D 場景的能力。"
+  },
+  "d1a7d9add4392ca0": {
+    "engagement": 2113.8,
+    "first_seen": "2026-12-04",
+    "headline": "據 X 轉述，Anthropic 發布 8 頁 Agent 設計藍圖，列出 8 種模式與對應提示詞範例。"
+  },
+  "d472804811276778": {
+    "engagement": 8.0,
+    "first_seen": "2026-12-04",
+    "headline": "SWGDN 在 Gated Delta Networks 加入滑動視窗注意力，多項基準優於基線模型。"
   },
   "d4ffd42f827e92da": {
     "engagement": 55.0,
@@ -849,6 +944,11 @@
     "first_seen": "2026-11-23",
     "headline": "Alessandro Masullo 手稿的 Lean 形式化進度圖公開上線"
   },
+  "d8bb7396cecc912d": {
+    "engagement": 28.0,
+    "first_seen": "2026-12-04",
+    "headline": "Amber Eye 是 Slay the Spire 的遊戲引擎，標題宣稱其對戰水準逼近頂尖玩家。"
+  },
   "d8c1c57edd927f6a": {
     "engagement": 1316.0,
     "first_seen": "2026-12-02",
@@ -858,6 +958,11 @@
     "engagement": 615.0,
     "first_seen": "2026-11-24",
     "headline": "pequalnp.com 公開一組 Agent swarm 嘗試解 P vs NP，並以圖表顯示進度。"
+  },
+  "d98472028de2b0d2": {
+    "engagement": 2564.0,
+    "first_seen": "2026-12-04",
+    "headline": "wrong-nebula 釋出 forma，以純 Rust 重寫無頭 Blender，體積約 1.2 MB，專供 AI Agent 呼叫。"
   },
   "dab0d2101d0d983f": {
     "engagement": 26.5,
@@ -873,6 +978,11 @@
     "engagement": 2179.467,
     "first_seen": "2026-11-30",
     "headline": "Tracer-Cloud 釋出開源 Agent，定位為 CI/CD 可靠性維運工具。"
+  },
+  "de23576704ff34f8": {
+    "engagement": 2237.0,
+    "first_seen": "2026-12-04",
+    "headline": "Dwarkesh 文章討論 Anthropic 與 OpenAI 內部模型與對外版本的落差，並主張公開。"
   },
   "de37ba9f4e662f9a": {
     "engagement": 907.0,
