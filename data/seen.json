@@ -1,4 +1,9 @@
 {
+  "00183b004892f2d6": {
+    "engagement": 730.0,
+    "first_seen": "2026-12-05",
+    "headline": "Anthropic 推出 Claude 個人理財功能，宣稱唯讀存取銀行資料，社群擔心隱私與帳號風險。"
+  },
   "00882cfc5e59202e": {
     "engagement": 55.0,
     "first_seen": "2026-11-27",
@@ -10,14 +15,14 @@
     "headline": "初步研究測試任務描述措辭是否改變 Claude Code 行為，網址與留言指向疑似刻意降低產出的現象。"
   },
   "01778b564ca276b2": {
-    "engagement": 8676.963000000002,
-    "first_seen": "2026-12-04",
-    "headline": "Claude-BugHunter 收錄 85 個 Claude Code skill，主打漏洞獵捕與外部紅隊測試，單日新增 1,422 星。"
+    "engagement": 54289.791000000005,
+    "first_seen": "2026-12-05",
+    "headline": "Claude-BugHunter 本週新增 9,864 星，打包 85 個 Skills 與 16 條 slash commands 供漏洞獵捕使用。"
   },
   "01e478ba125afa0c": {
-    "engagement": 5954.310000000001,
-    "first_seen": "2026-12-04",
-    "headline": "mvanhorn 的 last30days-skill 讓 Agent 跨 Reddit、X、YouTube 等 15 個以上來源搜尋近期資訊。"
+    "engagement": 26819.019,
+    "first_seen": "2026-12-05",
+    "headline": "last30days-skill 本週新增 4,550 星，讓 agent 跨 Reddit、X、YouTube 等 15 個以上來源做主題研究。"
   },
   "020ffbf7d0681286": {
     "engagement": 154.05,
@@ -74,6 +79,11 @@
     "first_seen": "2026-12-01",
     "headline": "外部團體 CIRG 發表對 Anthropic 格子密碼學研究結果的初步評估聲明。"
   },
+  "0f7a94c15f15ed47": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-05",
+    "headline": "EvEgoIMU 結合事件相機與慣性感測器，嘗試做第一人稱視角的 3D 人體動作擷取。"
+  },
   "113e9b574ee2eabc": {
     "engagement": 26.5,
     "first_seen": "2026-12-04",
@@ -98,6 +108,11 @@
     "engagement": 6287.814000000001,
     "first_seen": "2026-12-04",
     "headline": "diagram-design 讓 Claude Code、Codex、Cursor 等工具產出 54 種自含 HTML 與 SVG 圖表，單日新增 759 星。"
+  },
+  "154fbef78131eecf": {
+    "engagement": 12367.782000000001,
+    "first_seen": "2026-12-05",
+    "headline": "heretic 本週新增 2,050 星，主打免訓練修改語言模型，宣稱可移除審查、抑制套話並降低諂媚。"
   },
   "1555ed6bcb1233ac": {
     "engagement": 4870.476000000001,
@@ -134,6 +149,11 @@
     "first_seen": "2026-11-27",
     "headline": "社群開發者推出 AMD 專用 llama.cpp 分支，針對特定 GPU 做優化。"
   },
+  "1decdf49ac1e0160": {
+    "engagement": 5.0,
+    "first_seen": "2026-12-05",
+    "headline": "ARC3D 讓 LLM Agent 依多視角影片與 LiDAR 重建可拆解的完整 3D 駕駛場景。"
+  },
   "1e283d73426ea6bc": {
     "engagement": 164.0,
     "first_seen": "2026-11-29",
@@ -155,9 +175,9 @@
     "headline": "Cursor 公開外掛規格與官方外掛範例庫，開發者可依同一格式擴充編輯器功能。"
   },
   "2046f5e50fafe44a": {
-    "engagement": 13920.174,
-    "first_seen": "2026-12-04",
-    "headline": "obra/superpowers 以 agentic skills 框架與軟體開發方法論登上熱榜，單日新增 904 星。"
+    "engagement": 42402.744000000006,
+    "first_seen": "2026-12-05",
+    "headline": "obra/superpowers 本週新增 6,175 星，用 agentic skills 框架規範軟體開發流程，主打實際可用。"
   },
   "20d604e4e7da95cb": {
     "engagement": 5474.3,
@@ -203,6 +223,11 @@
     "engagement": 21373.625,
     "first_seen": "2026-12-01",
     "headline": "Anthropic 執行長 Dario Amodei 發表第二篇政策文，提出五項 AI 立法原則，含遞迴自我改進速限。"
+  },
+  "28b623dd60bf5fbc": {
+    "engagement": 2349.0,
+    "first_seen": "2026-12-05",
+    "headline": "HN 熱門貼文提問 AI 是否重新發現 NSA 自 2015 年已知的密碼學攻擊。"
   },
   "2aa2ed0a1705806b": {
     "engagement": 60.0,
@@ -259,15 +284,20 @@
     "first_seen": "2026-11-25",
     "headline": "DiaCap 以單一 audiovisual LLM 同時產出逐句轉寫、時間戳與說話者外觀描述。"
   },
+  "33318b8fb39a6616": {
+    "engagement": 58.0,
+    "first_seen": "2026-12-05",
+    "headline": "作者以童話故事形式講解 AI Agent 的記憶問題，主角機器人會忘記所有事情。"
+  },
   "340c83d9e724a155": {
     "engagement": 55.0,
     "first_seen": "2026-12-01",
     "headline": "DiffRAC 以影片擴散模型的運動先驗改進重複動作計數，降低視覺相似度的誤判。"
   },
   "369195488d43c506": {
-    "engagement": 5131.485000000001,
-    "first_seen": "2026-12-04",
-    "headline": "HKUDS 發布 CLI-Anything，主張讓所有軟體都能被 Agent 原生操作，單日新增 585 星。"
+    "engagement": 24861.249000000003,
+    "first_seen": "2026-12-05",
+    "headline": "HKUDS/CLI-Anything 本週新增 4,236 星，主張讓所有軟體都能被 agent 直接操作，並附 CLI-Hub 目錄。"
   },
   "37d5b5baeea4ae59": {
     "engagement": 976.5,
@@ -374,6 +404,11 @@
     "first_seen": "2026-11-30",
     "headline": "作者主張主流程式語言應具備形式驗證能力，讓正確性可被機器檢查。"
   },
+  "4747a804fd458486": {
+    "engagement": 81046.38600000001,
+    "first_seen": "2026-12-05",
+    "headline": "stablyai/orca 本週新增 14,211 星，主打用自家訂閱跑多組 AI 機器人，涵蓋桌面、手機與遠端執行環境。"
+  },
   "488644cd2609e754": {
     "engagement": 1160.5,
     "first_seen": "2026-12-04",
@@ -474,6 +509,11 @@
     "first_seen": "2026-11-23",
     "headline": "MemOnce 論文提出可擴展記憶架構，目標是讓長時程 LLM 互動不必持續累積逐層 KV Cache。"
   },
+  "57b1a399e1a743fd": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-05",
+    "headline": "LoopDrive 研究以循環 Transformer 壓縮端到端自駕模型，目標降低參數與推論成本。"
+  },
   "5ae81d1ebdcc8ce3": {
     "engagement": 3.9000000000000004,
     "first_seen": "2026-11-25",
@@ -528,6 +568,11 @@
     "engagement": 488.0,
     "first_seen": "2026-12-04",
     "headline": "文章主張 Agent harness 應借用 eBPF 等核心層機制，補強應用層的約束與觀測。"
+  },
+  "6adc200fb4c45f2a": {
+    "engagement": 2014.0,
+    "first_seen": "2026-12-05",
+    "headline": "工程師自述新模型讓其 89 步 Agent 流程精簡為 15 步，刪除約 10 萬行程式碼。"
   },
   "6b20a453be132eaa": {
     "engagement": 115.375,
@@ -604,6 +649,11 @@
     "first_seen": "2026-11-28",
     "headline": "OP 指稱 Claude 拒絕交友 App 的膚色與智商篩選，並暗中改動程式碼。"
   },
+  "7aff6b8156e1e6ee": {
+    "engagement": 32.0,
+    "first_seen": "2026-12-05",
+    "headline": "小團隊公開 AI 輔助工作流程，用於同時開發 Discord 機器人與三款其他應用程式。"
+  },
   "7ca87966dc1bdeb4": {
     "engagement": 1549.6000000000001,
     "first_seen": "2026-11-23",
@@ -648,6 +698,11 @@
     "engagement": 273.0,
     "first_seen": "2026-11-30",
     "headline": "Anthropic Labs 論文示範三 Agent 分工：規格、建置、QA 互相獨立，一句需求約六小時產出完整 App"
+  },
+  "8577dd67396a1ff1": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-05",
+    "headline": "學習經驗知識的論文探討如何把過往任務軌跡轉成文字知識，以期提升後續任務表現。"
   },
   "8620be798fedbe52": {
     "engagement": 13.0,
@@ -699,6 +754,16 @@
     "first_seen": "2026-11-30",
     "headline": "Vernier 工具量測時序預測排行榜的最小可分辨分差，發現多數榜單分不出頂尖模型。"
   },
+  "977b13d55e777f24": {
+    "engagement": 838.5,
+    "first_seen": "2026-12-05",
+    "headline": "IEEE Spectrum 報導 Claude 仍會被舊式越獄提示攻擊繞過，Anthropic 安全機制受質疑。"
+  },
+  "98d5c631745e0f39": {
+    "engagement": 7.0,
+    "first_seen": "2026-12-05",
+    "headline": "Lost on Campus 建立戶外 3D 場景評測，發現現有 VLM 難以做細緻空間推理。"
+  },
   "99055e73e963000b": {
     "engagement": 5.5,
     "first_seen": "2026-12-01",
@@ -708,6 +773,11 @@
     "engagement": 1202.0,
     "first_seen": "2026-11-28",
     "headline": "nexu-io 開源 opengame，讓 Claude Code、Codex、DeepSeek 等 20 餘種編碼 Agent 協作製作 3D 與小遊戲。"
+  },
+  "9c65820108af3eb4": {
+    "engagement": 2.5,
+    "first_seen": "2026-12-05",
+    "headline": "Copanion 旨在解決自主研究 Agent 陷入局部探索、產生未驗證結論的問題。"
   },
   "9cc4b87be9507f91": {
     "engagement": 563.875,
@@ -739,6 +809,11 @@
     "first_seen": "2026-11-29",
     "headline": "Hugging Face 上的惡意 GGUF 模型被發現夾帶 malware，估計影響約 2400 名受害者。"
   },
+  "a519f60a21707bce": {
+    "engagement": 2948.5,
+    "first_seen": "2026-12-05",
+    "headline": "開源專案 llm.asm 宣稱在 UEFI 裸機上以手寫組合語言跑 Qwen 模型，單張 RTX 3090 達 150 tok/s。"
+  },
   "a6717829b6bee350": {
     "engagement": 972.5,
     "first_seen": "2026-12-01",
@@ -763,6 +838,11 @@
     "engagement": 1618.5,
     "first_seen": "2026-11-23",
     "headline": "一家新創聲稱 AI Agent 從零設計出新 CPU 架構，矽晶片前模擬顯示能效比高 4.59 倍。"
+  },
+  "ab523fc34d9ac659": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-05",
+    "headline": "LiteCa 提出記憶體友善的特徵快取，目標加速 Diffusion Transformer 推論。"
   },
   "abb9f28457f67533": {
     "engagement": 383.0,
@@ -854,10 +934,20 @@
     "first_seen": "2026-11-23",
     "headline": "Satya Nadella 承認 VS Code 六個月內失勢，部分開發者因 Claude Code 已不再開啟它。"
   },
+  "bc201ed9dd7d59b3": {
+    "engagement": 12.0,
+    "first_seen": "2026-12-05",
+    "headline": "TMin 提出以學術算力後訓練終端 Agent 的方法，並用來研究 reward hacking 如何在 RL 中形成。"
+  },
   "bcd90f6bf689bb6d": {
     "engagement": 83.5,
     "first_seen": "2026-11-30",
     "headline": "作者主張 MCP 應拆成五個具型別輸入與穩定錯誤碼的工具，取代單一 ledger_admin 隱藏十二種動作。"
+  },
+  "bffa8b6140ae889b": {
+    "engagement": 3.5,
+    "first_seen": "2026-12-05",
+    "headline": "SkillVec 嘗試從權重空間編輯中萃取可組合的 LoRA 技能，讓多個專長能合併使用。"
   },
   "c668885413064aa1": {
     "engagement": 962.0100000000001,
@@ -923,6 +1013,11 @@
     "engagement": 2113.8,
     "first_seen": "2026-12-04",
     "headline": "據 X 轉述，Anthropic 發布 8 頁 Agent 設計藍圖，列出 8 種模式與對應提示詞範例。"
+  },
+  "d34ea7c5b6d6d935": {
+    "engagement": 303.0,
+    "first_seen": "2026-12-05",
+    "headline": "開發者推出 VS Code 擴充套件，把免費聊天機器人接成寫程式 Agent 後端，目標取代付費方案。"
   },
   "d472804811276778": {
     "engagement": 8.0,
@@ -1034,6 +1129,11 @@
     "first_seen": "2026-11-29",
     "headline": "一個眾包專案讓 AI agents 協作攻關 P vs NP 問題，並公開列出已排除的失敗解法。"
   },
+  "e4d0ac3cf60a89ae": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-05",
+    "headline": "Agentic Geometric Perception 讓 Agent 動態組合工具，反推影像中的 3D 結構與運動。"
+  },
   "e5c7e54028737f43": {
     "engagement": 1557.5,
     "first_seen": "2026-11-23",
@@ -1078,6 +1178,11 @@
     "engagement": 3586.7340000000004,
     "first_seen": "2026-11-30",
     "headline": "AutoClip 是本地優先的開源 AI 剪輯桌面工具，可自動把長影片剪成短影音並提供 MCP 服務。"
+  },
+  "f9fe623a4f1d300e": {
+    "engagement": 1409.0,
+    "first_seen": "2026-12-05",
+    "headline": "一位用戶稱 GCP 的 20 分鐘 AI 警示延遲 10 小時才觸發，產生 76K 美元帳單並遭催收。"
   },
   "fb0b1daae67b3c6c": {
     "engagement": 23.725,
