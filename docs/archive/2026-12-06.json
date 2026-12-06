@@ -1,0 +1,1308 @@
+{
+  "issue_date": "2026-12-06",
+  "executive_takeaway_zh": "跨 HN, GH Trending, HF Papers, Dev.to, GitHub, arXiv 共 6 個來源彙整；今日焦點集中在 真實工程師的 Skills 範本、C/C++ 本機推論引擎、Mistral Vibe 編碼 Agent。",
+  "top1_diagram": {
+    "story_id": "7d8321c30b48b6e4",
+    "title_zh": "llama.cpp 本機推論的基礎路徑",
+    "nodes": [
+      {
+        "step": "01 BEFORE",
+        "label_zh": "各平台需各自適配",
+        "detail_zh": "不同硬體要分別處理編譯與後端，部署成本高。",
+        "tone": "neutral"
+      },
+      {
+        "step": "02 CHANGE",
+        "label_zh": "單一 C/C++ 推論核心",
+        "detail_zh": "以 GGUF 量化模型為載體，跨 CPU 與 GPU 執行。",
+        "tone": "change"
+      },
+      {
+        "step": "03 IMPACT",
+        "label_zh": "生態規模持續擴大",
+        "detail_zh": "累計 137,750 星、26,691 fork，今日增 173 星。",
+        "tone": "impact"
+      },
+      {
+        "step": "04 DEBATE",
+        "label_zh": "實測數據待補足",
+        "detail_zh": "熱榜資料無留言與效能數字，延遲需自行壓測。",
+        "tone": "tension"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "76608378b6647553",
+      "short_tag": "真實工程師的 Skills 範本",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-06",
+      "importance_score": 84,
+      "popularity_score": 98,
+      "rank_reason_zh": "Agent Skills 實戰範本，今日增星量高。",
+      "headline_zh": "mattpocock/skills 公開作者的 .agents 目錄，整理為工程師可直接參考的 Skills 集合。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；repo 無留言，難判斷 Skills 的實際成效。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "github",
+          "label": "GitHub Trending 今日 +1,125★ / 340,713★ / 28,913 fork",
+          "published_at": "2026-12-06",
+          "url": "https://github.com/mattpocock/skills"
+        }
+      ],
+      "primary_url": "https://github.com/mattpocock/skills",
+      "wait_what": {
+        "premise_zh": "Skills 是把特定工作流封裝成可重複呼叫指令的能力包。此 repo 直接公開作者本人的 .agents 目錄，內容是個人工作習慣的實際樣本。",
+        "why_it_matters_to_you_zh": "可以參考其目錄結構，套用到自家 Agent 工作流，減少重複下指令的成本。但它是個人化設定，移植前需檢查指令與工具權限是否符合團隊規範。",
+        "glossary_notes": []
+      },
+      "community_voices": [],
+      "composite_score": 92.6,
+      "rank": 1,
+      "source_section": "github_trending"
+    },
+    {
+      "id": "7d8321c30b48b6e4",
+      "short_tag": "C/C++ 本機推論引擎",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-06",
+      "importance_score": 88,
+      "popularity_score": 88,
+      "rank_reason_zh": "推論引擎基礎設施，與邊緣部署高度相關。",
+      "headline_zh": "ggml-org/llama.cpp 以 C/C++ 實作 LLM 推論，今日熱榜排名第 7，累計 137,750 星。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；留言資料不足，無法判斷實測體感。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "github",
+          "label": "GitHub Trending 今日 +173★ / 137,750★ / 26,691 fork",
+          "published_at": "2026-12-06",
+          "url": "https://github.com/ggml-org/llama.cpp"
+        }
+      ],
+      "primary_url": "https://github.com/ggml-org/llama.cpp",
+      "wait_what": {
+        "premise_zh": "llama.cpp 是用純 C/C++ 寫成的 LLM 推論程式，不需要依賴大型 Python 框架即可執行模型。它主要以 GGUF 格式的量化模型為載體，讓模型能在 CPU 與各類消費級 GPU 上運作。",
+        "why_it_matters_to_you_zh": "量化後的模型可直接在本機或邊緣裝置執行，能降低雲端推論成本。實際延遲仍取決於硬體與量化等級，需自行壓測 TTFT 與 TPOT。",
+        "glossary_notes": [
+          {
+            "term": "GGUF",
+            "explain_zh": "量化模型的打包檔格式，像已編譯好的可攜式安裝檔。"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 89.8,
+      "rank": 2,
+      "source_section": "github_trending"
+    },
+    {
+      "id": "5e0b8e7384530abd",
+      "short_tag": "Mistral Vibe 編碼 Agent",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-05 23:38",
+      "importance_score": 84,
+      "popularity_score": 71,
+      "rank_reason_zh": "新編碼 Agent 直接對應大型 repo 的日常開發痛點",
+      "headline_zh": "Mistral 推出 Vibe 編碼 Agent，主打大型程式碼庫，原 Le Chat 已改名為 Vibe",
+      "community_consensus_zh": "社群認為頁面行銷味重、定位不清，有人質疑只是 harness 換名，尚未見實測回報。",
+      "sentiment_tag": "mixed",
+      "sources": [
+        {
+          "platform": "hackernews",
+          "label": "HN 380▲ / 131則留言",
+          "published_at": "2026-12-05 23:38",
+          "url": "https://news.ycombinator.com/item?id=50774578"
+        }
+      ],
+      "primary_url": "https://mistral.ai/products/vibe/",
+      "wait_what": {
+        "premise_zh": "Mistral 先前的聊天產品叫 Le Chat。FAQ 寫明 Le Chat 已改為 Vibe，代表這次主打的是編碼 Agent 定位。留言區有人懷疑它只是 harness 的換名包裝。",
+        "why_it_matters_to_you_zh": "若它真能有效處理大型 codebase，可直接拿來比對你現有 Agent 工作流的上下文管理與派工成本。但頁面沒有實測數據，需自行用真實 repo 驗證。",
+        "glossary_notes": []
+      },
+      "community_voices": [
+        {
+          "stance": "con",
+          "platform": "hackernews",
+          "author": "dingaling911",
+          "quote_zh": "頁面行銷做得好看，但看不出它和其他 Agent 的差異，fine tuning 這點應該放前面講。",
+          "url": "https://news.ycombinator.com/item?id=50775452"
+        },
+        {
+          "stance": "nuance",
+          "platform": "hackernews",
+          "author": "baoooooooooooo",
+          "quote_zh": "有人問這是不是 harness 換名。FAQ 寫 Le Chat 已改為 Vibe，但首頁本身仍然難懂。",
+          "url": "https://news.ycombinator.com/item?id=50775472"
+        }
+      ],
+      "composite_score": 80.1,
+      "rank": 3,
+      "source_section": "hackernews"
+    },
+    {
+      "id": "e60e38ec0b08d98a",
+      "short_tag": "Anthropic 與 OpenAI 密碼學聯合聲明",
+      "topic_id": "industry",
+      "topic_name": "AI 產業與新模型發布",
+      "published_at_display": "2026-12-06 01:22",
+      "importance_score": 76,
+      "popularity_score": 83,
+      "rank_reason_zh": "兩大實驗室聯合發聲，揭露時程與風險細節仍不明",
+      "headline_zh": "Anthropic 與 OpenAI 發表聯合聲明，談密碼學進展，並表示已向美國政府通報相關弱點",
+      "community_consensus_zh": "社群多數質疑聲明像行銷，也批評揭露細節不足，有人要求更快、更完整地公開。",
+      "sentiment_tag": "critical",
+      "sources": [
+        {
+          "platform": "hackernews",
+          "label": "HN 1057▲ / 718則留言",
+          "published_at": "2026-12-06 01:22",
+          "url": "https://news.ycombinator.com/item?id=50775641"
+        }
+      ],
+      "primary_url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "wait_what": {
+        "premise_zh": "Anthropic 與 OpenAI 同時發布聯合聲明，談密碼學的最新進展。聲明提到已向美國政府通報弱點，並與政府協商揭露時程。外界目前看不到弱點的實際嚴重度。",
+        "why_it_matters_to_you_zh": "若你的系統依賴特定密碼原語或 SSH、TLS 設定，需要追蹤後續揭露細節。目前沒有可操作的技術資訊，短期內不需要改變部署決策。",
+        "glossary_notes": []
+      },
+      "community_voices": [
+        {
+          "stance": "con",
+          "platform": "hackernews",
+          "author": "bix6",
+          "quote_zh": "兩家公司一直發聯合聲明，內容卻沒說明問題有多嚴重，讀起來像行銷。",
+          "url": "https://news.ycombinator.com/item?id=50775660"
+        },
+        {
+          "stance": "nuance",
+          "platform": "hackernews",
+          "author": "MallocVoidstar",
+          "quote_zh": "聲明說已向政府通報並協商揭露時機，有人則認為答案應該是更快、更完整地揭露。",
+          "url": "https://news.ycombinator.com/item?id=50775691"
+        },
+        {
+          "stance": "con",
+          "platform": "hackernews",
+          "author": "simianwords",
+          "quote_zh": "聲明說弱點一直存在於底層數學，有人看不懂這句話的意思。",
+          "url": "https://news.ycombinator.com/item?id=50775694"
+        }
+      ],
+      "composite_score": 79.9,
+      "rank": 4,
+      "source_section": "hackernews"
+    },
+    {
+      "id": "8d639d7f79ccafe4",
+      "short_tag": "4GB 卡跑 Gemma 4 長文件",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-05 01:57",
+      "importance_score": 84,
+      "popularity_score": 45,
+      "rank_reason_zh": "以實測數據呈現小顯存卡跑長上下文的準確度與速度代價。",
+      "headline_zh": "實測 Gemma 4 E2B 在 4 GB GTX 1650 Ti 準確度追平 8 GB RTX 3050，但長文件讀取需 27 分鐘。",
+      "community_consensus_zh": "留言資料未提供，目前僅見 20 讚與 5 則留言，尚無顯著正反論戰。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "devto",
+          "label": "Dev.to 20 likes / 5 comments",
+          "published_at": "2026-12-05 01:57",
+          "url": "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj"
+        }
+      ],
+      "primary_url": "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj",
+      "wait_what": {
+        "premise_zh": "Gemma 4 E2B 是小型開源模型。作者把它放在 4 GB 顯存的 GTX 1650 Ti 上，對比 8 GB 的 RTX 3050。測試文件長度為 127k token，內容含隱藏程式碼。",
+        "why_it_matters_to_you_zh": "低顯存設備能跑長上下文，但讀取速度可能拖慢工作流。若要用於程式碼審查，召回率偏低需先用 Eval 驗證。",
+        "glossary_notes": []
+      },
+      "community_voices": [],
+      "composite_score": 67.8,
+      "rank": 5,
+      "source_section": "devto"
+    },
+    {
+      "id": "746daeedfc93dbe8",
+      "short_tag": "本機媒體庫加 MCP 介面",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-03 08:24",
+      "importance_score": 58,
+      "popularity_score": 75,
+      "rank_reason_zh": "MCP 介面可讓 AI 助理直接呼叫本機媒體庫，但主體仍是下載工具。",
+      "headline_zh": "Captae 推出本機媒體下載與資料庫工具，附瀏覽器擴充與 MCP 伺服器供 AI 助理呼叫",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；社群以 2,054 顆星與 256 次分叉表達關注。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "github",
+          "label": "GitHub 2,054 stars / 256 forks / Rust",
+          "published_at": "2026-12-03 08:24",
+          "url": "https://github.com/sol1560/Captae"
+        }
+      ],
+      "primary_url": "https://github.com/sol1560/Captae",
+      "wait_what": {
+        "premise_zh": "Captae 是跨平台的本機媒體下載與管理工具，支援 macOS、Windows 與 Linux。它附帶瀏覽器擴充功能，用於從網頁擷取媒體。專案另提供 MCP 伺服器，讓 AI 助理能呼叫其功能。",
+        "why_it_matters_to_you_zh": "若你的 Agent 流程需要取得或整理本機影音素材，可透過 MCP 直接接入，省去手動搬運。上線前需檢查 MCP 工具開放的檔案存取範圍與權限。",
+        "glossary_notes": []
+      },
+      "community_voices": [],
+      "composite_score": 67.3,
+      "rank": 6,
+      "source_section": "github"
+    },
+    {
+      "id": "62e605f15f83aee4",
+      "short_tag": "視角合成擴散模型",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-03 03:00",
+      "importance_score": 78,
+      "popularity_score": 39,
+      "rank_reason_zh": "影片擴散模型做新視角合成，且強調低訓練成本。",
+      "headline_zh": "研究團隊把影片擴散模型改寫成新視角合成器，凍結骨幹並加入精準相機控制，訓練成本低。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；HF 互動數低，留言內容未公開可查。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "arxiv",
+          "label": "HF Papers 7▲ / 4則留言 (arXiv 2612.06207)",
+          "published_at": "2026-12-03 03:00",
+          "url": "https://huggingface.co/papers/2612.06207"
+        }
+      ],
+      "primary_url": "https://huggingface.co/papers/2612.06207",
+      "wait_what": {
+        "premise_zh": "新視角合成是指從少量照片，推算出相機在沒拍過位置時應看到的畫面。影片擴散模型原本用來生成連續影像。這篇論文把它改成能接受相機軌跡指令，同時保留原模型的生成能力。",
+        "why_it_matters_to_you_zh": "若凍結骨幹加外掛控制成立，部署時可重用既有影片模型權重，減少從頭訓練的算力。對需要相機控制的生成管線，可能省下大量微調成本。",
+        "glossary_notes": [
+          {
+            "term": "Novel View Synthesis",
+            "explain_zh": "由幾張照片補出未拍攝角度，像補全 3D 場景的視野"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 61.7,
+      "rank": 7,
+      "source_section": "hf_papers"
+    },
+    {
+      "id": "1435e40ceeaa932b",
+      "short_tag": "可解釋睡眠分期VLM",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-02 03:00",
+      "importance_score": 74,
+      "popularity_score": 33,
+      "rank_reason_zh": "VLM 應用於醫療判讀，輸出附規則式解釋。",
+      "headline_zh": "SleepVLM 以視覺語言模型判讀睡眠分期，準確度達專家水準，並附上符合 AASM 規則的解釋。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；HF 互動數低，留言內容未公開可查。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "arxiv",
+          "label": "HF Papers 3▲ / 2則留言 (arXiv 2603.26738)",
+          "published_at": "2026-12-02 03:00",
+          "url": "https://huggingface.co/papers/2603.26738"
+        }
+      ],
+      "primary_url": "https://huggingface.co/papers/2603.26738",
+      "wait_what": {
+        "premise_zh": "睡眠分期是把整晚的生理訊號切成數段，標記為清醒、淺睡、深睡或 REM。傳統做法需要專家逐段判讀。這篇論文讓 VLM 直接讀多導睡眠檢查的影像，並依 AASM 規則說明每個判斷依據。",
+        "why_it_matters_to_you_zh": "對 VLM 工程而言，重點在於規則式解釋如何與視覺判斷綁定，可借鏡到需要可稽核輸出的場景。部署端的延遲與顯存數字在摘要中未提供，需讀全文確認。",
+        "glossary_notes": [
+          {
+            "term": "Polysomnography (PSG)",
+            "explain_zh": "整晚同步錄製腦波、心跳、呼吸的多通道睡眠監測"
+          },
+          {
+            "term": "AASM 規則",
+            "explain_zh": "美國睡眠醫學會的判讀標準，像一套固定的 linter 規範"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 56.7,
+      "rank": 8,
+      "source_section": "hf_papers"
+    }
+  ],
+  "sections": [
+    {
+      "source": "hackernews",
+      "label": "HN",
+      "takeaway_zh": "Agent 工具與開放協議持續擴張，但社群對官方敘事的可信度仍保持懷疑。",
+      "top_diagram": {
+        "story_id": "5e0b8e7384530abd",
+        "title_zh": "Mistral Vibe 編碼 Agent 改版流程",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "大型程式碼庫難處理",
+            "detail_zh": "大 repo 需要大量上下文，通用助理難以負荷",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "Le Chat 改名為 Vibe",
+            "detail_zh": "產品轉為編碼 Agent，首頁強調 fine tuning",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "官方未給實測數字",
+            "detail_zh": "頁面未揭露效能、記憶體或成本數據",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "行銷味重，定位不清",
+            "detail_zh": "留言指首頁看不懂，疑似 harness 換名包裝",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "5e0b8e7384530abd",
+          "short_tag": "Mistral Vibe 編碼 Agent",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-05 23:38",
+          "importance_score": 84,
+          "popularity_score": 71,
+          "rank_reason_zh": "新編碼 Agent 直接對應大型 repo 的日常開發痛點",
+          "headline_zh": "Mistral 推出 Vibe 編碼 Agent，主打大型程式碼庫，原 Le Chat 已改名為 Vibe",
+          "community_consensus_zh": "社群認為頁面行銷味重、定位不清，有人質疑只是 harness 換名，尚未見實測回報。",
+          "sentiment_tag": "mixed",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "HN 380▲ / 131則留言",
+              "published_at": "2026-12-05 23:38",
+              "url": "https://news.ycombinator.com/item?id=50774578"
+            }
+          ],
+          "primary_url": "https://mistral.ai/products/vibe/",
+          "wait_what": {
+            "premise_zh": "Mistral 先前的聊天產品叫 Le Chat。FAQ 寫明 Le Chat 已改為 Vibe，代表這次主打的是編碼 Agent 定位。留言區有人懷疑它只是 harness 的換名包裝。",
+            "why_it_matters_to_you_zh": "若它真能有效處理大型 codebase，可直接拿來比對你現有 Agent 工作流的上下文管理與派工成本。但頁面沒有實測數據，需自行用真實 repo 驗證。",
+            "glossary_notes": []
+          },
+          "community_voices": [
+            {
+              "stance": "con",
+              "platform": "hackernews",
+              "author": "dingaling911",
+              "quote_zh": "頁面行銷做得好看，但看不出它和其他 Agent 的差異，fine tuning 這點應該放前面講。",
+              "url": "https://news.ycombinator.com/item?id=50775452"
+            },
+            {
+              "stance": "nuance",
+              "platform": "hackernews",
+              "author": "baoooooooooooo",
+              "quote_zh": "有人問這是不是 harness 換名。FAQ 寫 Le Chat 已改為 Vibe，但首頁本身仍然難懂。",
+              "url": "https://news.ycombinator.com/item?id=50775472"
+            }
+          ],
+          "composite_score": 80.1,
+          "rank": 1,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "e60e38ec0b08d98a",
+          "short_tag": "Anthropic 與 OpenAI 密碼學聯合聲明",
+          "topic_id": "industry",
+          "topic_name": "AI 產業與新模型發布",
+          "published_at_display": "2026-12-06 01:22",
+          "importance_score": 76,
+          "popularity_score": 83,
+          "rank_reason_zh": "兩大實驗室聯合發聲，揭露時程與風險細節仍不明",
+          "headline_zh": "Anthropic 與 OpenAI 發表聯合聲明，談密碼學進展，並表示已向美國政府通報相關弱點",
+          "community_consensus_zh": "社群多數質疑聲明像行銷，也批評揭露細節不足，有人要求更快、更完整地公開。",
+          "sentiment_tag": "critical",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "HN 1057▲ / 718則留言",
+              "published_at": "2026-12-06 01:22",
+              "url": "https://news.ycombinator.com/item?id=50775641"
+            }
+          ],
+          "primary_url": "https://www.anthropic.com/news/joint-statement-cryptography",
+          "wait_what": {
+            "premise_zh": "Anthropic 與 OpenAI 同時發布聯合聲明，談密碼學的最新進展。聲明提到已向美國政府通報弱點，並與政府協商揭露時程。外界目前看不到弱點的實際嚴重度。",
+            "why_it_matters_to_you_zh": "若你的系統依賴特定密碼原語或 SSH、TLS 設定，需要追蹤後續揭露細節。目前沒有可操作的技術資訊，短期內不需要改變部署決策。",
+            "glossary_notes": []
+          },
+          "community_voices": [
+            {
+              "stance": "con",
+              "platform": "hackernews",
+              "author": "bix6",
+              "quote_zh": "兩家公司一直發聯合聲明，內容卻沒說明問題有多嚴重，讀起來像行銷。",
+              "url": "https://news.ycombinator.com/item?id=50775660"
+            },
+            {
+              "stance": "nuance",
+              "platform": "hackernews",
+              "author": "MallocVoidstar",
+              "quote_zh": "聲明說已向政府通報並協商揭露時機，有人則認為答案應該是更快、更完整地揭露。",
+              "url": "https://news.ycombinator.com/item?id=50775691"
+            },
+            {
+              "stance": "con",
+              "platform": "hackernews",
+              "author": "simianwords",
+              "quote_zh": "聲明說弱點一直存在於底層數學，有人看不懂這句話的意思。",
+              "url": "https://news.ycombinator.com/item?id=50775694"
+            }
+          ],
+          "composite_score": 79.9,
+          "rank": 2,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "fde640dfb22ccd82",
+          "short_tag": "OpenAI mcpfs 檔案工具",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-05 21:06",
+          "importance_score": 74,
+          "popularity_score": 76,
+          "rank_reason_zh": "現成 MCP 檔案工具可直接接入 Agent 工作流",
+          "headline_zh": "OpenAI 於 GitHub 公開 mcpfs 專案，以 MCP 協議提供檔案系統工具，細節需讀原始碼確認",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言區沒有實測回饋可參考。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "HN 126▲ / 59則留言",
+              "published_at": "2026-12-05 21:06",
+              "url": "https://news.ycombinator.com/item?id=50773105"
+            }
+          ],
+          "primary_url": "https://github.com/openai/mcpfs",
+          "wait_what": {
+            "premise_zh": "MCP 是讓模型連接外部工具與資料的協議。mcpfs 把檔案系統操作包裝成 MCP 工具，讓 Agent 能讀寫本地檔案。原始資料只有一行摘要，其餘細節需看 repo。",
+            "why_it_matters_to_you_zh": "若你用 Agent 處理本地專案，現成的 MCP server 可省下自寫 tool 的時間。但需檢查權限範圍與寫入控制，避免 Agent 誤改檔案。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 76.8,
+          "rank": 3,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "cb9a0d741c2e562e",
+          "short_tag": "Poincaré 猜想反例預印本",
+          "topic_id": "industry",
+          "topic_name": "AI 產業與新模型發布",
+          "published_at_display": "2026-12-05 09:56",
+          "importance_score": 78,
+          "popularity_score": 71,
+          "rank_reason_zh": "AI 實驗室宣稱的頂級數學突破，待同儕審查確認",
+          "headline_zh": "OpenAI 發布預印本論文，宣稱否證光滑四維 Poincaré 猜想，方法使用 Khovanov homology",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言區沒有實測或數學層面的回饋可參考。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "HN 253▲ / 159則留言",
+              "published_at": "2026-12-05 09:56",
+              "url": "https://news.ycombinator.com/item?id=50769342"
+            }
+          ],
+          "primary_url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+          "wait_what": {
+            "premise_zh": "光滑四維 Poincaré 猜想問的是：與標準四維球面同倫的光滑流形，是否都與它微分同胚。若存在反例，就代表有「外來」的四維球面。本文件是預印本，標題宣稱已找到此類反例。",
+            "why_it_matters_to_you_zh": "這是數學結論，對推論延遲、顯存或 Agent 工作流沒有直接影響。值得留意的是，AI 實驗室開始在頂級數學問題上發表成果，後續可觀察它對 AI 推理能力評測的參考價值。",
+            "glossary_notes": [
+              {
+                "term": "Khovanov homology",
+                "explain_zh": "一種拓撲不變量，像給結構做代數指紋，用來區分形狀。"
+              },
+              {
+                "term": "Exotic 4-sphere",
+                "explain_zh": "形狀與標準四維球面相似，但光滑結構不同的「外來」球面。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 75.6,
+          "rank": 4,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "bcd077b20f26f0bb",
+          "short_tag": "Make Me a Million-Bench 評測",
+          "topic_id": "industry",
+          "topic_name": "AI 產業與新模型發布",
+          "published_at_display": "2026-12-05 09:02",
+          "importance_score": 73,
+          "popularity_score": 72,
+          "rank_reason_zh": "以長期建立公司為目標的新型 Agent 評測",
+          "headline_zh": "Andon Labs 推出 Make Me a Million-Bench，評測 AI 能否在真實世界建立公司",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言區沒有評分方式或分數數據可參考。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "HN 270▲ / 186則留言",
+              "published_at": "2026-12-05 09:02",
+              "url": "https://news.ycombinator.com/item?id=50769052"
+            }
+          ],
+          "primary_url": "https://andonlabs.com/evals/mmm-bench",
+          "wait_what": {
+            "premise_zh": "多數 benchmark 測的是單題答對率。這個評測把目標設成建立公司，考驗長期規劃與工具使用能力。評分方式與任務細節需看原頁面。",
+            "why_it_matters_to_you_zh": "若你在設計 Agent 評測，這類長期任務的 eval 設計值得參考，特別是 ground truth 要怎麼定義。目前沒有公開分數可供比對。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 73.3,
+          "rank": 5,
+          "source_section": "hackernews"
+        }
+      ]
+    },
+    {
+      "source": "github_trending",
+      "label": "GH Trending",
+      "takeaway_zh": "GitHub 熱榜今日聚焦 Agent 工具與本機大模型推論，但多數項目仍缺實測數據。",
+      "top_diagram": {
+        "story_id": "7d8321c30b48b6e4",
+        "title_zh": "llama.cpp 本機推論的基礎路徑",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "各平台需各自適配",
+            "detail_zh": "不同硬體要分別處理編譯與後端，部署成本高。",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "單一 C/C++ 推論核心",
+            "detail_zh": "以 GGUF 量化模型為載體，跨 CPU 與 GPU 執行。",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "生態規模持續擴大",
+            "detail_zh": "累計 137,750 星、26,691 fork，今日增 173 星。",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "實測數據待補足",
+            "detail_zh": "熱榜資料無留言與效能數字，延遲需自行壓測。",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "76608378b6647553",
+          "short_tag": "真實工程師的 Skills 範本",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-06",
+          "importance_score": 84,
+          "popularity_score": 98,
+          "rank_reason_zh": "Agent Skills 實戰範本，今日增星量高。",
+          "headline_zh": "mattpocock/skills 公開作者的 .agents 目錄，整理為工程師可直接參考的 Skills 集合。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；repo 無留言，難判斷 Skills 的實際成效。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +1,125★ / 340,713★ / 28,913 fork",
+              "published_at": "2026-12-06",
+              "url": "https://github.com/mattpocock/skills"
+            }
+          ],
+          "primary_url": "https://github.com/mattpocock/skills",
+          "wait_what": {
+            "premise_zh": "Skills 是把特定工作流封裝成可重複呼叫指令的能力包。此 repo 直接公開作者本人的 .agents 目錄，內容是個人工作習慣的實際樣本。",
+            "why_it_matters_to_you_zh": "可以參考其目錄結構，套用到自家 Agent 工作流，減少重複下指令的成本。但它是個人化設定，移植前需檢查指令與工具權限是否符合團隊規範。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 92.6,
+          "rank": 1,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "7d8321c30b48b6e4",
+          "short_tag": "C/C++ 本機推論引擎",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-06",
+          "importance_score": 88,
+          "popularity_score": 88,
+          "rank_reason_zh": "推論引擎基礎設施，與邊緣部署高度相關。",
+          "headline_zh": "ggml-org/llama.cpp 以 C/C++ 實作 LLM 推論，今日熱榜排名第 7，累計 137,750 星。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；留言資料不足，無法判斷實測體感。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +173★ / 137,750★ / 26,691 fork",
+              "published_at": "2026-12-06",
+              "url": "https://github.com/ggml-org/llama.cpp"
+            }
+          ],
+          "primary_url": "https://github.com/ggml-org/llama.cpp",
+          "wait_what": {
+            "premise_zh": "llama.cpp 是用純 C/C++ 寫成的 LLM 推論程式，不需要依賴大型 Python 框架即可執行模型。它主要以 GGUF 格式的量化模型為載體，讓模型能在 CPU 與各類消費級 GPU 上運作。",
+            "why_it_matters_to_you_zh": "量化後的模型可直接在本機或邊緣裝置執行，能降低雲端推論成本。實際延遲仍取決於硬體與量化等級，需自行壓測 TTFT 與 TPOT。",
+            "glossary_notes": [
+              {
+                "term": "GGUF",
+                "explain_zh": "量化模型的打包檔格式，像已編譯好的可攜式安裝檔。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 89.8,
+          "rank": 2,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "6c8faad5b1f93037",
+          "short_tag": "消費級硬體一鍵跑大模型",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-06",
+          "importance_score": 80,
+          "popularity_score": 90,
+          "rank_reason_zh": "宣稱跨 Intel、AMD、Nvidia、Apple 硬體，仍待實測。",
+          "headline_zh": "Niko1221/Strata 主打一鍵安裝，目標讓大型 AI 模型在 Windows、Linux、Mac 消費級硬體執行。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；repo 無留言，相容性與效能缺乏社群驗證。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +804★ / 52,329★ / 6,060 fork",
+              "published_at": "2026-12-06",
+              "url": "https://github.com/Niko1221/Strata"
+            }
+          ],
+          "primary_url": "https://github.com/Niko1221/Strata",
+          "wait_what": {
+            "premise_zh": "多數本機推論工具要求使用者自行處理驅動、編譯與模型格式。Strata 把推論引擎與安裝流程包成單一安裝檔，目標是讓一般電腦也能跑大模型。它以 C++ 實作，並宣稱支援四大廠牌硬體。",
+            "why_it_matters_to_you_zh": "若宣稱屬實，部署門檻會下降，但推論延遲與顯存需求仍取決於模型大小與量化方式。採用前應用自家模型實測，不宜只看宣傳文字。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 86.2,
+          "rank": 3,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "674f2568edb2dc02",
+          "short_tag": "Agent 操作瀏覽器除錯",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-06",
+          "importance_score": 82,
+          "popularity_score": 85,
+          "rank_reason_zh": "MCP 工具實用，直接連結前端除錯流程。",
+          "headline_zh": "ChromeDevTools 釋出 chrome-devtools-mcp，讓 coding agent 直接調用 Chrome DevTools 功能。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；repo 無留言，實際除錯效果尚待社群回報。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +345★ / 61,096★ / 5,053 fork",
+              "published_at": "2026-12-06",
+              "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+            }
+          ],
+          "primary_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+          "wait_what": {
+            "premise_zh": "MCP 是讓 Agent 呼叫外部工具的標準協議。Chrome DevTools 原本供人手動檢查網頁、網路請求與效能，此專案把這些能力包成 MCP 工具，交給 Agent 使用。",
+            "why_it_matters_to_you_zh": "Agent 可自行開啟頁面、讀取主控台錯誤與網路紀錄，減少前端除錯的來回次數。每次工具呼叫都會佔用 Context，長任務需注意 Context 膨脹。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 85.4,
+          "rank": 4,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "447bd53d556ce346",
+          "short_tag": "免費接入多款 Coding harness",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-06",
+          "importance_score": 78,
+          "popularity_score": 87,
+          "rank_reason_zh": "多 harness 統一入口，但免費額度需自行驗證。",
+          "headline_zh": "Alishahryar1/free-claude-code 讓使用者以免費額度接入 Claude Code、Codex 等多種 harness。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；repo 宣稱的免費額度與服務條款相容性尚無獨立驗證。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +397★ / 77,513★ / 12,111 fork",
+              "published_at": "2026-12-06",
+              "url": "https://github.com/Alishahryar1/free-claude-code"
+            }
+          ],
+          "primary_url": "https://github.com/Alishahryar1/free-claude-code",
+          "wait_what": {
+            "premise_zh": "Coding harness 指 Claude Code、Codex 這類讓模型代寫程式的殼層工具。此專案試圖把不同 harness 的請求轉接到不同模型後端，讓使用者不必各自付費訂閱。",
+            "why_it_matters_to_you_zh": "若要放進日常 Agent 流程，需先確認各服務商的條款與額度。摘要中的 1.3B+ 免費 token 屬於 repo 自述，目前沒有獨立來源佐證。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 84.1,
+          "rank": 5,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "b01295803dfe9891",
+          "short_tag": "本機訓練與推論 UI",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-06",
+          "importance_score": 79,
+          "popularity_score": 85,
+          "rank_reason_zh": "本機訓練與推論一站式，支援多種後端格式。",
+          "headline_zh": "unslothai/unsloth 提供本機 UI，可執行與訓練 LLM 及 diffusion 模型，支援 GGUF 與 MLX。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；摘要列出的新模型支援項目尚待個別驗證。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +181★ / 81,340★ / 7,683 fork",
+              "published_at": "2026-12-06",
+              "url": "https://github.com/unslothai/unsloth"
+            }
+          ],
+          "primary_url": "https://github.com/unslothai/unsloth",
+          "wait_what": {
+            "premise_zh": "Unsloth 過去以加速微調聞名。這次 repo 摘要強調本機 UI，同時涵蓋推論與訓練，並列出 GGUF、MLX 與 FLUX 等格式與模型。",
+            "why_it_matters_to_you_zh": "同一工具同時處理推論與微調，可減少在不同工具之間切換的成本。摘要列出 Qwen4、DeepSeek-V4.1、MiniMax-H3 等模型名稱，需自行核對官方發布與支援版本。",
+            "glossary_notes": [
+              {
+                "term": "MLX",
+                "explain_zh": "Apple 為 Apple Silicon 設計的原生框架，像 Mac 專用加速層。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 83.3,
+          "rank": 6,
+          "source_section": "github_trending"
+        }
+      ]
+    },
+    {
+      "source": "hf_papers",
+      "label": "HF Papers",
+      "takeaway_zh": "今日五篇皆為研究論文，尚無可直接部署的推論工具，視覺生成與 VLM 為主軸。",
+      "top_diagram": {
+        "story_id": "62e605f15f83aee4",
+        "title_zh": "凍結影片擴散骨幹的新視角合成",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "舊方法痛點",
+            "detail_zh": "稀疏視角下難以精準控制相機軌跡",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "凍結骨幹加相機控制",
+            "detail_zh": "保留影片擴散骨幹，外掛精準相機條件模組",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "品質與訓練成本兼顧",
+            "detail_zh": "摘要稱感知品質高、訓練成本低，未附具體數字",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "實測數據待確認",
+            "detail_zh": "目前僅見摘要，缺少基準數字與社群實測回饋",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "62e605f15f83aee4",
+          "short_tag": "視角合成擴散模型",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-03 03:00",
+          "importance_score": 78,
+          "popularity_score": 39,
+          "rank_reason_zh": "影片擴散模型做新視角合成，且強調低訓練成本。",
+          "headline_zh": "研究團隊把影片擴散模型改寫成新視角合成器，凍結骨幹並加入精準相機控制，訓練成本低。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；HF 互動數低，留言內容未公開可查。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 7▲ / 4則留言 (arXiv 2612.06207)",
+              "published_at": "2026-12-03 03:00",
+              "url": "https://huggingface.co/papers/2612.06207"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2612.06207",
+          "wait_what": {
+            "premise_zh": "新視角合成是指從少量照片，推算出相機在沒拍過位置時應看到的畫面。影片擴散模型原本用來生成連續影像。這篇論文把它改成能接受相機軌跡指令，同時保留原模型的生成能力。",
+            "why_it_matters_to_you_zh": "若凍結骨幹加外掛控制成立，部署時可重用既有影片模型權重，減少從頭訓練的算力。對需要相機控制的生成管線，可能省下大量微調成本。",
+            "glossary_notes": [
+              {
+                "term": "Novel View Synthesis",
+                "explain_zh": "由幾張照片補出未拍攝角度，像補全 3D 場景的視野"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 61.7,
+          "rank": 1,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "1435e40ceeaa932b",
+          "short_tag": "可解釋睡眠分期VLM",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-02 03:00",
+          "importance_score": 74,
+          "popularity_score": 33,
+          "rank_reason_zh": "VLM 應用於醫療判讀，輸出附規則式解釋。",
+          "headline_zh": "SleepVLM 以視覺語言模型判讀睡眠分期，準確度達專家水準，並附上符合 AASM 規則的解釋。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；HF 互動數低，留言內容未公開可查。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 3▲ / 2則留言 (arXiv 2603.26738)",
+              "published_at": "2026-12-02 03:00",
+              "url": "https://huggingface.co/papers/2603.26738"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2603.26738",
+          "wait_what": {
+            "premise_zh": "睡眠分期是把整晚的生理訊號切成數段，標記為清醒、淺睡、深睡或 REM。傳統做法需要專家逐段判讀。這篇論文讓 VLM 直接讀多導睡眠檢查的影像，並依 AASM 規則說明每個判斷依據。",
+            "why_it_matters_to_you_zh": "對 VLM 工程而言，重點在於規則式解釋如何與視覺判斷綁定，可借鏡到需要可稽核輸出的場景。部署端的延遲與顯存數字在摘要中未提供，需讀全文確認。",
+            "glossary_notes": [
+              {
+                "term": "Polysomnography (PSG)",
+                "explain_zh": "整晚同步錄製腦波、心跳、呼吸的多通道睡眠監測"
+              },
+              {
+                "term": "AASM 規則",
+                "explain_zh": "美國睡眠醫學會的判讀標準，像一套固定的 linter 規範"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 56.7,
+          "rank": 2,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "d43ce859d2a7fc1a",
+          "short_tag": "影片反推物理屬性",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-03 03:00",
+          "importance_score": 70,
+          "popularity_score": 32,
+          "rank_reason_zh": "前饋網路取代逐場景擬合模擬器，方法路線有別於既有做法。",
+          "headline_zh": "IPE 是前饋網路，直接從真實影片反推逐像素的物理屬性圖，不必為每個場景擬合模擬器。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；HF 互動數低，留言內容未公開可查。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 2▲ / 2則留言 (arXiv 2612.06280)",
+              "published_at": "2026-12-03 03:00",
+              "url": "https://huggingface.co/papers/2612.06280"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2612.06280",
+          "wait_what": {
+            "premise_zh": "物理模擬器通常需要為每個場景手動設定或擬合參數，成本高。這篇論文用前饋網路，從影片的運動模式推出每個像素的物理屬性。靜態畫面只能限定範圍，精確數值要靠觀察運動變化。",
+            "why_it_matters_to_you_zh": "若此方法能穩定運作，前饋推論可取代逐場景最佳化，對批次處理影片的管線有實際價值。摘要未提供推論速度與資源需求，導入前需自行評估。",
+            "glossary_notes": [
+              {
+                "term": "Inverse Physics Engine",
+                "explain_zh": "從影片結果倒推物理參數，與一般模擬器方向相反"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 54.0,
+          "rank": 3,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "b90ae5be4b606407",
+          "short_tag": "眼鏡反光去除基準",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-11-21 03:00",
+          "importance_score": 60,
+          "popularity_score": 30,
+          "rank_reason_zh": "新建多來源基準，並針對眼鏡反光提出專用生成方法。",
+          "headline_zh": "研究團隊發表多來源眼鏡反光資料集，並提出 Ocular-Adaptive Pixel MeanFlow 去除眼鏡反射。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；HF 互動數極低，留言內容未公開可查。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 0▲ / 2則留言 (arXiv 2610.10703)",
+              "published_at": "2026-11-21 03:00",
+              "url": "https://huggingface.co/papers/2610.10703"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2610.10703",
+          "wait_what": {
+            "premise_zh": "眼鏡反光從輕微色偏到嚴重遮擋都有，修正時要保留臉部身分與自然外觀。現有資料集多半只涵蓋單一來源或單一程度。這篇論文同時提供多來源資料與一套自適應去反光方法。",
+            "why_it_matters_to_you_zh": "對視訊會議或手機影像管線，這類基準可用來量化去反光模型的誤差。方法本身的推論成本在摘要中未說明，目前不宜直接套用。",
+            "glossary_notes": [
+              {
+                "term": "MeanFlow",
+                "explain_zh": "一種流匹配生成變體，目標是用較少步數取得樣本"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 47.4,
+          "rank": 4,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "308b614dd96b62f0",
+          "short_tag": "視覺皮層縮放定律",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-11-27 03:00",
+          "importance_score": 55,
+          "popularity_score": 25,
+          "rank_reason_zh": "系統性整理多模態模型規模與腦對齊的關係。",
+          "headline_zh": "研究團隊量測多模態模型規模與視覺皮層腦對齊程度的關係，系統性整理縮放定律趨勢。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；HF 互動數極低，留言內容未公開可查。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 0▲ / 1則留言 (arXiv 2611.36740)",
+              "published_at": "2026-11-27 03:00",
+              "url": "https://huggingface.co/papers/2611.36740"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2611.36740",
+          "wait_what": {
+            "premise_zh": "NeuroAI 會用神經網路模擬感覺皮層，再比對模型內部表徵與真實腦活動的一致程度。過去研究散在不同資料集與模態，難以比較。這篇論文試圖找出可重複的縮放趨勢。",
+            "why_it_matters_to_you_zh": "此研究偏基礎科學，與推論延遲、顯存或 Agent 工作流的直接關聯較弱。若要參考，可看它如何系統化比較不同規模與資料組合的效果。",
+            "glossary_notes": [
+              {
+                "term": "Brain alignment",
+                "explain_zh": "模型內部表徵與腦活動的吻合度，類似擬合優度指標"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 42.3,
+          "rank": 5,
+          "source_section": "hf_papers"
+        }
+      ]
+    },
+    {
+      "source": "lobsters",
+      "label": "Lobsters",
+      "takeaway_zh": "本批次僅 1 筆候選且缺摘要與留言，AI 相關性無法確認，今日不列頭條。",
+      "top_diagram": {
+        "story_id": null,
+        "title_zh": "今日無可列入之頭條",
+        "nodes": []
+      },
+      "items": []
+    },
+    {
+      "source": "devto",
+      "label": "Dev.to",
+      "takeaway_zh": "4 GB 顯存卡可跑 Gemma 4 E2B 長文件，但讀取需 27 分鐘且召回率偏低。",
+      "top_diagram": {
+        "story_id": "8d639d7f79ccafe4",
+        "title_zh": "4 GB 顯卡跑 Gemma 4 E2B 長文件",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "小顯存卡的既定認知",
+            "detail_zh": "常假設需 8 GB 顯存才能穩定跑長文件",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "同模型部署到 4 GB 卡",
+            "detail_zh": "Gemma 4 E2B 跑在 GTX 1650 Ti，測 127k token 文件",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "準確度追平 8 GB 卡",
+            "detail_zh": "但 4 GB 卡讀完 127k token 需 27 分鐘",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "召回率仍偏低",
+            "detail_zh": "兩張卡都只找出約八分之一的隱藏程式碼",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "8d639d7f79ccafe4",
+          "short_tag": "4GB 卡跑 Gemma 4 長文件",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-05 01:57",
+          "importance_score": 84,
+          "popularity_score": 45,
+          "rank_reason_zh": "以實測數據呈現小顯存卡跑長上下文的準確度與速度代價。",
+          "headline_zh": "實測 Gemma 4 E2B 在 4 GB GTX 1650 Ti 準確度追平 8 GB RTX 3050，但長文件讀取需 27 分鐘。",
+          "community_consensus_zh": "留言資料未提供，目前僅見 20 讚與 5 則留言，尚無顯著正反論戰。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "devto",
+              "label": "Dev.to 20 likes / 5 comments",
+              "published_at": "2026-12-05 01:57",
+              "url": "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj"
+            }
+          ],
+          "primary_url": "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj",
+          "wait_what": {
+            "premise_zh": "Gemma 4 E2B 是小型開源模型。作者把它放在 4 GB 顯存的 GTX 1650 Ti 上，對比 8 GB 的 RTX 3050。測試文件長度為 127k token，內容含隱藏程式碼。",
+            "why_it_matters_to_you_zh": "低顯存設備能跑長上下文，但讀取速度可能拖慢工作流。若要用於程式碼審查，召回率偏低需先用 Eval 驗證。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 67.8,
+          "rank": 1,
+          "source_section": "devto"
+        },
+        {
+          "id": "90bb3b9417384ea4",
+          "short_tag": "AI 輔助開發忍者遊戲",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-05 20:22",
+          "importance_score": 46,
+          "popularity_score": 56,
+          "rank_reason_zh": "個人 AI 輔助開發案例，實證資訊有限，僅供參考。",
+          "headline_zh": "作者用 AI 協助開發忍者遊戲，遊戲會從玩家學習。",
+          "community_consensus_zh": "留言資料未提供，僅見 61 讚與 27 則留言，尚無可引用的正反觀點。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "devto",
+              "label": "Dev.to 61 likes / 27 comments",
+              "published_at": "2026-12-05 20:22",
+              "url": "https://dev.to/necoz/i-wanted-to-build-something-using-ai-so-i-made-a-ninja-game-that-learns-from-you-2dpn"
+            }
+          ],
+          "primary_url": "https://dev.to/necoz/i-wanted-to-build-something-using-ai-so-i-made-a-ninja-game-that-learns-from-you-2dpn",
+          "wait_what": {
+            "premise_zh": "作者原本想用 AI 做點東西，最後做成一款忍者遊戲。遊戲標題宣稱會從玩家學習。原始摘要被截斷，細節以原文為準。",
+            "why_it_matters_to_you_zh": "這類個人專案可看出 AI 輔助開發的實際門檻。摘要資訊不足，難判斷可複用的工程做法。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 51.8,
+          "rank": 2,
+          "source_section": "devto"
+        }
+      ]
+    },
+    {
+      "source": "github",
+      "label": "GitHub",
+      "takeaway_zh": "今日僅一則與 AI 工具鏈相關：本機媒體工具附 MCP 介面，社群討論尚少。",
+      "top_diagram": {
+        "story_id": "746daeedfc93dbe8",
+        "title_zh": "本機媒體庫接入 AI 助理流程",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "媒體管理靠手動操作",
+            "detail_zh": "下載與整理需逐一切換工具，AI 助理無法直接呼叫",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "加入 MCP 伺服器與瀏覽器擴充",
+            "detail_zh": "跨 macOS、Windows、Linux 的本機下載庫，提供 MCP 介面",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "助理可經 MCP 呼叫媒體庫",
+            "detail_zh": "原始資料未提供量化效益，實際節省程度待實測確認",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "尚無實測與留言回饋",
+            "detail_zh": "原始資料無留言，權限範圍與穩定性缺乏社群驗證",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "746daeedfc93dbe8",
+          "short_tag": "本機媒體庫加 MCP 介面",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-03 08:24",
+          "importance_score": 58,
+          "popularity_score": 75,
+          "rank_reason_zh": "MCP 介面可讓 AI 助理直接呼叫本機媒體庫，但主體仍是下載工具。",
+          "headline_zh": "Captae 推出本機媒體下載與資料庫工具，附瀏覽器擴充與 MCP 伺服器供 AI 助理呼叫",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；社群以 2,054 顆星與 256 次分叉表達關注。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub 2,054 stars / 256 forks / Rust",
+              "published_at": "2026-12-03 08:24",
+              "url": "https://github.com/sol1560/Captae"
+            }
+          ],
+          "primary_url": "https://github.com/sol1560/Captae",
+          "wait_what": {
+            "premise_zh": "Captae 是跨平台的本機媒體下載與管理工具，支援 macOS、Windows 與 Linux。它附帶瀏覽器擴充功能，用於從網頁擷取媒體。專案另提供 MCP 伺服器，讓 AI 助理能呼叫其功能。",
+            "why_it_matters_to_you_zh": "若你的 Agent 流程需要取得或整理本機影音素材，可透過 MCP 直接接入，省去手動搬運。上線前需檢查 MCP 工具開放的檔案存取範圍與權限。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 67.3,
+          "rank": 1,
+          "source_section": "github"
+        }
+      ]
+    },
+    {
+      "source": "arxiv",
+      "label": "arXiv",
+      "takeaway_zh": "線性表徵假說被拆成七類可檢驗主張，目前僅能依摘要判讀。",
+      "top_diagram": {
+        "story_id": "887bbd338ce87de8",
+        "title_zh": "線性表徵假說的分類與評估框架",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "LRH 說法混雜",
+            "detail_zh": "同一詞隱含多種假設，經驗主張互相衝突",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "拆成七類主張",
+            "detail_zh": "每類定義對應的評估準則",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "可檢驗的主張邊界",
+            "detail_zh": "摘要未提實測數字，待讀全文確認",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "尚無社群討論",
+            "detail_zh": "無留言資料，爭議點需看全文判斷",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "887bbd338ce87de8",
+          "short_tag": "線性表徵假說七類框架",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-04 02:59",
+          "importance_score": 60,
+          "popularity_score": 49,
+          "rank_reason_zh": "唯一候選，提供 LRH 評估框架，但摘要未見實測數據。",
+          "headline_zh": "研究團隊把線性表徵假說的各種說法拆成七類，並為每類定義驗證準則。",
+          "community_consensus_zh": "目前無可用留言資料，尚無顯著正反論戰可評估，僅能依論文摘要判讀。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "arXiv 預印本 / 0 則留言",
+              "published_at": "2026-12-04 02:59",
+              "url": "http://arxiv.org/abs/2612.06321v1"
+            }
+          ],
+          "primary_url": "http://arxiv.org/abs/2612.06321v1",
+          "wait_what": {
+            "premise_zh": "線性表徵假說（LRH）認為，語言模型內部的概念可以用向量空間中的方向來表示。過去文獻對「線性」與「表徵」的定義不一致，導致同一個假說被用來支持不同的經驗主張。本文試圖把這些主張整理清楚。",
+            "why_it_matters_to_you_zh": "若概念確實呈線性方向，probe 與 activation steering 才有可靠的理論依據。但摘要未提供延遲、顯存或成本的實測數字，短期內對部署成本無直接影響。",
+            "glossary_notes": [
+              {
+                "term": "線性表徵假說 (LRH)",
+                "explain_zh": "把模型內部的概念當成空間中的方向，像地圖上的箭頭，方向即意義。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 56.2,
+          "rank": 1,
+          "source_section": "arxiv"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-12-06T15:28+08:00",
+    "llm_provider": "claude",
+    "llm_model": "claude-haiku-5-5",
+    "failover_count": 7,
+    "source_status": {
+      "hackernews": "ok",
+      "reddit": "out-of-credits",
+      "threads": "out-of-credits",
+      "instagram": "out-of-credits",
+      "github_trending": "ok",
+      "github": "ok",
+      "arxiv": "ok",
+      "hf_papers": "ok",
+      "lobsters": "ok",
+      "devto": "ok",
+      "x": "no-results",
+      "xiaohongshu": "optional-off"
+    },
+    "section_errors": [],
+    "raw_candidate_count": 36,
+    "total_curated_count": 20
+  }
+}

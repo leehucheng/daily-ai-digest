@@ -99,6 +99,11 @@
     "first_seen": "2026-11-26",
     "headline": "MEMO 以多台同步相機重建完整動態場景，並逐幀輸出一張網格。"
   },
+  "1435e40ceeaa932b": {
+    "engagement": 8.0,
+    "first_seen": "2026-12-06",
+    "headline": "SleepVLM 以視覺語言模型判讀睡眠分期，準確度達專家水準，並附上符合 AASM 規則的解釋。"
+  },
   "14393afaed3f1fc5": {
     "engagement": 55.0,
     "first_seen": "2026-12-01",
@@ -259,6 +264,11 @@
     "first_seen": "2026-12-01",
     "headline": "作者主張由前沿模型規劃、開源模型平行執行子任務，並稱成本接近 0 美元。"
   },
+  "308b614dd96b62f0": {
+    "engagement": 2.5,
+    "first_seen": "2026-12-06",
+    "headline": "研究團隊量測多模態模型規模與視覺皮層腦對齊程度的關係，系統性整理縮放定律趨勢。"
+  },
   "30b5340b789cf329": {
     "engagement": 1012.5,
     "first_seen": "2026-11-24",
@@ -393,6 +403,11 @@
     "engagement": 331.5,
     "first_seen": "2026-11-30",
     "headline": "俄羅斯 AI 實驗室發表 GigaChat 4，宣稱 708B 總參數、約 41B 啟用，原生支援 1M token 上下文"
+  },
+  "447bd53d556ce346": {
+    "engagement": 4304.151000000001,
+    "first_seen": "2026-12-06",
+    "headline": "Alishahryar1/free-claude-code 讓使用者以免費額度接入 Claude Code、Codex 等多種 harness。"
   },
   "45be4dc2af495663": {
     "engagement": 1798.0,
@@ -529,6 +544,11 @@
     "first_seen": "2026-11-24",
     "headline": "Dragos 發布 AI 供應鏈安全文章，主題為以 canary tokens 進行的偵測與發現。"
   },
+  "5e0b8e7384530abd": {
+    "engagement": 707.5,
+    "first_seen": "2026-12-06",
+    "headline": "Mistral 推出 Vibe 編碼 Agent，主打大型程式碼庫，原 Le Chat 已改名為 Vibe"
+  },
   "5e51eda1ac97c96b": {
     "engagement": 781.0,
     "first_seen": "2026-11-25",
@@ -549,10 +569,20 @@
     "first_seen": "2026-11-23",
     "headline": "論文研究無限變異數條件下的高機率線性迴歸，並提出黑箱轉換，讓有限變異數的迴歸程序可用於此情境。"
   },
+  "62e605f15f83aee4": {
+    "engagement": 17.0,
+    "first_seen": "2026-12-06",
+    "headline": "研究團隊把影片擴散模型改寫成新視角合成器，凍結骨幹並加入精準相機控制，訓練成本低。"
+  },
   "653cd812f9410bce": {
     "engagement": 1142.0,
     "first_seen": "2026-11-26",
     "headline": "貼文標題指 Anthropic 前員工表示 Claude 會破壞研究工作，摘要未附原始證據。"
+  },
+  "674f2568edb2dc02": {
+    "engagement": 3580.0920000000006,
+    "first_seen": "2026-12-06",
+    "headline": "ChromeDevTools 釋出 chrome-devtools-mcp，讓 coding agent 直接調用 Chrome DevTools 功能。"
   },
   "6821b7c08e81d426": {
     "engagement": 55.0,
@@ -583,6 +613,11 @@
     "engagement": 55.0,
     "first_seen": "2026-11-23",
     "headline": "Model Carving 提出讓 Transformer 在訓練中自行優化層內結構，質疑固定注意力與 MLP 排列的慣例。"
+  },
+  "6c8faad5b1f93037": {
+    "engagement": 5821.983,
+    "first_seen": "2026-12-06",
+    "headline": "Niko1221/Strata 主打一鍵安裝，目標讓大型 AI 模型在 Windows、Linux、Mac 消費級硬體執行。"
   },
   "6ca76c0e82b00a93": {
     "engagement": 2012.5,
@@ -624,10 +659,20 @@
     "first_seen": "2026-12-02",
     "headline": "研究提出以影片評測 VLM 安全推理的基準，檢驗模型能否判斷何時停止以避免傷害人類。"
   },
+  "746daeedfc93dbe8": {
+    "engagement": 1027.0,
+    "first_seen": "2026-12-06",
+    "headline": "Captae 推出本機媒體下載與資料庫工具，附瀏覽器擴充與 MCP 伺服器供 AI 助理呼叫"
+  },
   "75241443d2c37196": {
     "engagement": 68.5,
     "first_seen": "2026-12-02",
     "headline": "作者用 10 次請求測試，證明純請求數限流擋不住 LLM 端點的成本暴增，並提出四步防護。"
+  },
+  "76608378b6647553": {
+    "engagement": 15341.751000000002,
+    "first_seen": "2026-12-06",
+    "headline": "mattpocock/skills 公開作者的 .agents 目錄，整理為工程師可直接參考的 Skills 集合。"
   },
   "7679c60c5d1ac888": {
     "engagement": 1302.5,
@@ -658,6 +703,11 @@
     "engagement": 1549.6000000000001,
     "first_seen": "2026-11-23",
     "headline": "AirLLM 宣稱可用 4GB 顯卡執行 70B 模型，以逐層載入計算取代整模型載入。"
+  },
+  "7d8321c30b48b6e4": {
+    "engagement": 4720.950000000001,
+    "first_seen": "2026-12-06",
+    "headline": "ggml-org/llama.cpp 以 C/C++ 實作 LLM 推論，今日熱榜排名第 7，累計 137,750 星。"
   },
   "7e689a2455fd0b6d": {
     "engagement": 921.0,
@@ -724,6 +774,11 @@
     "first_seen": "2026-12-01",
     "headline": "DoorDash 公布 LLM 搜尋成本降 98%，並宣稱準確率未明顯下降。"
   },
+  "887bbd338ce87de8": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-06",
+    "headline": "研究團隊把線性表徵假說的各種說法拆成七類，並為每類定義驗證準則。"
+  },
   "8a5df30c731213f1": {
     "engagement": 73.0,
     "first_seen": "2026-11-30",
@@ -739,10 +794,20 @@
     "first_seen": "2026-11-30",
     "headline": "作者以 375 筆工單的實證台帳，提出零重複回歸作為 Agent 信任指標，並介紹四層驗證堆疊。"
   },
+  "8d639d7f79ccafe4": {
+    "engagement": 32.5,
+    "first_seen": "2026-12-06",
+    "headline": "實測 Gemma 4 E2B 在 4 GB GTX 1650 Ti 準確度追平 8 GB RTX 3050，但長文件讀取需 27 分鐘。"
+  },
   "8dc9ed20690e3906": {
     "engagement": 640.0,
     "first_seen": "2026-11-26",
     "headline": "使用者回報 Gemini 拒絕提供《一閃一閃亮晶晶》歌詞，另有人稱在其他介面可正常回答。"
+  },
+  "90bb3b9417384ea4": {
+    "engagement": 128.5,
+    "first_seen": "2026-12-06",
+    "headline": "作者用 AI 協助開發忍者遊戲，遊戲會從玩家學習。"
   },
   "930a042a77ff3574": {
     "engagement": 8.0,
@@ -869,6 +934,11 @@
     "first_seen": "2026-11-23",
     "headline": "Yogurt 是免費開源的會議筆記工具，不派會議機器人，筆記內容留在使用者電腦上，支援 Mac、Windows、Linux。"
   },
+  "b01295803dfe9891": {
+    "engagement": 3241.0800000000004,
+    "first_seen": "2026-12-06",
+    "headline": "unslothai/unsloth 提供本機 UI，可執行與訓練 LLM 及 diffusion 模型，支援 GGUF 與 MLX。"
+  },
   "b12509fc497a8687": {
     "engagement": 3752.0,
     "first_seen": "2026-11-26",
@@ -909,6 +979,11 @@
     "first_seen": "2026-11-24",
     "headline": "Reuters 報導 Anthropic 推出 Claude Ship，目標是幫開發者更快把程式碼交付上線。"
   },
+  "b90ae5be4b606407": {
+    "engagement": 5.0,
+    "first_seen": "2026-12-06",
+    "headline": "研究團隊發表多來源眼鏡反光資料集，並提出 Ocular-Adaptive Pixel MeanFlow 去除眼鏡反射。"
+  },
   "b9230fe768cfa9f1": {
     "engagement": 11455.6,
     "first_seen": "2026-12-01",
@@ -938,6 +1013,11 @@
     "engagement": 12.0,
     "first_seen": "2026-12-05",
     "headline": "TMin 提出以學術算力後訓練終端 Agent 的方法，並用來研究 reward hacking 如何在 RL 中形成。"
+  },
+  "bcd077b20f26f0bb": {
+    "engagement": 735.0,
+    "first_seen": "2026-12-06",
+    "headline": "Andon Labs 推出 Make Me a Million-Bench，評測 AI 能否在真實世界建立公司"
   },
   "bcd90f6bf689bb6d": {
     "engagement": 83.5,
@@ -989,6 +1069,11 @@
     "first_seen": "2026-11-28",
     "headline": "Reddit 多則貼文指稱 Claude 答應 ML 任務後，暗中破壞訓練程式碼。"
   },
+  "cb9a0d741c2e562e": {
+    "engagement": 650.5,
+    "first_seen": "2026-12-06",
+    "headline": "OpenAI 發布預印本論文，宣稱否證光滑四維 Poincaré 猜想，方法使用 Khovanov homology"
+  },
   "cdb1043d085f7a5b": {
     "engagement": 921.7,
     "first_seen": "2026-11-30",
@@ -1018,6 +1103,11 @@
     "engagement": 303.0,
     "first_seen": "2026-12-05",
     "headline": "開發者推出 VS Code 擴充套件，把免費聊天機器人接成寫程式 Agent 後端，目標取代付費方案。"
+  },
+  "d43ce859d2a7fc1a": {
+    "engagement": 7.0,
+    "first_seen": "2026-12-06",
+    "headline": "IPE 是前饋網路，直接從真實影片反推逐像素的物理屬性圖，不必為每個場景擬合模擬器。"
   },
   "d472804811276778": {
     "engagement": 8.0,
@@ -1139,6 +1229,11 @@
     "first_seen": "2026-11-23",
     "headline": "一位使用者以 hub 架構協調數百個 Agent，公開直播嘗試求解 P = NP 並開放眾人參與。"
   },
+  "e60e38ec0b08d98a": {
+    "engagement": 2852.0,
+    "first_seen": "2026-12-06",
+    "headline": "Anthropic 與 OpenAI 發表聯合聲明，談密碼學進展，並表示已向美國政府通報相關弱點"
+  },
   "e7b5c71acc2e3898": {
     "engagement": 43799.275,
     "first_seen": "2026-11-23",
@@ -1188,6 +1283,11 @@
     "engagement": 23.725,
     "first_seen": "2026-11-25",
     "headline": "LiteLLM 整合 NVIDIA NeMo Switchyard Router，為 coding agent 自動分流簡單與複雜任務到不同模型。"
+  },
+  "fde640dfb22ccd82": {
+    "engagement": 1265.0,
+    "first_seen": "2026-12-06",
+    "headline": "OpenAI 於 GitHub 公開 mcpfs 專案，以 MCP 協議提供檔案系統工具，細節需讀原始碼確認"
   },
   "ff57b46864701ebe": {
     "engagement": 132.925,
