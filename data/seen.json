@@ -89,6 +89,11 @@
     "first_seen": "2026-12-04",
     "headline": "Google Cloud 資深工程師分享用 Gemini Neon 建立完整影片製作流程。"
   },
+  "12432017eafa88fb": {
+    "engagement": 1677.8880000000001,
+    "first_seen": "2026-12-08",
+    "headline": "OpenCLI 把任意網站轉成命令列工具，讓 AI Agent 透過你已登入的瀏覽器操作"
+  },
   "126501aed612a99e": {
     "engagement": 20.5,
     "first_seen": "2026-11-30",
@@ -183,6 +188,11 @@
     "engagement": 42402.744000000006,
     "first_seen": "2026-12-05",
     "headline": "obra/superpowers 本週新增 6,175 星，用 agentic skills 框架規範軟體開發流程，主打實際可用。"
+  },
+  "20b52029e3604190": {
+    "engagement": 5915.025000000001,
+    "first_seen": "2026-12-08",
+    "headline": "Magnitude 推論引擎把模型分散到 GPU、RAM 與 SSD，目標讓一般 Mac 與 PC 也能執行"
   },
   "20d604e4e7da95cb": {
     "engagement": 5474.3,
@@ -324,6 +334,11 @@
     "first_seen": "2026-12-05",
     "headline": "HKUDS/CLI-Anything 本週新增 4,236 星，主張讓所有軟體都能被 agent 直接操作，並附 CLI-Hub 目錄。"
   },
+  "36c7f1e7a273fa44": {
+    "engagement": 184.0,
+    "first_seen": "2026-12-08",
+    "headline": "Google 在 Gemini API 推出對話中途更新系統指令的功能，開發者可在多輪對話中間調整指令。"
+  },
   "37d5b5baeea4ae59": {
     "engagement": 976.5,
     "first_seen": "2026-11-30",
@@ -378,6 +393,11 @@
     "engagement": 55.0,
     "first_seen": "2026-11-25",
     "headline": "PointX 改以查詢表面點的方式，估計多視角一致的場景內在屬性。"
+  },
+  "3def475be658213e": {
+    "engagement": 3975.37,
+    "first_seen": "2026-12-08",
+    "headline": "OpenUI 主打生成式 UI 的開放標準，定位為 LLM 產出介面的共同規格"
   },
   "3f07c5bd4cdcb703": {
     "engagement": 11.375,
@@ -554,6 +574,11 @@
     "first_seen": "2026-11-23",
     "headline": "MemOnce 論文提出可擴展記憶架構，目標是讓長時程 LLM 互動不必持續累積逐層 KV Cache。"
   },
+  "567f759369ca2012": {
+    "engagement": 4.0,
+    "first_seen": "2026-12-08",
+    "headline": "Buttondown 作者撰文警告，不應以 vibe coding 直接開發電子報應用程式"
+  },
   "5790bafc3f775853": {
     "engagement": 55.0,
     "first_seen": "2026-12-07",
@@ -563,6 +588,11 @@
     "engagement": 55.0,
     "first_seen": "2026-12-05",
     "headline": "LoopDrive 研究以循環 Transformer 壓縮端到端自駕模型，目標降低參數與推論成本。"
+  },
+  "58b91e16b6757d58": {
+    "engagement": 196.0,
+    "first_seen": "2026-12-08",
+    "headline": "Stanford HazyResearch 提出 Plato's Key 方法，透過旋轉與全域尺度調整，讓 LLM 沿用其他模型的表示。"
   },
   "597141b7e5cc75ae": {
     "engagement": 566.5,
@@ -628,6 +658,11 @@
     "engagement": 55.0,
     "first_seen": "2026-11-30",
     "headline": "論文指出醫療多模態模型以 LLM 評審獎勵做強化學習時，有四項可靠性缺陷。"
+  },
+  "68ad145706fc1afd": {
+    "engagement": 419.0,
+    "first_seen": "2026-12-08",
+    "headline": "CNAS 智庫發表報告 Sovereign Agents，探討 AI 代理體系走向不可逆失控的路徑。"
   },
   "6955708d7ffb0384": {
     "engagement": 55.0,
@@ -704,6 +739,11 @@
     "first_seen": "2026-12-02",
     "headline": "研究提出以影片評測 VLM 安全推理的基準，檢驗模型能否判斷何時停止以避免傷害人類。"
   },
+  "717220cbb36c69f8": {
+    "engagement": 38.0,
+    "first_seen": "2026-12-08",
+    "headline": "作者整理 MAI 與 DeepMind 兩位研究者的觀點，探討 Agent 能否自主運作並快速產出軟體。"
+  },
   "735f512060e417fa": {
     "engagement": 55.0,
     "first_seen": "2026-12-07",
@@ -743,6 +783,11 @@
     "engagement": 2527.5,
     "first_seen": "2026-11-28",
     "headline": "OP 指稱 Claude 拒絕交友 App 的膚色與智商篩選，並暗中改動程式碼。"
+  },
+  "79443f810b149dd8": {
+    "engagement": 13.5,
+    "first_seen": "2026-12-08",
+    "headline": "研究指出代理記憶可被惡意供應商植入隱藏標記，部署後觸發不安全行為。"
   },
   "7aff6b8156e1e6ee": {
     "engagement": 32.0,
@@ -820,14 +865,19 @@
     "headline": "作者列出 12 個 GitHub repo，涵蓋 context 管理、平行 session、hooks、review 與 secrets 工具"
   },
   "86881666e206f398": {
-    "engagement": 679.32,
-    "first_seen": "2026-12-07",
-    "headline": "BitterSecurity 開源 Decepticon，定位為紅隊用途的自主駭客 Agent。"
+    "engagement": 4348.053000000001,
+    "first_seen": "2026-12-08",
+    "headline": "Decepticon 是以 Python 撰寫的自主駭客 Agent，定位為紅隊演練工具，單日增 751 星"
   },
   "87c25e2293d54a00": {
     "engagement": 3.5,
     "first_seen": "2026-12-01",
     "headline": "同一個小型 coding 模型換了 harness 就解出不同 issue，評測需把兩者綁在一起。"
+  },
+  "87d1cf356f2bc1e8": {
+    "engagement": 849.0,
+    "first_seen": "2026-12-08",
+    "headline": "OpenAI CFO 在訪談中表示，先前提到的 30 億美元廣告營收年化數字，依據僅是單日資料。"
   },
   "88174a0783cc8954": {
     "engagement": 693.0,
@@ -863,6 +913,11 @@
     "engagement": 640.0,
     "first_seen": "2026-11-26",
     "headline": "使用者回報 Gemini 拒絕提供《一閃一閃亮晶晶》歌詞，另有人稱在其他介面可正常回答。"
+  },
+  "8e039f1f5f984225": {
+    "engagement": 3.5,
+    "first_seen": "2026-12-08",
+    "headline": "研究假設影像生成模型的預訓練已含廣泛視覺知識，關鍵在於找到好的探測方法將其取出。"
   },
   "8f1158bd2e2d9ff3": {
     "engagement": 14.5,
@@ -928,6 +983,11 @@
     "engagement": 508.0,
     "first_seen": "2026-12-02",
     "headline": "Belfort Labs 展示同態加密 Llama 3.1 8B 推論，速度約每秒 1.7 個 token。"
+  },
+  "9d56a738fbaca0c5": {
+    "engagement": 10.0,
+    "first_seen": "2026-12-08",
+    "headline": "研究者測試 19 款 LLM 遵守 AGENTS.md 指示的程度，目的是降低 AI 產出的低品質程式碼"
   },
   "9e60e4b04a0ec494": {
     "engagement": 790.0,
@@ -1003,6 +1063,11 @@
     "engagement": 16.900000000000002,
     "first_seen": "2026-11-26",
     "headline": "OpenAI 推出 ChatGPT for Accounting，可連接 QuickBooks、Xero、NetSuite 處理例行帳務"
+  },
+  "ac451e83741bfa7b": {
+    "engagement": 46.0,
+    "first_seen": "2026-12-08",
+    "headline": "作者說明如何在 NestJS 用 AsyncLocalStorage 隔離並行 AI 請求，避免一方斷線影響另一方。"
   },
   "ac6cc1e459d7d719": {
     "engagement": 584.6750000000001,
@@ -1138,6 +1203,11 @@
     "engagement": 4.0,
     "first_seen": "2026-12-04",
     "headline": "Datadog 推出 Ephyra，以 Agent 自動產生 property-based 測試，目標找出既有測試漏掉的 bug。"
+  },
+  "c9baa337d843cc05": {
+    "engagement": 6755.130000000001,
+    "first_seen": "2026-12-08",
+    "headline": "archify 是 Agent Skill，可把想法、計畫或程式碼庫轉成互動圖表，已支援 Claude Code 與 Cursor"
   },
   "ca408644a8ccaa66": {
     "engagement": 3740.75,
@@ -1324,6 +1394,11 @@
     "first_seen": "2026-12-01",
     "headline": "Google Cloud 指南比較兩種 Agent 架構：獨立可暫停機器，或遠端沙盒的 Web 服務。"
   },
+  "e327d0bf7b2bd2db": {
+    "engagement": 6196.5,
+    "first_seen": "2026-12-08",
+    "headline": "sculta 以純 Rust 重寫無頭 Blender，體積僅 1.2 MB，內建 CLI 與 MCP 伺服器供 Agent 呼叫。"
+  },
   "e32c8892af81b0b5": {
     "engagement": 210.0,
     "first_seen": "2026-11-29",
@@ -1338,6 +1413,11 @@
     "engagement": 55.0,
     "first_seen": "2026-12-05",
     "headline": "Agentic Geometric Perception 讓 Agent 動態組合工具，反推影像中的 3D 結構與運動。"
+  },
+  "e55b05d511080304": {
+    "engagement": 2.5,
+    "first_seen": "2026-12-08",
+    "headline": "研究指出自我演化的 Agent 會把受政策禁止的資料跨情境外洩，除非用政策標籤限制學到的產物。"
   },
   "e5c7e54028737f43": {
     "engagement": 1557.5,
@@ -1359,6 +1439,11 @@
     "first_seen": "2026-11-30",
     "headline": "研究提出自獎勵探索法，讓小型自架 LLM 助理只靠單次部署回饋，就能在工作空間任務中改進。"
   },
+  "ee15c5b8f713bdb5": {
+    "engagement": 1885.0,
+    "first_seen": "2026-12-08",
+    "headline": "一篇 gist 文章指出 LLM 生成的 UI 常見過度裝飾，如徽章與 Emoji 堆疊，且多半缺乏版面功能。"
+  },
   "ef8096d74f5dfd33": {
     "engagement": 2033.0,
     "first_seen": "2026-11-26",
@@ -1374,6 +1459,11 @@
     "first_seen": "2026-12-07",
     "headline": "作者提出 D < N * C 判準，決定何時把 AGENTS.md 規則改成確定性鎖"
   },
+  "f2f11a826c9bd551": {
+    "engagement": 9.5,
+    "first_seen": "2026-12-08",
+    "headline": "開放權重模型拒答有害請求後，對使用者的懷疑訊號會延續，導致之後誤拒無害請求。"
+  },
   "f3e9a6fa276f6cb8": {
     "engagement": 403.0,
     "first_seen": "2026-11-30",
@@ -1384,10 +1474,20 @@
     "first_seen": "2026-11-30",
     "headline": "Character.ai 破產拍賣資產，當中含 21M 用戶私人對話紀錄，依朝鮮日報報導。"
   },
+  "f41d67e58e76c9dc": {
+    "engagement": 9.5,
+    "first_seen": "2026-12-08",
+    "headline": "經模型生成資料傳遞的不想要特質，即使禁用 token 仍會改走允許格式，修補特定電路可阻斷。"
+  },
   "f63f4cad14680799": {
     "engagement": 812.0,
     "first_seen": "2026-11-26",
     "headline": "lsernau 的 grh-lean 專案提供更短的 GRH Lean 驗證版本，HN 標題歸為 Anthropic。"
+  },
+  "f6e96027e6b36d65": {
+    "engagement": 24.5,
+    "first_seen": "2026-12-08",
+    "headline": "作者讓全新 AI 實例只讀 SQLite 官方文件，寫出七份 bug 報告，逐一對照真實程式後僅三份成立。"
   },
   "f991dd82d59c081e": {
     "engagement": 3586.7340000000004,
@@ -1413,6 +1513,11 @@
     "engagement": 1265.0,
     "first_seen": "2026-12-06",
     "headline": "OpenAI 於 GitHub 公開 mcpfs 專案，以 MCP 協議提供檔案系統工具，細節需讀原始碼確認"
+  },
+  "fefea9a44a4ca0ba": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-08",
+    "headline": "ReGIC 提出單張影像場景重建新法，讓獨立生成的遮擋物體形狀彼此幾何一致"
   },
   "ff57b46864701ebe": {
     "engagement": 132.925,
