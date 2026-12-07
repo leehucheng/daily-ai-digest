@@ -224,6 +224,16 @@
     "first_seen": "2026-12-02",
     "headline": "OnQue 提出串流 3D 視覺定位的空間記憶方法，避開 3DGS 預先儲存語意造成的儲存與運算負擔。"
   },
+  "25ccf90f4c6eb2a6": {
+    "engagement": 1066.0,
+    "first_seen": "2026-12-07",
+    "headline": "Hatchery 團隊比較 Agent 記憶方案，結論偏向保留原始日誌供搜尋，而非壓縮摘要。"
+  },
+  "25d492ff51142e49": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-07",
+    "headline": "作者提出函數空間終點預測，用部分訓練軌跡估計模型最終的單一樣本行為，降低預訓練成本。"
+  },
   "25de172961fa6186": {
     "engagement": 21373.625,
     "first_seen": "2026-12-01",
@@ -293,6 +303,11 @@
     "engagement": 55.0,
     "first_seen": "2026-11-25",
     "headline": "DiaCap 以單一 audiovisual LLM 同時產出逐句轉寫、時間戳與說話者外觀描述。"
+  },
+  "32c0fd2580b19fd0": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-07",
+    "headline": "PIVOT 提出統一 Agent 框架，處理串流長影片問答，問題可能關於過去、現在或未來。"
   },
   "33318b8fb39a6616": {
     "engagement": 58.0,
@@ -379,6 +394,11 @@
     "first_seen": "2026-11-28",
     "headline": "作家 Gabino Iglesias 批評經紀人用 AI 偵測軟體檢查稿件，認為這是不稱職的做法。"
   },
+  "4067f4c7924d40bf": {
+    "engagement": 617.5,
+    "first_seen": "2026-12-07",
+    "headline": "作者把約 100 美元的無人機交給 Claude 操作，並附上一組任務指令。"
+  },
   "41743dc9b9a9d596": {
     "engagement": 2436.5,
     "first_seen": "2026-11-23",
@@ -449,6 +469,11 @@
     "first_seen": "2026-11-30",
     "headline": "Pippin 讓使用者從任何裝置傳訊給自己的 Agent，以 Show HN 形式發布。"
   },
+  "4b78f72856203916": {
+    "engagement": 4742.577,
+    "first_seen": "2026-12-07",
+    "headline": "Infisical 以開源平台管理機密、憑證與存取權限，並將範圍延伸到 AI Agent。"
+  },
   "4d439123d261df52": {
     "engagement": 1146.5,
     "first_seen": "2026-12-01",
@@ -494,6 +519,11 @@
     "first_seen": "2026-11-25",
     "headline": "智譜發布 GLM-5.4，宣稱首次採用循環 Transformer 架構以強化通用程式能力"
   },
+  "50b67e0f3ab3310f": {
+    "engagement": 13.5,
+    "first_seen": "2026-12-07",
+    "headline": "WebRelay 以計畫優先方式合成可驗證的長程瀏覽器任務，並檢查執行過程而非只看最終答案。"
+  },
   "5119506436cca9e8": {
     "engagement": 447.85,
     "first_seen": "2026-11-24",
@@ -524,10 +554,20 @@
     "first_seen": "2026-11-23",
     "headline": "MemOnce 論文提出可擴展記憶架構，目標是讓長時程 LLM 互動不必持續累積逐層 KV Cache。"
   },
+  "5790bafc3f775853": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-07",
+    "headline": "Re-Aim 提出免訓練閉環修正，可插入六個已釋出的影片世界模型，校正相機軌跡漂移。"
+  },
   "57b1a399e1a743fd": {
     "engagement": 55.0,
     "first_seen": "2026-12-05",
     "headline": "LoopDrive 研究以循環 Transformer 壓縮端到端自駕模型，目標降低參數與推論成本。"
+  },
+  "597141b7e5cc75ae": {
+    "engagement": 566.5,
+    "first_seen": "2026-12-07",
+    "headline": "Claude 新版被發現會消耗使用者自身 Token，用來整理 bug report 寄給 Anthropic。"
   },
   "5ae81d1ebdcc8ce3": {
     "engagement": 3.9000000000000004,
@@ -629,6 +669,11 @@
     "first_seen": "2026-12-04",
     "headline": "Claude Code 開始對多數 1M 模型預設 400k 自動壓縮，可用 /autocompact 1m 切回完整視窗。"
   },
+  "6db9408b51681920": {
+    "engagement": 6.5,
+    "first_seen": "2026-12-07",
+    "headline": "研究者找出 VLM 的關鍵注意力頭，用投影式引導提升方向關係判斷，一般視覺問答未見受損。"
+  },
   "6eba842fa7906c0f": {
     "engagement": 11.5,
     "first_seen": "2026-12-01",
@@ -658,6 +703,11 @@
     "engagement": 6.0,
     "first_seen": "2026-12-02",
     "headline": "研究提出以影片評測 VLM 安全推理的基準，檢驗模型能否判斷何時停止以避免傷害人類。"
+  },
+  "735f512060e417fa": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-07",
+    "headline": "AOPSI 讓世界動作模型用輔助的 on-policy 自我改進，減少專家示範造成的動作曝光偏差。"
   },
   "746daeedfc93dbe8": {
     "engagement": 1027.0,
@@ -729,6 +779,11 @@
     "first_seen": "2026-11-24",
     "headline": "rust-anything 提供逐段把應用程式改寫成 Rust 的流程，每一步都比對原程式的行為紀錄。"
   },
+  "81954b06968994f6": {
+    "engagement": 1807.083,
+    "first_seen": "2026-12-07",
+    "headline": "jesdga95 釋出 basalt，這是以 C++ 撰寫、專為 NVIDIA Blackwell 最佳化的本地推論引擎。"
+  },
   "8240c66d18948650": {
     "engagement": 678.0,
     "first_seen": "2026-12-02",
@@ -763,6 +818,11 @@
     "engagement": 278.52500000000003,
     "first_seen": "2026-11-30",
     "headline": "作者列出 12 個 GitHub repo，涵蓋 context 管理、平行 session、hooks、review 與 secrets 工具"
+  },
+  "86881666e206f398": {
+    "engagement": 679.32,
+    "first_seen": "2026-12-07",
+    "headline": "BitterSecurity 開源 Decepticon，定位為紅隊用途的自主駭客 Agent。"
   },
   "87c25e2293d54a00": {
     "engagement": 3.5,
@@ -804,6 +864,11 @@
     "first_seen": "2026-11-26",
     "headline": "使用者回報 Gemini 拒絕提供《一閃一閃亮晶晶》歌詞，另有人稱在其他介面可正常回答。"
   },
+  "8f1158bd2e2d9ff3": {
+    "engagement": 14.5,
+    "first_seen": "2026-12-07",
+    "headline": "VideoPkg 讓小型視覺語言 Agent 用可執行程式碼做影片推理，並以 SFT 加 RL 提升長影片理解。"
+  },
   "90bb3b9417384ea4": {
     "engagement": 128.5,
     "first_seen": "2026-12-06",
@@ -813,6 +878,11 @@
     "engagement": 8.0,
     "first_seen": "2026-11-30",
     "headline": "BiSAT 提出語意與聲學雙向對齊的語音 tokenizer，目標是在低位元率下保留語言內容與聲學細節。"
+  },
+  "96275b639918c7f8": {
+    "engagement": 2.5,
+    "first_seen": "2026-12-07",
+    "headline": "BennuFork 讓 coding agent 在開發階段寫機器人控制器，並以平行分岔擴展每項任務的工作量。"
   },
   "9636993dcbefcb0f": {
     "engagement": 72.5,
@@ -839,6 +909,11 @@
     "first_seen": "2026-11-28",
     "headline": "nexu-io 開源 opengame，讓 Claude Code、Codex、DeepSeek 等 20 餘種編碼 Agent 協作製作 3D 與小遊戲。"
   },
+  "9c5bc6e00716763f": {
+    "engagement": 339.5,
+    "first_seen": "2026-12-07",
+    "headline": "研究者在模擬商店測試現成 LLM Agent，觀察其能否自動經營到破產或購買非法商品。"
+  },
   "9c65820108af3eb4": {
     "engagement": 2.5,
     "first_seen": "2026-12-05",
@@ -854,10 +929,20 @@
     "first_seen": "2026-12-02",
     "headline": "Belfort Labs 展示同態加密 Llama 3.1 8B 推論，速度約每秒 1.7 個 token。"
   },
+  "9e60e4b04a0ec494": {
+    "engagement": 790.0,
+    "first_seen": "2026-12-07",
+    "headline": "Blender 外掛內建 MCP 伺服器，讓 ChatGPT、Claude、Ollama 等模型直接操作 3D 場景與 bpy 腳本。"
+  },
   "a20805e4e2a8c492": {
     "engagement": 791.5,
     "first_seen": "2026-12-02",
     "headline": "Requesty 文章比較 Claude 5 分鐘與 GPT 30 分鐘 prompt cache，量化閒置停頓的成本。"
+  },
+  "a30369a1d2546e51": {
+    "engagement": 2390.8500000000004,
+    "first_seen": "2026-12-07",
+    "headline": "jundot 推出 omlx，為 Apple Silicon 提供連續批次與 SSD 快取的 LLM 推論伺服器。"
   },
   "a306cf002b916499": {
     "engagement": 982.0,
@@ -969,6 +1054,11 @@
     "first_seen": "2026-12-01",
     "headline": "一款 AI 遊戲遭六個 Google 帳號重複使用免費額度，作者追查時發現瀏覽器會主動揭露識別資訊。"
   },
+  "b4c254a78702c164": {
+    "engagement": 1036.5,
+    "first_seen": "2026-12-07",
+    "headline": "ibelick 公開 skills 倉庫，主題為以 Agent 製作事物，目前公開摘要僅一句話。"
+  },
   "b810e4987099c7e7": {
     "engagement": 1213.55,
     "first_seen": "2026-12-04",
@@ -998,6 +1088,11 @@
     "engagement": 467.0,
     "first_seen": "2026-11-30",
     "headline": "作者與 Claude 協作分析天文資料，找出一顆矮行星候選天體。"
+  },
+  "baa1270d3f5aa31a": {
+    "engagement": 41.5,
+    "first_seen": "2026-12-07",
+    "headline": "ORGWorld 提出新基準，測試 AI Agent 能否當公司同事，推斷責任、重排工作並與同事協作。"
   },
   "bad79ba3f89b4e13": {
     "engagement": 55.0,
@@ -1074,6 +1169,11 @@
     "first_seen": "2026-12-06",
     "headline": "OpenAI 發布預印本論文，宣稱否證光滑四維 Poincaré 猜想，方法使用 Khovanov homology"
   },
+  "cd4c629de4105b59": {
+    "engagement": 987.5,
+    "first_seen": "2026-12-07",
+    "headline": "路透社報導，美國 NSA 正評估限制 AI 驅動的密碼學研究。"
+  },
   "cdb1043d085f7a5b": {
     "engagement": 921.7,
     "first_seen": "2026-11-30",
@@ -1083,6 +1183,11 @@
     "engagement": 949.0,
     "first_seen": "2026-12-01",
     "headline": "開發者展示以 Gemini 4 產生權重程式碼，作為 LLM 初始權重的實驗。"
+  },
+  "cf5354efe4cba575": {
+    "engagement": 14979.465,
+    "first_seen": "2026-12-07",
+    "headline": "RinDig 推出 icm-architect，把資料夾結構設計成 Agent 架構，並可重整既有資料夾。"
   },
   "cfe852a6aa103486": {
     "engagement": 44.5,
@@ -1098,6 +1203,11 @@
     "engagement": 2113.8,
     "first_seen": "2026-12-04",
     "headline": "據 X 轉述，Anthropic 發布 8 頁 Agent 設計藍圖，列出 8 種模式與對應提示詞範例。"
+  },
+  "d308a5ecac5b36fe": {
+    "engagement": 33.5,
+    "first_seen": "2026-12-07",
+    "headline": "作者以自製基準工具，比較 Intel Xe3 與 Apple M2 的 bfloat16 運算效能差距。"
   },
   "d34ea7c5b6d6d935": {
     "engagement": 303.0,
@@ -1219,6 +1329,11 @@
     "first_seen": "2026-11-29",
     "headline": "一個眾包專案讓 AI agents 協作攻關 P vs NP 問題，並公開列出已排除的失敗解法。"
   },
+  "e39f3c9eb2e3a9b0": {
+    "engagement": 69.0,
+    "first_seen": "2026-12-07",
+    "headline": "作者用 BULX 免費模擬，測試 16 個 AI Agent 能否代理小額訴訟"
+  },
   "e4d0ac3cf60a89ae": {
     "engagement": 55.0,
     "first_seen": "2026-12-05",
@@ -1254,6 +1369,11 @@
     "first_seen": "2026-11-30",
     "headline": "Complementary Subspace Expansion 凍結既有檢索編碼器，另加可訓練互補通道，推論時以混合權重調整領域與通用檢索取捨。"
   },
+  "f141579e806bed10": {
+    "engagement": 91.0,
+    "first_seen": "2026-12-07",
+    "headline": "作者提出 D < N * C 判準，決定何時把 AGENTS.md 規則改成確定性鎖"
+  },
   "f3e9a6fa276f6cb8": {
     "engagement": 403.0,
     "first_seen": "2026-11-30",
@@ -1283,6 +1403,11 @@
     "engagement": 23.725,
     "first_seen": "2026-11-25",
     "headline": "LiteLLM 整合 NVIDIA NeMo Switchyard Router，為 coding agent 自動分流簡單與複雜任務到不同模型。"
+  },
+  "fc8812bd5c81887c": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-07",
+    "headline": "StereoViT 提出立體視覺 Transformer 當機器人操作的特徵骨幹，補上立體視覺缺少通用骨幹的問題。"
   },
   "fde640dfb22ccd82": {
     "engagement": 1265.0,
