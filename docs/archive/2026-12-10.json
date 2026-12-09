@@ -1,0 +1,1279 @@
+{
+  "issue_date": "2026-12-10",
+  "executive_takeaway_zh": "跨 HN, GH Trending, HF Papers, Lobsters, Dev.to, arXiv 共 6 個來源彙整；今日焦點集中在 分層推論引擎、Agent 會學習的記憶層、多模態 Agent 決策模型。",
+  "top1_diagram": {
+    "story_id": "20b52029e3604190",
+    "title_zh": "權重分層卸載讓模型跑進日常硬體",
+    "nodes": [
+      {
+        "step": "01 BEFORE",
+        "label_zh": "模型需整塊放進顯存",
+        "detail_zh": "大模型常超出消費級 GPU 顯存，需要高階硬體",
+        "tone": "neutral"
+      },
+      {
+        "step": "02 CHANGE",
+        "label_zh": "GPU、RAM、SSD 三層分配",
+        "detail_zh": "依層級分散權重，跨裝置調度，支援多種晶片",
+        "tone": "change"
+      },
+      {
+        "step": "03 IMPACT",
+        "label_zh": "一般 Mac 與 PC 可執行",
+        "detail_zh": "官方指出可在日常機器跑模型，未附實測延遲",
+        "tone": "impact"
+      },
+      {
+        "step": "04 DEBATE",
+        "label_zh": "速度與吞吐量仍待驗證",
+        "detail_zh": "SSD 讀取速度慢，來源未提供延遲或 token 數據",
+        "tone": "tension"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "20b52029e3604190",
+      "short_tag": "分層推論引擎",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-10",
+      "importance_score": 88,
+      "popularity_score": 97,
+      "rank_reason_zh": "讓大模型跑進一般電腦，直接影響部署成本與顯存門檻。",
+      "headline_zh": "開源推論引擎 Magnitude 把模型權重分散到 GPU、RAM 與 SSD，讓一般 Mac 與 PC 也能跑模型。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言區資料不足以判斷實測體感。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "github",
+          "label": "GitHub Trending 今日 +1,585★ / 總星 14,486",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/magnitudedev/magnitude"
+        }
+      ],
+      "primary_url": "https://github.com/magnitudedev/magnitude",
+      "wait_what": {
+        "premise_zh": "推論引擎負責把模型權重載入硬體並產生 token。模型變大後，單一顯卡放不下整個權重。Magnitude 把權重依層級放到 GPU、RAM 與 SSD，需要時再取用。",
+        "why_it_matters_to_you_zh": "若你在本機跑 Coding Agent，可能能用較大的模型而不必升級顯卡。但 SSD 取值會拉高延遲，需要實測 TTFT 與 TPOT 才能判斷是否可用。",
+        "glossary_notes": [
+          {
+            "term": "SSD offload",
+            "explain_zh": "把放不下的權重暫存到硬碟，類似 KV-Cache 的分層搬移。"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 93.9,
+      "rank": 1,
+      "source_section": "github_trending"
+    },
+    {
+      "id": "26124ff4aaacb65a",
+      "short_tag": "Agent 會學習的記憶層",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-10",
+      "importance_score": 80,
+      "popularity_score": 98,
+      "rank_reason_zh": "單日新增 1,563 顆星，Agent 記憶層是工作流的實際痛點。",
+      "headline_zh": "開源專案 Hindsight 主打會學習的 Agent 記憶層，今日單日新增 1,563 顆星。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言區資料不足以判斷實測體感。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "github",
+          "label": "GitHub Trending 今日 +1,563★ / 總星 68,204",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/hindsightai/hindsight"
+        }
+      ],
+      "primary_url": "https://github.com/hindsightai/hindsight",
+      "wait_what": {
+        "premise_zh": "多數 Agent 每次對話都從零開始，前一輪的偏好與結果會遺失。Agent memory 是讓 Agent 把過往經驗存下來，之後再取用的記憶層。Hindsight 以此為核心定位。",
+        "why_it_matters_to_you_zh": "若你的 Agent 工作流需要跨任務保留專案脈絡，記憶層可減少重複說明。但寫入與檢索會增加成本，需要評估 Context 長度與延遲。",
+        "glossary_notes": [
+          {
+            "term": "Agent Memory",
+            "explain_zh": "類似 RAG，差別在於存的是 Agent 自己的經驗與狀態。"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 90.3,
+      "rank": 2,
+      "source_section": "github_trending"
+    },
+    {
+      "id": "2aa4ccf462b47c3c",
+      "short_tag": "多模態 Agent 決策模型",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-07 03:00",
+      "importance_score": 80,
+      "popularity_score": 75,
+      "rank_reason_zh": "多模態 Agent 的快速選擇模型，可用於 GUI 與機器人。",
+      "headline_zh": "VLX-Decide 提出 System 1 決策模型，依畫面與機器人軌跡候選為多模態 Agent 輸出機率分布。",
+      "community_consensus_zh": "目前尚無留言，社群正反意見尚未形成；可見 HF Papers 10 次 upvote 的關注度。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "arxiv",
+          "label": "HF Papers 10▲ / 1則留言 (arXiv 2612.11416)",
+          "published_at": "2026-12-07 03:00",
+          "url": "https://huggingface.co/papers/2612.11416"
+        }
+      ],
+      "primary_url": "https://huggingface.co/papers/2612.11416",
+      "wait_what": {
+        "premise_zh": "多模態 Agent 在螢幕或機器人場景中，每一步都要從多個候選項目選一個，而且選擇必須扣緊當下畫面。論文把這個選擇拆成獨立的決策模型，輸入指令與多模態上下文，輸出候選的機率分布。",
+        "why_it_matters_to_you_zh": "對 Agent 工作流而言，候選動作排序若能交給輕量模型，每一步的推論成本可能下降。能否用於你的 GUI 自動化，需看它在真實介面上的延遲與準確率。",
+        "glossary_notes": [
+          {
+            "term": "System 1 決策模型",
+            "explain_zh": "System 1 像快速直覺反應，不做長鏈推理，只對給定選項打分。"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 79.3,
+      "rank": 3,
+      "source_section": "hf_papers"
+    },
+    {
+      "id": "c4d12c020c937e9f",
+      "short_tag": "LLM 密碼學研究限用爭議",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-09 03:57",
+      "importance_score": 78,
+      "popularity_score": 76,
+      "rank_reason_zh": "直接關係到 LLM 用途政策，且留言出現明顯立場對立。",
+      "headline_zh": "一篇研究者投書批評限制 LLM 用於密碼學研究的做法，認為會妨礙合法研究。",
+      "community_consensus_zh": "留言兩極：有人主張先限給受信任機構，也有人質疑這只是把門檻設在圈內人。",
+      "sentiment_tag": "mixed",
+      "sources": [
+        {
+          "platform": "hackernews",
+          "label": "Hacker News 464▲ / 186則留言",
+          "published_at": "2026-12-09 03:57",
+          "url": "https://news.ycombinator.com/item?id=50813672"
+        }
+      ],
+      "primary_url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+      "wait_what": {
+        "premise_zh": "LLM 供應商在使用政策與網路安全防護中，對密碼分析（cryptanalysis）用途設限。作者認為這會擋住正當的密碼學研究。HN 管理員 dang 也指出，相關的政策更新另有一個討論串。",
+        "why_it_matters_to_you_zh": "若你用 LLM 做安全測試或逆向工程，供應商的用途限制可能直接卡住流程。自架或選用模型前，應先確認授權與使用條款。",
+        "glossary_notes": [
+          {
+            "term": "cryptanalysis",
+            "explain_zh": "嘗試破解加密系統的技術工作，相當於安全領域的攻擊測試。"
+          }
+        ]
+      },
+      "community_voices": [
+        {
+          "stance": "nuance",
+          "platform": "hackernews",
+          "author": "karlgkk",
+          "quote_zh": "作者主張暫時限制，只提供給認證研究者與可信機構，等開源模型能力成熟再說。",
+          "url": "https://news.ycombinator.com/item?id=50814861"
+        },
+        {
+          "stance": "con",
+          "platform": "hackernews",
+          "author": "fguerraz",
+          "quote_zh": "作者諷刺所謂中立的限制框架，最後仍會落在圈內人手上。",
+          "url": "https://news.ycombinator.com/item?id=50814870"
+        }
+      ],
+      "composite_score": 78.6,
+      "rank": 4,
+      "source_section": "hackernews"
+    },
+    {
+      "id": "066aca730ca1bdb1",
+      "short_tag": "Task vector 重用評估",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-07 03:00",
+      "importance_score": 76,
+      "popularity_score": 78,
+      "rank_reason_zh": "直接降低後訓練評估與選 checkpoint 的算力成本。",
+      "headline_zh": "研究指出 task vector 可跨 pre-training checkpoint 重用，以較低成本預測後訓練評估結果。",
+      "community_consensus_zh": "目前尚無留言，社群討論尚未展開；HF Papers 顯示 10 次 upvote 與 2 則留言。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "arxiv",
+          "label": "HF Papers 10▲ / 2則留言 (arXiv 2612.11879)",
+          "published_at": "2026-12-07 03:00",
+          "url": "https://huggingface.co/papers/2612.11879"
+        }
+      ],
+      "primary_url": "https://huggingface.co/papers/2612.11879",
+      "wait_what": {
+        "premise_zh": "後訓練常要對每個 pre-training checkpoint 各做一次監督式微調，成本很高。這篇論文研究把已算好的 task vector 從一個 checkpoint 搬到其他 checkpoint，用來預測評估結果。摘要指出，PCA 引導校正或續做 SFT 可進一步提升準確度與排序一致性。",
+        "why_it_matters_to_you_zh": "若 checkpoint 之間的能力遷移成立，Eval 排程可以少跑幾輪完整 SFT，節省 GPU 時數。你的 Eval 與 Ground Truth 流程可考慮先用預測值篩選候選，再做完整驗證。",
+        "glossary_notes": [
+          {
+            "term": "Task vector",
+            "explain_zh": "微調前後權重的差值，像一份可搬運的能力補丁。"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 78.4,
+      "rank": 5,
+      "source_section": "hf_papers"
+    },
+    {
+      "id": "bb3d53942d34235a",
+      "short_tag": "OpenRouter 2026 年度報告",
+      "topic_id": "industry",
+      "topic_name": "AI 產業與新模型發布",
+      "published_at_display": "2026-12-09 01:00",
+      "importance_score": 74,
+      "popularity_score": 77,
+      "rank_reason_zh": "產業使用數據報告，熱度高，但摘要與留言缺漏需讀原文。",
+      "headline_zh": "OpenRouter 發布 2026 年 State of AI 報告，HN 有 576 分與 192 則留言。",
+      "community_consensus_zh": "原始資料未附留言內容，目前只能確認討論熱度高，尚無法判讀社群立場。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "hackernews",
+          "label": "Hacker News 576▲ / 192則留言",
+          "published_at": "2026-12-09 01:00",
+          "url": "https://news.ycombinator.com/item?id=50810899"
+        }
+      ],
+      "primary_url": "https://openrouter.ai/state-of-ai/2026",
+      "wait_what": {
+        "premise_zh": "OpenRouter 是 LLM API 聚合平台，讓開發者用單一介面呼叫多家模型。這份 State of AI 報告是該平台的年度市場觀察。報告細節在原始資料中未附，需讀原文確認。",
+        "why_it_matters_to_you_zh": "若報告揭露各模型的實際使用量與價格趨勢，可直接影響你的模型選型與成本預估。實際判斷前需先讀完數據。",
+        "glossary_notes": []
+      },
+      "community_voices": [],
+      "composite_score": 76.1,
+      "rank": 6,
+      "source_section": "hackernews"
+    },
+    {
+      "id": "732c03485c677a8c",
+      "short_tag": "本地模型分工實測",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-08 11:53",
+      "importance_score": 80,
+      "popularity_score": 48,
+      "rank_reason_zh": "本地模型分工實測，70 場次數據，直接影響 Agent 成本與延遲",
+      "headline_zh": "作者以 Hybrid Assist 讓本地模型處理長讀取與草稿，Claude 負責審查",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，社群體感仍待更多實測回報",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "devto",
+          "label": "Dev.to 14 likes / 12 comments",
+          "published_at": "2026-12-08 11:53",
+          "url": "https://dev.to/jeethendra_kumar_d59245b5/let-local-models-do-the-heavy-lifting-keep-claude-for-the-thinking-70-measured-sessions-578h"
+        }
+      ],
+      "primary_url": "https://dev.to/jeethendra_kumar_d59245b5/let-local-models-do-the-heavy-lifting-keep-claude-for-the-thinking-70-measured-sessions-578h",
+      "wait_what": {
+        "premise_zh": "作者提出一種分工模式。本地模型先處理大量文件讀取與長篇草稿，雲端的 Claude 只負責審查與思考。文中回報 70 場次的測試紀錄，包含失敗案例與修正方法。",
+        "why_it_matters_to_you_zh": "若本地模型能穩定承接長讀取與草稿，雲端呼叫次數與 token 成本可望下降。Agent 工作流的等待時間也可能改變，但需以原文數據驗證。",
+        "glossary_notes": [
+          {
+            "term": "Hybrid Assist",
+            "explain_zh": "像 Subagent 先做初稿，主模型只做驗收的本地加雲端分工"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 67.2,
+      "rank": 7,
+      "source_section": "devto"
+    },
+    {
+      "id": "6017fa6b167e67ca",
+      "short_tag": "視覺程式控制影片生成",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-09 02:55",
+      "importance_score": 60,
+      "popularity_score": 50,
+      "rank_reason_zh": "可控影片生成新表示法，但摘要無量化結果",
+      "headline_zh": "Program2Video 論文提出用視覺程式描述影片控制條件，目標是讓多物件版面、動作與時序可預測地編修。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，原始資料無留言可供判讀。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "arxiv",
+          "label": "arXiv 預印本（無留言與互動數）",
+          "published_at": "2026-12-09 02:55",
+          "url": "http://arxiv.org/abs/2612.13678v1"
+        }
+      ],
+      "primary_url": "http://arxiv.org/abs/2612.13678v1",
+      "wait_what": {
+        "premise_zh": "影片生成模型多靠文字或圖像提示，但這類提示通常無法精確指定物件位置、移動路徑與出現時機。過去的解法是點軌跡或 3D 代理物件，這類密集控制在多物件同時移動時很難手動編寫與修改。作者主張控制表示法要能同時編碼多種約束，但摘要在此截斷，完整要求需讀原文。",
+        "why_it_matters_to_you_zh": "若此方向可行，離線生成流程可用程式化控制取代大量逐幀標註，直接降低人工編修成本。目前沒有推論延遲或顯存的資料，不應假設部署成本會下降。",
+        "glossary_notes": [
+          {
+            "term": "Visual Programs",
+            "explain_zh": "類似 Agent 工具呼叫的結構化指令，但對象是影片時空條件"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 56.6,
+      "rank": 8,
+      "source_section": "arxiv"
+    }
+  ],
+  "sections": [
+    {
+      "source": "hackernews",
+      "label": "HN",
+      "takeaway_zh": "HN 今日焦點是 AI 與密碼學安全：模型或能找出加密弱點，而用途限制也引發爭議。",
+      "top_diagram": {
+        "story_id": "f94cbfed6c0fe74d",
+        "title_zh": "AI 能否加速找出 ECC 弱點",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "加密標準長期可信",
+            "detail_zh": "ECC 廣泛用於網路與加密貨幣簽章",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "領先 AI 模型找到弱點",
+            "detail_zh": "據知情人士，模型已識別常用標準的一項弱點",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "美國安全官員示警",
+            "detail_zh": "擔心 AI 有一天會動搖關鍵防護",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "是否早被 NSA 利用",
+            "detail_zh": "留言者質疑此弱點是否多年前已被 NSA 利用",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "c4d12c020c937e9f",
+          "short_tag": "LLM 密碼學研究限用爭議",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-09 03:57",
+          "importance_score": 78,
+          "popularity_score": 76,
+          "rank_reason_zh": "直接關係到 LLM 用途政策，且留言出現明顯立場對立。",
+          "headline_zh": "一篇研究者投書批評限制 LLM 用於密碼學研究的做法，認為會妨礙合法研究。",
+          "community_consensus_zh": "留言兩極：有人主張先限給受信任機構，也有人質疑這只是把門檻設在圈內人。",
+          "sentiment_tag": "mixed",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "Hacker News 464▲ / 186則留言",
+              "published_at": "2026-12-09 03:57",
+              "url": "https://news.ycombinator.com/item?id=50813672"
+            }
+          ],
+          "primary_url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+          "wait_what": {
+            "premise_zh": "LLM 供應商在使用政策與網路安全防護中，對密碼分析（cryptanalysis）用途設限。作者認為這會擋住正當的密碼學研究。HN 管理員 dang 也指出，相關的政策更新另有一個討論串。",
+            "why_it_matters_to_you_zh": "若你用 LLM 做安全測試或逆向工程，供應商的用途限制可能直接卡住流程。自架或選用模型前，應先確認授權與使用條款。",
+            "glossary_notes": [
+              {
+                "term": "cryptanalysis",
+                "explain_zh": "嘗試破解加密系統的技術工作，相當於安全領域的攻擊測試。"
+              }
+            ]
+          },
+          "community_voices": [
+            {
+              "stance": "nuance",
+              "platform": "hackernews",
+              "author": "karlgkk",
+              "quote_zh": "作者主張暫時限制，只提供給認證研究者與可信機構，等開源模型能力成熟再說。",
+              "url": "https://news.ycombinator.com/item?id=50814861"
+            },
+            {
+              "stance": "con",
+              "platform": "hackernews",
+              "author": "fguerraz",
+              "quote_zh": "作者諷刺所謂中立的限制框架，最後仍會落在圈內人手上。",
+              "url": "https://news.ycombinator.com/item?id=50814870"
+            }
+          ],
+          "composite_score": 78.6,
+          "rank": 1,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "bb3d53942d34235a",
+          "short_tag": "OpenRouter 2026 年度報告",
+          "topic_id": "industry",
+          "topic_name": "AI 產業與新模型發布",
+          "published_at_display": "2026-12-09 01:00",
+          "importance_score": 74,
+          "popularity_score": 77,
+          "rank_reason_zh": "產業使用數據報告，熱度高，但摘要與留言缺漏需讀原文。",
+          "headline_zh": "OpenRouter 發布 2026 年 State of AI 報告，HN 有 576 分與 192 則留言。",
+          "community_consensus_zh": "原始資料未附留言內容，目前只能確認討論熱度高，尚無法判讀社群立場。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "Hacker News 576▲ / 192則留言",
+              "published_at": "2026-12-09 01:00",
+              "url": "https://news.ycombinator.com/item?id=50810899"
+            }
+          ],
+          "primary_url": "https://openrouter.ai/state-of-ai/2026",
+          "wait_what": {
+            "premise_zh": "OpenRouter 是 LLM API 聚合平台，讓開發者用單一介面呼叫多家模型。這份 State of AI 報告是該平台的年度市場觀察。報告細節在原始資料中未附，需讀原文確認。",
+            "why_it_matters_to_you_zh": "若報告揭露各模型的實際使用量與價格趨勢，可直接影響你的模型選型與成本預估。實際判斷前需先讀完數據。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 76.1,
+          "rank": 2,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "f94cbfed6c0fe74d",
+          "short_tag": "AI 找到加密弱點傳聞",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-09 02:55",
+          "importance_score": 80,
+          "popularity_score": 64,
+          "rank_reason_zh": "涉及 AI 安全與加密基礎設施，有留言補充技術背景。",
+          "headline_zh": "據 NYT 引述知情人士，領先 AI 模型發現常用加密標準的弱點，美國安全官員憂心。",
+          "community_consensus_zh": "留言者多半存疑，認為這可能是 NSA 早已利用的 ECC 弱點，缺乏公開實測佐證。",
+          "sentiment_tag": "mixed",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "Hacker News 56▲ / 79則留言",
+              "published_at": "2026-12-09 02:55",
+              "url": "https://news.ycombinator.com/item?id=50812735"
+            }
+          ],
+          "primary_url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
+          "wait_what": {
+            "premise_zh": "ECC（橢圓曲線加密）是網路常用的公鑰加密標準，支撐 HTTPS 與加密貨幣簽章。NYT 報導指出，領先 AI 模型已找到其中一項弱點，但細節未公開。報導消息來源為匿名知情人士。",
+            "why_it_matters_to_you_zh": "若 AI 能加速找出密碼學弱點，評估模型時就該把安全能力列入測項。對 Agent 工作流而言，代理能接觸的金鑰與權限要更嚴格收斂。",
+            "glossary_notes": [
+              {
+                "term": "ECC",
+                "explain_zh": "用橢圓曲線點運算做加密，金鑰比 RSA 短。"
+              }
+            ]
+          },
+          "community_voices": [
+            {
+              "stance": "nuance",
+              "platform": "hackernews",
+              "author": "empath75",
+              "quote_zh": "作者推測兩方找到的可能是 NSA 多年來已在利用的 ECC 弱點。",
+              "url": "https://news.ycombinator.com/item?id=50813790"
+            },
+            {
+              "stance": "con",
+              "platform": "hackernews",
+              "author": "paulpauper",
+              "quote_zh": "作者認為比特幣的安全性建立在密碼學上，AI 可能使其成為單點故障。",
+              "url": "https://news.ycombinator.com/item?id=50813921"
+            }
+          ],
+          "composite_score": 74.6,
+          "rank": 3,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "c38dd5ccd0405f9c",
+          "short_tag": "反 AI 動機的熱門貼文",
+          "topic_id": "industry",
+          "topic_name": "AI 產業與新模型發布",
+          "published_at_display": "2026-12-09 02:25",
+          "importance_score": 60,
+          "popularity_score": 87,
+          "rank_reason_zh": "討論量極高，但原文與留言內容缺漏，僅列為社群風向參考。",
+          "headline_zh": "ID_AA_Carmack 帳號發文，表示好奇反 AI 立場的動機，引發 HN 大量討論。",
+          "community_consensus_zh": "原始資料未附留言內容，目前只能確認討論量高，無法判讀社群立場細節。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "Hacker News 422▲ / 1037則留言",
+              "published_at": "2026-12-09 02:25",
+              "url": "https://news.ycombinator.com/item?id=50812260"
+            }
+          ],
+          "primary_url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
+          "wait_what": {
+            "premise_zh": "這是 X 平台上的一則短貼文，標題為作者對反 AI 動機的疑問。原始資料只附標題與連結，沒有內文。HN 討論量高，顯示反 AI 情緒在工程圈有相當聲量。",
+            "why_it_matters_to_you_zh": "團隊內若有反 AI 聲音，這類討論可幫你理解抗拒點。但此則缺少技術數據，不宜作為選型依據。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 72.9,
+          "rank": 4,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "3c2921f4ee4072a0",
+          "short_tag": "AI 讓作者離開開發職涯",
+          "topic_id": "industry",
+          "topic_name": "AI 產業與新模型發布",
+          "published_at_display": "2026-12-09 08:33",
+          "importance_score": 55,
+          "popularity_score": 68,
+          "rank_reason_zh": "與開發者職涯和工作流相關，但屬個人敘事，技術含量低。",
+          "headline_zh": "一篇個人文章寫到，AI 工具讓作者離開軟體開發職涯，引發 HN 熱烈回應。",
+          "community_consensus_zh": "原始資料未附留言內容，無法確認社群立場，只能確認 118 則留言的討論量。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "Hacker News 104▲ / 118則留言",
+              "published_at": "2026-12-09 08:33",
+              "url": "https://news.ycombinator.com/item?id=50816789"
+            }
+          ],
+          "primary_url": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/",
+          "wait_what": {
+            "premise_zh": "作者在個人部落格寫下使用 AI 工具後，離開軟體開發工作的經過。內容屬個人經驗敘述，未附實測數據。",
+            "why_it_matters_to_you_zh": "這篇提醒的是技能萎縮與工具依賴的風險，可用來檢視自己的 Agent 使用習慣。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 61.5,
+          "rank": 5,
+          "source_section": "hackernews"
+        }
+      ]
+    },
+    {
+      "source": "github_trending",
+      "label": "GH Trending",
+      "takeaway_zh": "本地推論工具轉向分層記憶與 SSD 卸載，Agent 記憶與多 Agent 協作同步升溫。",
+      "top_diagram": {
+        "story_id": "20b52029e3604190",
+        "title_zh": "權重分層卸載讓模型跑進日常硬體",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "模型需整塊放進顯存",
+            "detail_zh": "大模型常超出消費級 GPU 顯存，需要高階硬體",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "GPU、RAM、SSD 三層分配",
+            "detail_zh": "依層級分散權重，跨裝置調度，支援多種晶片",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "一般 Mac 與 PC 可執行",
+            "detail_zh": "官方指出可在日常機器跑模型，未附實測延遲",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "速度與吞吐量仍待驗證",
+            "detail_zh": "SSD 讀取速度慢，來源未提供延遲或 token 數據",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "20b52029e3604190",
+          "short_tag": "分層推論引擎",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-10",
+          "importance_score": 88,
+          "popularity_score": 97,
+          "rank_reason_zh": "讓大模型跑進一般電腦，直接影響部署成本與顯存門檻。",
+          "headline_zh": "開源推論引擎 Magnitude 把模型權重分散到 GPU、RAM 與 SSD，讓一般 Mac 與 PC 也能跑模型。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言區資料不足以判斷實測體感。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +1,585★ / 總星 14,486",
+              "published_at": "2026-12-10",
+              "url": "https://github.com/magnitudedev/magnitude"
+            }
+          ],
+          "primary_url": "https://github.com/magnitudedev/magnitude",
+          "wait_what": {
+            "premise_zh": "推論引擎負責把模型權重載入硬體並產生 token。模型變大後，單一顯卡放不下整個權重。Magnitude 把權重依層級放到 GPU、RAM 與 SSD，需要時再取用。",
+            "why_it_matters_to_you_zh": "若你在本機跑 Coding Agent，可能能用較大的模型而不必升級顯卡。但 SSD 取值會拉高延遲，需要實測 TTFT 與 TPOT 才能判斷是否可用。",
+            "glossary_notes": [
+              {
+                "term": "SSD offload",
+                "explain_zh": "把放不下的權重暫存到硬碟，類似 KV-Cache 的分層搬移。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 93.9,
+          "rank": 1,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "26124ff4aaacb65a",
+          "short_tag": "Agent 會學習的記憶層",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-10",
+          "importance_score": 80,
+          "popularity_score": 98,
+          "rank_reason_zh": "單日新增 1,563 顆星，Agent 記憶層是工作流的實際痛點。",
+          "headline_zh": "開源專案 Hindsight 主打會學習的 Agent 記憶層，今日單日新增 1,563 顆星。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言區資料不足以判斷實測體感。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +1,563★ / 總星 68,204",
+              "published_at": "2026-12-10",
+              "url": "https://github.com/hindsightai/hindsight"
+            }
+          ],
+          "primary_url": "https://github.com/hindsightai/hindsight",
+          "wait_what": {
+            "premise_zh": "多數 Agent 每次對話都從零開始，前一輪的偏好與結果會遺失。Agent memory 是讓 Agent 把過往經驗存下來，之後再取用的記憶層。Hindsight 以此為核心定位。",
+            "why_it_matters_to_you_zh": "若你的 Agent 工作流需要跨任務保留專案脈絡，記憶層可減少重複說明。但寫入與檢索會增加成本，需要評估 Context 長度與延遲。",
+            "glossary_notes": [
+              {
+                "term": "Agent Memory",
+                "explain_zh": "類似 RAG，差別在於存的是 Agent 自己的經驗與狀態。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 90.3,
+          "rank": 2,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "b01295803dfe9891",
+          "short_tag": "本機跑與訓練 LLM",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-10",
+          "importance_score": 84,
+          "popularity_score": 90,
+          "rank_reason_zh": "同時涵蓋本機推論與微調，且列出多款新開源模型支援。",
+          "headline_zh": "Unsloth 提供本機 UI，可執行與訓練 LLM 及擴散模型，支援 GGUF、MLX 與多款新模型。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言區資料不足以判斷實測體感。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +344★ / 總星 82,788",
+              "published_at": "2026-12-10",
+              "url": "https://github.com/unslothai/unsloth"
+            }
+          ],
+          "primary_url": "https://github.com/unslothai/unsloth",
+          "wait_what": {
+            "premise_zh": "Unsloth 長期提供 LLM 微調與本機推論的加速工具。這次的摘要列出可執行與訓練 LLM 及擴散模型。支援格式包含 GGUF 與 MLX。",
+            "why_it_matters_to_you_zh": "若你在 Mac 或 Edge 裝置上做微調或本機推論，可直接比對它的格式支援。但摘要未提供速度或記憶體數字，需要用自己的模型測試。",
+            "glossary_notes": [
+              {
+                "term": "GGUF",
+                "explain_zh": "把量化權重打包成單一檔案的格式，類似韌體燒錄檔。"
+              },
+              {
+                "term": "MLX",
+                "explain_zh": "Apple 的機器學習框架，專為 Apple Silicon 設計。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 88.4,
+          "rank": 3,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "c289dc3d991e222b",
+          "short_tag": "多 Agent 協作 harness",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-10",
+          "importance_score": 76,
+          "popularity_score": 91,
+          "rank_reason_zh": "整合 Claude Code 與 Codex 等工具，直接對應日常派工流程。",
+          "headline_zh": "Ruflo 自稱原始 Agent harness，支援多 Agent 群體協作，並整合 Claude Code 與 Codex。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言區資料不足以判斷實測體感。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +470★ / 總星 83,732",
+              "published_at": "2026-12-10",
+              "url": "https://github.com/ruvnet/ruflo"
+            }
+          ],
+          "primary_url": "https://github.com/ruvnet/ruflo",
+          "wait_what": {
+            "premise_zh": "Agent harness 負責派工、管理 Context 與接上工具。Ruflo 把多個 Agent 組成 swarm，協同處理同一個任務。README 也宣稱可接 Claude Code、Codex 與 Hermes。",
+            "why_it_matters_to_you_zh": "若你常用 Subagent 派工，Ruflo 可能提供現成的協調層。但功能清單很長，實際穩定度與 token 成本需要自行壓測。",
+            "glossary_notes": [
+              {
+                "term": "Swarm",
+                "explain_zh": "類似多個 Subagent 同時派工，最後由協調者收斂結果。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 84.8,
+          "rank": 4,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "0f9bbc307b8e8a52",
+          "short_tag": "Agent 自動外聯平台",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-10",
+          "importance_score": 62,
+          "popularity_score": 81,
+          "rank_reason_zh": "把找客戶到處理回覆串成一條 Agent 流程，可參考設計。",
+          "headline_zh": "Sellbird 是開源外聯平台，可接 Claude 或 ChatGPT 方案，自動找客戶、寫信並處理回覆。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，留言區資料不足以判斷實測體感。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +241★ / 總星 9,603",
+              "published_at": "2026-12-10",
+              "url": "https://github.com/ethanplusai/sellbird"
+            }
+          ],
+          "primary_url": "https://github.com/ethanplusai/sellbird",
+          "wait_what": {
+            "premise_zh": "外聯開發信通常需要人工找名單、驗證信箱、寫信與追蹤回覆。Sellbird 把這些步驟串成一條流程。它使用使用者既有的 Claude 或 ChatGPT 方案執行。",
+            "why_it_matters_to_you_zh": "若你想用 Agent 做業務外聯自動化，可參考其流程拆解。但自動寄信涉及垃圾信與合規風險，上線前需檢查寄送頻率與授權。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 72.3,
+          "rank": 5,
+          "source_section": "github_trending"
+        }
+      ]
+    },
+    {
+      "source": "hf_papers",
+      "label": "HF Papers",
+      "takeaway_zh": "Agent 自動搜尋 LLM 量化配方與 GPU kernel，但仍待獨立實測驗證。",
+      "top_diagram": {
+        "story_id": "88be2f694d00d8ca",
+        "title_zh": "Agent 自動搜尋量化配方與 kernel",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "人工調校量化配方",
+            "detail_zh": "每換 GPU 或模型就要重新試錯",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "QScientist 自動探索",
+            "detail_zh": "Agent 搜尋量化方案並共同設計 GPU kernel",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "勝過現有方法",
+            "detail_zh": "摘要稱跨多組 GPU-模型配對表現較佳",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "增益幅度待驗證",
+            "detail_zh": "摘要未列具體加速倍數與成本數據",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "2aa4ccf462b47c3c",
+          "short_tag": "多模態 Agent 決策模型",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-07 03:00",
+          "importance_score": 80,
+          "popularity_score": 75,
+          "rank_reason_zh": "多模態 Agent 的快速選擇模型，可用於 GUI 與機器人。",
+          "headline_zh": "VLX-Decide 提出 System 1 決策模型，依畫面與機器人軌跡候選為多模態 Agent 輸出機率分布。",
+          "community_consensus_zh": "目前尚無留言，社群正反意見尚未形成；可見 HF Papers 10 次 upvote 的關注度。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 10▲ / 1則留言 (arXiv 2612.11416)",
+              "published_at": "2026-12-07 03:00",
+              "url": "https://huggingface.co/papers/2612.11416"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2612.11416",
+          "wait_what": {
+            "premise_zh": "多模態 Agent 在螢幕或機器人場景中，每一步都要從多個候選項目選一個，而且選擇必須扣緊當下畫面。論文把這個選擇拆成獨立的決策模型，輸入指令與多模態上下文，輸出候選的機率分布。",
+            "why_it_matters_to_you_zh": "對 Agent 工作流而言，候選動作排序若能交給輕量模型，每一步的推論成本可能下降。能否用於你的 GUI 自動化，需看它在真實介面上的延遲與準確率。",
+            "glossary_notes": [
+              {
+                "term": "System 1 決策模型",
+                "explain_zh": "System 1 像快速直覺反應，不做長鏈推理，只對給定選項打分。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 79.3,
+          "rank": 1,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "066aca730ca1bdb1",
+          "short_tag": "Task vector 重用評估",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-07 03:00",
+          "importance_score": 76,
+          "popularity_score": 78,
+          "rank_reason_zh": "直接降低後訓練評估與選 checkpoint 的算力成本。",
+          "headline_zh": "研究指出 task vector 可跨 pre-training checkpoint 重用，以較低成本預測後訓練評估結果。",
+          "community_consensus_zh": "目前尚無留言，社群討論尚未展開；HF Papers 顯示 10 次 upvote 與 2 則留言。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 10▲ / 2則留言 (arXiv 2612.11879)",
+              "published_at": "2026-12-07 03:00",
+              "url": "https://huggingface.co/papers/2612.11879"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2612.11879",
+          "wait_what": {
+            "premise_zh": "後訓練常要對每個 pre-training checkpoint 各做一次監督式微調，成本很高。這篇論文研究把已算好的 task vector 從一個 checkpoint 搬到其他 checkpoint，用來預測評估結果。摘要指出，PCA 引導校正或續做 SFT 可進一步提升準確度與排序一致性。",
+            "why_it_matters_to_you_zh": "若 checkpoint 之間的能力遷移成立，Eval 排程可以少跑幾輪完整 SFT，節省 GPU 時數。你的 Eval 與 Ground Truth 流程可考慮先用預測值篩選候選，再做完整驗證。",
+            "glossary_notes": [
+              {
+                "term": "Task vector",
+                "explain_zh": "微調前後權重的差值，像一份可搬運的能力補丁。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 78.4,
+          "rank": 2,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "88be2f694d00d8ca",
+          "short_tag": "Agent 搜尋量化配方",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-08 03:00",
+          "importance_score": 88,
+          "popularity_score": 61,
+          "rank_reason_zh": "Agent 驅動量化搜尋，直接碰到 serving 部署成本。",
+          "headline_zh": "QScientist 由 Agent 自動搜尋部署用量化方案，並共同設計 GPU kernel，宣稱優於現有方法。",
+          "community_consensus_zh": "目前尚無留言討論，社群風向無法判斷；僅見 HF Papers 3 次 upvote 與 1 則留言。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 3▲ / 1則留言 (arXiv 2612.12957)",
+              "published_at": "2026-12-08 03:00",
+              "url": "https://huggingface.co/papers/2612.12957"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2612.12957",
+          "wait_what": {
+            "premise_zh": "量化通常要人工挑選位元寬度、校正資料與 kernel 實作，每換一張 GPU 或模型就得重跑。這篇論文把整段搜尋交給 Agent，目標是找出特定部署條件下的最佳配方。",
+            "why_it_matters_to_you_zh": "若摘要所述成立，推論延遲與顯存配置可由 Agent 依 GPU 型號產生，省下逐一調參的時間。實際增益仍需看論文的 benchmark 條件。",
+            "glossary_notes": [
+              {
+                "term": "Kernel co-design",
+                "explain_zh": "為特定 GPU 重寫運算核心，像替一台車量身打造引擎零件。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 77.4,
+          "rank": 3,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "81e157ea2ae5950b",
+          "short_tag": "凍結特徵直出動作",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-04 03:00",
+          "importance_score": 74,
+          "popularity_score": 72,
+          "rank_reason_zh": "低延遲機器人操作，省去生成與去噪的推論步驟。",
+          "headline_zh": "A Simple World Action Model 以凍結視覺特徵直接回歸動作區塊，省去未來影像生成與逐步去噪。",
+          "community_consensus_zh": "目前尚無留言，尚無社群討論；HF Papers 顯示 8 次 upvote 與 1 則留言的初步關注。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 8▲ / 1則留言 (arXiv 2612.07966)",
+              "published_at": "2026-12-04 03:00",
+              "url": "https://huggingface.co/papers/2612.07966"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2612.07966",
+          "wait_what": {
+            "premise_zh": "機器人政策常先預測未來畫面，再用迭代去噪產生動作，推論步數多、延遲高。這篇論文主張直接從凍結的預訓練視覺特徵回歸動作，使用 L1 loss 預測 action chunk。",
+            "why_it_matters_to_you_zh": "若成立，機器人端推論可省掉影像生成與去噪迴圈，對邊緣裝置的延遲預算有直接意義。摘要宣稱成功率具競爭力，但未列具體延遲數字。",
+            "glossary_notes": [
+              {
+                "term": "Action chunk",
+                "explain_zh": "一次預測一段連續動作，像一次寫好好幾行指令。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 74.6,
+          "rank": 4,
+          "source_section": "hf_papers"
+        },
+        {
+          "id": "01fc18030a3a0a56",
+          "short_tag": "MMDiT 串流影片編輯",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-08 03:00",
+          "importance_score": 70,
+          "popularity_score": 58,
+          "rank_reason_zh": "稀疏注意力與串流推論，對延遲與顯存有直接影響。",
+          "headline_zh": "論文針對 MMDiT 影片編輯的雙向注意力瓶頸，提出稀疏化方法，目標是實現即時影片編輯。",
+          "community_consensus_zh": "目前尚無留言，社群尚未討論；HF Papers 顯示 2 次 upvote 與 1 則留言的初期關注。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 2▲ / 1則留言 (arXiv 2612.13358)",
+              "published_at": "2026-12-08 03:00",
+              "url": "https://huggingface.co/papers/2612.13358"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2612.13358",
+          "wait_what": {
+            "premise_zh": "MMDiT 以單一模型處理文字生影片、圖生影片與影片編輯，注意力採全雙向設計。在編輯時，目前幀會依賴未來幀，導致無法逐段串流輸出。論文試圖用稀疏化改寫這個依賴，讓影片可以分段即時處理。",
+            "why_it_matters_to_you_zh": "串流推論的延遲與顯存，取決於注意力的計算範圍。若稀疏化方法成立，可降低影片生成的注意力計算量。摘要未提供速度或畫質數據，目前無法判斷落地門檻。",
+            "glossary_notes": [
+              {
+                "term": "MMDiT",
+                "explain_zh": "同時處理文字與影像 token 的擴散 Transformer。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 65.9,
+          "rank": 5,
+          "source_section": "hf_papers"
+        }
+      ]
+    },
+    {
+      "source": "lobsters",
+      "label": "Lobsters",
+      "takeaway_zh": "今日 Lobsters 僅一則候選，屬理論數學解說，對推論與部署影響不明，無實質訊號。",
+      "top_diagram": {
+        "story_id": "c23e5b105743bf0c",
+        "title_zh": "AI 數學解說長文的可用性評估",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "資料不足",
+            "detail_zh": "僅有標題、18分與3則留言，無原文摘要可查",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "改動未能判定",
+            "detail_zh": "原始資料未附演算法細節或實作內容",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "效益無法量化",
+            "detail_zh": "缺少延遲、顯存或成本數據，無法估算影響",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "留言未擷取",
+            "detail_zh": "3則留言內容未提供，無法判斷社群保留點",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "c23e5b105743bf0c",
+          "short_tag": "AI 數學解說長文",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-08 08:14",
+          "importance_score": 40,
+          "popularity_score": 44,
+          "rank_reason_zh": "僅一則候選且原文摘要缺漏，列入參考。",
+          "headline_zh": "vitalik.eth.limo 部落格發文，以次 n log n 乘法演算法解說 AI 數學的樣貌",
+          "community_consensus_zh": "原始資料未附留言內容，僅見18分與3則留言，尚無可引用的社群觀點",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "lobsters",
+              "label": "Lobsters 18▲ / 3則留言",
+              "published_at": "2026-12-08 08:14",
+              "url": "https://lobste.rs/s/hrz9tm/what_ai_math_is_like_look_into_sub_n_log_n"
+            }
+          ],
+          "primary_url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+          "wait_what": {
+            "premise_zh": "本文以整數乘法的計算複雜度為主題，n log n 是常見的理論基準。標題提到「sub-n-log-n」，意指比此基準更快的理論做法。這類工作多屬數學理論，與實際 AI 推論硬體的關係通常較間接。",
+            "why_it_matters_to_you_zh": "原始資料無法判斷是否影響推論延遲或顯存。若要評估實際價值，需先讀原文確認是否有可實作的加速方法。",
+            "glossary_notes": [
+              {
+                "term": "次 n log n 乘法",
+                "explain_zh": "乘法耗時增長速度比 n log n 更慢的理論做法"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 42.8,
+          "rank": 1,
+          "source_section": "lobsters"
+        }
+      ]
+    },
+    {
+      "source": "devto",
+      "label": "Dev.to",
+      "takeaway_zh": "本地模型分擔長讀取與草稿、Claude 專責審查，是今日主要實戰訊號",
+      "top_diagram": {
+        "story_id": "732c03485c677a8c",
+        "title_zh": "本地模型分工降低 Claude 負載",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "全部交給雲端模型",
+            "detail_zh": "長讀取與長草稿都由雲端模型處理",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "Hybrid Assist 分流",
+            "detail_zh": "本地模型處理大量讀取與草稿，Claude 負責審查",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "70 場次實測結果",
+            "detail_zh": "文中記錄失敗點與修正方式，成效數字需看原文",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "社群回饋尚少",
+            "detail_zh": "原始資料無留言內容，適用範圍與限制待驗證",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "732c03485c677a8c",
+          "short_tag": "本地模型分工實測",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-08 11:53",
+          "importance_score": 80,
+          "popularity_score": 48,
+          "rank_reason_zh": "本地模型分工實測，70 場次數據，直接影響 Agent 成本與延遲",
+          "headline_zh": "作者以 Hybrid Assist 讓本地模型處理長讀取與草稿，Claude 負責審查",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，社群體感仍待更多實測回報",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "devto",
+              "label": "Dev.to 14 likes / 12 comments",
+              "published_at": "2026-12-08 11:53",
+              "url": "https://dev.to/jeethendra_kumar_d59245b5/let-local-models-do-the-heavy-lifting-keep-claude-for-the-thinking-70-measured-sessions-578h"
+            }
+          ],
+          "primary_url": "https://dev.to/jeethendra_kumar_d59245b5/let-local-models-do-the-heavy-lifting-keep-claude-for-the-thinking-70-measured-sessions-578h",
+          "wait_what": {
+            "premise_zh": "作者提出一種分工模式。本地模型先處理大量文件讀取與長篇草稿，雲端的 Claude 只負責審查與思考。文中回報 70 場次的測試紀錄，包含失敗案例與修正方法。",
+            "why_it_matters_to_you_zh": "若本地模型能穩定承接長讀取與草稿，雲端呼叫次數與 token 成本可望下降。Agent 工作流的等待時間也可能改變，但需以原文數據驗證。",
+            "glossary_notes": [
+              {
+                "term": "Hybrid Assist",
+                "explain_zh": "像 Subagent 先做初稿，主模型只做驗收的本地加雲端分工"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 67.2,
+          "rank": 1,
+          "source_section": "devto"
+        }
+      ]
+    },
+    {
+      "source": "github",
+      "label": "GitHub",
+      "takeaway_zh": "本批次唯一候選為資料經紀人退訂腳本，與 AI 主題無關，今日不收錄。",
+      "top_diagram": {
+        "story_id": null,
+        "title_zh": "本批次無符合收錄條件的項目",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "候選資料不足",
+            "detail_zh": "僅 1 筆，且非 AI/科技主題相關內容。",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "依規則過濾",
+            "detail_zh": "非 AI 雜訊不硬湊，故不產出頭條項目。",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "今日無收錄",
+            "detail_zh": "items 為空，待下一批次有效 AI 來源再更新。",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "評分不適用",
+            "detail_zh": "該候選無社群留言，且無 AI 實測數據可供評估。",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": []
+    },
+    {
+      "source": "arxiv",
+      "label": "arXiv",
+      "takeaway_zh": "影片生成控制轉向可編輯的程式化表示，但今日僅見摘要，實測數據待查證。",
+      "top_diagram": {
+        "story_id": "6017fa6b167e67ca",
+        "title_zh": "文字與圖像提示難控影片時序",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "提示詞控制力不足",
+            "detail_zh": "文字與圖像提示難定義版面、動作與時序",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "視覺程式統一控制語彙",
+            "detail_zh": "用可編輯程式描述多物件控制條件",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "待論文實驗驗證",
+            "detail_zh": "摘要未提供量化結果，無法判斷省多少",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "社群尚無實測反應",
+            "detail_zh": "僅見論文摘要，無留言與獨立實作驗證",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "6017fa6b167e67ca",
+          "short_tag": "視覺程式控制影片生成",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-09 02:55",
+          "importance_score": 60,
+          "popularity_score": 50,
+          "rank_reason_zh": "可控影片生成新表示法，但摘要無量化結果",
+          "headline_zh": "Program2Video 論文提出用視覺程式描述影片控制條件，目標是讓多物件版面、動作與時序可預測地編修。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，原始資料無留言可供判讀。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "arXiv 預印本（無留言與互動數）",
+              "published_at": "2026-12-09 02:55",
+              "url": "http://arxiv.org/abs/2612.13678v1"
+            }
+          ],
+          "primary_url": "http://arxiv.org/abs/2612.13678v1",
+          "wait_what": {
+            "premise_zh": "影片生成模型多靠文字或圖像提示，但這類提示通常無法精確指定物件位置、移動路徑與出現時機。過去的解法是點軌跡或 3D 代理物件，這類密集控制在多物件同時移動時很難手動編寫與修改。作者主張控制表示法要能同時編碼多種約束，但摘要在此截斷，完整要求需讀原文。",
+            "why_it_matters_to_you_zh": "若此方向可行，離線生成流程可用程式化控制取代大量逐幀標註，直接降低人工編修成本。目前沒有推論延遲或顯存的資料，不應假設部署成本會下降。",
+            "glossary_notes": [
+              {
+                "term": "Visual Programs",
+                "explain_zh": "類似 Agent 工具呼叫的結構化指令，但對象是影片時空條件"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 56.6,
+          "rank": 1,
+          "source_section": "arxiv"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-12-10T02:29+08:00",
+    "llm_provider": "claude",
+    "llm_model": "claude-haiku-5-5",
+    "failover_count": 7,
+    "source_status": {
+      "hackernews": "ok",
+      "reddit": "out-of-credits",
+      "threads": "out-of-credits",
+      "instagram": "out-of-credits",
+      "github_trending": "ok",
+      "github": "ok",
+      "arxiv": "ok",
+      "hf_papers": "ok",
+      "lobsters": "ok",
+      "devto": "ok",
+      "x": "no-results",
+      "xiaohongshu": "optional-off"
+    },
+    "section_errors": [],
+    "raw_candidate_count": 32,
+    "total_curated_count": 18
+  }
+}

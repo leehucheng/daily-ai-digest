@@ -24,6 +24,11 @@
     "first_seen": "2026-12-05",
     "headline": "last30days-skill 本週新增 4,550 星，讓 agent 跨 Reddit、X、YouTube 等 15 個以上來源做主題研究。"
   },
+  "01fc18030a3a0a56": {
+    "engagement": 4.5,
+    "first_seen": "2026-12-10",
+    "headline": "論文針對 MMDiT 影片編輯的雙向注意力瓶頸，提出稀疏化方法，目標是實現即時影片編輯。"
+  },
   "0256b11e8366a051": {
     "engagement": 641.5,
     "first_seen": "2026-11-28",
@@ -48,6 +53,11 @@
     "engagement": 17.5,
     "first_seen": "2026-12-04",
     "headline": "論文指出實證 ML 缺乏可信驗證，提出專家驗證的 Agent 評測以衡量前沿 ML 研究能力。"
+  },
+  "066aca730ca1bdb1": {
+    "engagement": 15.0,
+    "first_seen": "2026-12-10",
+    "headline": "研究指出 task vector 可跨 pre-training checkpoint 重用，以較低成本預測後訓練評估結果。"
   },
   "08a28fad0de9f75c": {
     "engagement": 4.5,
@@ -78,6 +88,11 @@
     "engagement": 55.0,
     "first_seen": "2026-12-05",
     "headline": "EvEgoIMU 結合事件相機與慣性感測器，嘗試做第一人稱視角的 3D 人體動作擷取。"
+  },
+  "0f9bbc307b8e8a52": {
+    "engagement": 1628.181,
+    "first_seen": "2026-12-10",
+    "headline": "Sellbird 是開源外聯平台，可接 Claude 或 ChatGPT 方案，自動找客戶、寫信並處理回覆。"
   },
   "113e9b574ee2eabc": {
     "engagement": 26.5,
@@ -200,9 +215,9 @@
     "headline": "obra/superpowers 本週新增 6,175 星，用 agentic skills 框架規範軟體開發流程，主打實際可用。"
   },
   "20b52029e3604190": {
-    "engagement": 5915.025000000001,
-    "first_seen": "2026-12-08",
-    "headline": "Magnitude 推論引擎把模型分散到 GPU、RAM 與 SSD，目標讓一般 Mac 與 PC 也能執行"
+    "engagement": 9017.622000000001,
+    "first_seen": "2026-12-10",
+    "headline": "開源推論引擎 Magnitude 把模型權重分散到 GPU、RAM 與 SSD，讓一般 Mac 與 PC 也能跑模型。"
   },
   "20d604e4e7da95cb": {
     "engagement": 5474.3,
@@ -245,9 +260,9 @@
     "headline": "Anthropic 執行長 Dario Amodei 發表第二篇政策文，提出五項 AI 立法原則，含遞迴自我改進速限。"
   },
   "26124ff4aaacb65a": {
-    "engagement": 10314.594000000001,
-    "first_seen": "2026-12-09",
-    "headline": "Hindsight 以「會學習的 Agent 記憶」為定位，今日新增 1,563 星，位列熱榜第 5。"
+    "engagement": 10349.208,
+    "first_seen": "2026-12-10",
+    "headline": "開源專案 Hindsight 主打會學習的 Agent 記憶層，今日單日新增 1,563 顆星。"
   },
   "28b623dd60bf5fbc": {
     "engagement": 2349.0,
@@ -258,6 +273,11 @@
     "engagement": 60.0,
     "first_seen": "2026-12-01",
     "headline": "一頁靜態網頁註冊四個 WebMCP 工具，Gemini Agent 在 20 次對話中全數正確呼叫。"
+  },
+  "2aa4ccf462b47c3c": {
+    "engagement": 12.5,
+    "first_seen": "2026-12-10",
+    "headline": "VLX-Decide 提出 System 1 決策模型，依畫面與機器人軌跡候選為多模態 Agent 輸出機率分布。"
   },
   "2b5bf8eb1f715356": {
     "engagement": 49.0,
@@ -368,6 +388,11 @@
     "engagement": 1602.0,
     "first_seen": "2026-11-26",
     "headline": "Anthropic 研究人員借助 Claude，將黎曼猜想相關 Lean 形式化檔案從約 1,700 萬行縮到約 7.6 萬行。"
+  },
+  "3c2921f4ee4072a0": {
+    "engagement": 399.0,
+    "first_seen": "2026-12-10",
+    "headline": "一篇個人文章寫到，AI 工具讓作者離開軟體開發職涯，引發 HN 熱烈回應。"
   },
   "3c6728c1bfd19879": {
     "engagement": 395.5,
@@ -574,6 +599,11 @@
     "first_seen": "2026-11-25",
     "headline": "微軟因歷史性服務中斷宣布 Code Red，目標一小時內恢復並導入 AI 代理協助診斷"
   },
+  "6017fa6b167e67ca": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-10",
+    "headline": "Program2Video 論文提出用視覺程式描述影片控制條件，目標是讓多物件版面、動作與時序可預測地編修。"
+  },
   "602b931eb30eed89": {
     "engagement": 8.0,
     "first_seen": "2026-12-01",
@@ -684,6 +714,11 @@
     "first_seen": "2026-12-08",
     "headline": "作者整理 MAI 與 DeepMind 兩位研究者的觀點，探討 Agent 能否自主運作並快速產出軟體。"
   },
+  "732c03485c677a8c": {
+    "engagement": 44.0,
+    "first_seen": "2026-12-10",
+    "headline": "作者以 Hybrid Assist 讓本地模型處理長讀取與草稿，Claude 負責審查"
+  },
   "735f512060e417fa": {
     "engagement": 55.0,
     "first_seen": "2026-12-07",
@@ -749,6 +784,11 @@
     "first_seen": "2026-12-07",
     "headline": "jesdga95 釋出 basalt，這是以 C++ 撰寫、專為 NVIDIA Blackwell 最佳化的本地推論引擎。"
   },
+  "81e157ea2ae5950b": {
+    "engagement": 10.5,
+    "first_seen": "2026-12-10",
+    "headline": "A Simple World Action Model 以凍結視覺特徵直接回歸動作區塊，省去未來影像生成與逐步去噪。"
+  },
   "8240c66d18948650": {
     "engagement": 678.0,
     "first_seen": "2026-12-02",
@@ -803,6 +843,11 @@
     "engagement": 55.0,
     "first_seen": "2026-12-06",
     "headline": "研究團隊把線性表徵假說的各種說法拆成七類，並為每類定義驗證準則。"
+  },
+  "88be2f694d00d8ca": {
+    "engagement": 5.5,
+    "first_seen": "2026-12-10",
+    "headline": "QScientist 由 Agent 自動搜尋部署用量化方案，並共同設計 GPU kernel，宣稱優於現有方法。"
   },
   "8a5df30c731213f1": {
     "engagement": 73.0,
@@ -985,9 +1030,9 @@
     "headline": "作者以 Pac-Man 案例談形式驗證：數學證明成立，程式在數值邊界仍可能失效。"
   },
   "b01295803dfe9891": {
-    "engagement": 3241.0800000000004,
-    "first_seen": "2026-12-06",
-    "headline": "unslothai/unsloth 提供本機 UI，可執行與訓練 LLM 及 diffusion 模型，支援 GGUF 與 MLX。"
+    "engagement": 4160.376,
+    "first_seen": "2026-12-10",
+    "headline": "Unsloth 提供本機 UI，可執行與訓練 LLM 及擴散模型，支援 GGUF、MLX 與多款新模型。"
   },
   "b12509fc497a8687": {
     "engagement": 3752.0,
@@ -1069,6 +1114,11 @@
     "first_seen": "2026-12-09",
     "headline": "Google 發布 Nano Banana 3 圖像模型，留言者關切影像可信度與版本標示。"
   },
+  "bb3d53942d34235a": {
+    "engagement": 1056.0,
+    "first_seen": "2026-12-10",
+    "headline": "OpenRouter 發布 2026 年 State of AI 報告，HN 有 576 分與 192 則留言。"
+  },
   "bc201ed9dd7d59b3": {
     "engagement": 12.0,
     "first_seen": "2026-12-05",
@@ -1099,15 +1149,30 @@
     "first_seen": "2026-12-09",
     "headline": "一篇評論 Knuth 談 Claude 與程式設計的演講文章登上 HN，留言指標題誤導。"
   },
+  "c23e5b105743bf0c": {
+    "engagement": 25.5,
+    "first_seen": "2026-12-10",
+    "headline": "vitalik.eth.limo 部落格發文，以次 n log n 乘法演算法解說 AI 數學的樣貌"
+  },
   "c289dc3d991e222b": {
-    "engagement": 4863.051,
-    "first_seen": "2026-12-09",
-    "headline": "ruflo 定位為 Agent harness，支援多 Agent 蜂群協作，並整合 Claude Code 與 Codex。"
+    "engagement": 4866.264000000001,
+    "first_seen": "2026-12-10",
+    "headline": "Ruflo 自稱原始 Agent harness，支援多 Agent 群體協作，並整合 Claude Code 與 Codex。"
+  },
+  "c38dd5ccd0405f9c": {
+    "engagement": 3014.5,
+    "first_seen": "2026-12-10",
+    "headline": "ID_AA_Carmack 帳號發文，表示好奇反 AI 立場的動機，引發 HN 大量討論。"
   },
   "c4764ac37ccdddc8": {
     "engagement": 1649.889,
     "first_seen": "2026-12-09",
     "headline": "context-mode 以沙盒與 SQLite FTS5 搜尋攔住工具輸出，宣稱減少 99% 進入上下文的位元組。"
+  },
+  "c4d12c020c937e9f": {
+    "engagement": 938.0,
+    "first_seen": "2026-12-10",
+    "headline": "一篇研究者投書批評限制 LLM 用於密碼學研究的做法，認為會妨礙合法研究。"
   },
   "c668885413064aa1": {
     "engagement": 962.0100000000001,
@@ -1403,6 +1468,11 @@
     "engagement": 24.5,
     "first_seen": "2026-12-08",
     "headline": "作者讓全新 AI 實例只讀 SQLite 官方文件，寫出七份 bug 報告，逐一對照真實程式後僅三份成立。"
+  },
+  "f94cbfed6c0fe74d": {
+    "engagement": 253.5,
+    "first_seen": "2026-12-10",
+    "headline": "據 NYT 引述知情人士，領先 AI 模型發現常用加密標準的弱點，美國安全官員憂心。"
   },
   "f991dd82d59c081e": {
     "engagement": 3586.7340000000004,
