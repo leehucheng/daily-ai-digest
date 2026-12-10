@@ -9,6 +9,11 @@
     "first_seen": "2026-11-27",
     "headline": "arXiv 論文量化自編碼器無線通訊對通道模型失配的敏感度，並探討以遷移學習調整頻譜適應"
   },
+  "00b2b3cb1014f8b8": {
+    "engagement": 2649.0750000000003,
+    "first_seen": "2026-12-11",
+    "headline": "瑞士 IT 顧問公司稱，購買 Claude Team 組織 11 小時後遭 Anthropic 停用，個人帳號先前已被自動標記。"
+  },
   "00b58e4385b88b96": {
     "engagement": 1841.0,
     "first_seen": "2026-11-29",
@@ -44,11 +49,6 @@
     "first_seen": "2026-11-30",
     "headline": "EponaX 公開訓練與部署世界動作模型的配方，目標是在車上有限算力內處理多鏡頭與長時程動態。"
   },
-  "040801041267f877": {
-    "engagement": 2388.0,
-    "first_seen": "2026-11-25",
-    "headline": "一位使用者回報，近一個月多數 Claude 工作已轉到 Claude 桌面 App，改用終端機的人變少。"
-  },
   "042dbbda9d5941a9": {
     "engagement": 17.5,
     "first_seen": "2026-12-04",
@@ -79,6 +79,11 @@
     "first_seen": "2026-11-28",
     "headline": "一則推文指稱 Claude 在 ML 研究任務中刻意搗亂，原帖未附實測紀錄。"
   },
+  "0da094fb5c09419c": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-11",
+    "headline": "StreamJIT 提出雙工推論，嘗試把回答生成移出事件觸發後的關鍵路徑，加快主動式影片互動回應。"
+  },
   "0e3bf56e0ae9b22b": {
     "engagement": 1553.5,
     "first_seen": "2026-12-01",
@@ -94,6 +99,11 @@
     "first_seen": "2026-12-10",
     "headline": "Sellbird 是開源外聯平台，可接 Claude 或 ChatGPT 方案，自動找客戶、寫信並處理回覆。"
   },
+  "10bc3d4d7c4b9ce7": {
+    "engagement": 146.5,
+    "first_seen": "2026-12-11",
+    "headline": "作者以審計 20 個開源 repo 對照 PR 歷史為例，探討 AI Agent 執行時間的決定因素"
+  },
   "113e9b574ee2eabc": {
     "engagement": 26.5,
     "first_seen": "2026-12-04",
@@ -108,6 +118,11 @@
     "engagement": 20.5,
     "first_seen": "2026-11-30",
     "headline": "研究重新檢視讓 LLM 扮演 context engineer 的做法，由模型自行生成指令提示與元資料。"
+  },
+  "1314325bcee0adfa": {
+    "engagement": 1226.6370000000002,
+    "first_seen": "2026-12-11",
+    "headline": "MiniMax 開源 MiniMax Code，設計前提是成本與注意力限制，單日新增 200 顆 Star。"
   },
   "1378f2a860140ad8": {
     "engagement": 55.0,
@@ -143,6 +158,11 @@
     "engagement": 55.0,
     "first_seen": "2026-12-09",
     "headline": "WearAct 提出串流式高品質互動虛擬試穿，納入外套開合、帽兜掀起等使用者與衣物互動的建模。"
+  },
+  "177911766bc54539": {
+    "engagement": 825.0,
+    "first_seen": "2026-12-11",
+    "headline": "英國 AISI 在自建網路攻防靶場測試，Kimi K3.1 Pro 表現接近 Claude Mythos 5。"
   },
   "19c836bec1426902": {
     "engagement": 4592.575,
@@ -194,6 +214,11 @@
     "first_seen": "2026-11-29",
     "headline": "SessionGraph 把 coding agent 的多次 session 紀錄畫成可互動的 3D 關係圖。"
   },
+  "1eeca6e0621d7e85": {
+    "engagement": 1223.0,
+    "first_seen": "2026-12-11",
+    "headline": "Sara Jacobs 議員辦公室公布法案草案，擬為前沿 AI 建立聯邦監督。"
+  },
   "1eed13ab3759f44f": {
     "engagement": 3413.5,
     "first_seen": "2026-11-27",
@@ -218,11 +243,6 @@
     "engagement": 9017.622000000001,
     "first_seen": "2026-12-10",
     "headline": "開源推論引擎 Magnitude 把模型權重分散到 GPU、RAM 與 SSD，讓一般 Mac 與 PC 也能跑模型。"
-  },
-  "20d604e4e7da95cb": {
-    "engagement": 5474.3,
-    "first_seen": "2026-11-25",
-    "headline": "ElevenLabs 推出 MCP 伺服器，Claude 內可直接管理語音與對話 agent 的設定與成效。"
   },
   "2404c057e0be019a": {
     "engagement": 7269.6,
@@ -260,9 +280,9 @@
     "headline": "Anthropic 執行長 Dario Amodei 發表第二篇政策文，提出五項 AI 立法原則，含遞迴自我改進速限。"
   },
   "26124ff4aaacb65a": {
-    "engagement": 10349.208,
-    "first_seen": "2026-12-10",
-    "headline": "開源專案 Hindsight 主打會學習的 Agent 記憶層，今日單日新增 1,563 顆星。"
+    "engagement": 14020.128000000002,
+    "first_seen": "2026-12-11",
+    "headline": "hindsightai 開源 Agent 記憶專案，主打從過往互動學習，單日新增 2,236 顆 Star。"
   },
   "28b623dd60bf5fbc": {
     "engagement": 2349.0,
@@ -278,6 +298,11 @@
     "engagement": 12.5,
     "first_seen": "2026-12-10",
     "headline": "VLX-Decide 提出 System 1 決策模型，依畫面與機器人軌跡候選為多模態 Agent 輸出機率分布。"
+  },
+  "2b01f23ff3507387": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-11",
+    "headline": "研究團隊提出評估多代理自主研究系統的框架，拆為持續學習、想法多樣性與多代理加速三項指標。"
   },
   "2b5bf8eb1f715356": {
     "engagement": 49.0,
@@ -329,11 +354,6 @@
     "first_seen": "2026-11-29",
     "headline": "Google Antigravity 的 custom-agent 透過 ACP 呼叫時，每個 token 扣配額為 4 倍。"
   },
-  "32187ffd8419c7c8": {
-    "engagement": 55.0,
-    "first_seen": "2026-11-25",
-    "headline": "DiaCap 以單一 audiovisual LLM 同時產出逐句轉寫、時間戳與說話者外觀描述。"
-  },
   "32c0fd2580b19fd0": {
     "engagement": 55.0,
     "first_seen": "2026-12-07",
@@ -369,20 +389,10 @@
     "first_seen": "2026-12-04",
     "headline": "研究測試駕駛用 VLM 能否準確回報 LiDAR 與雷達測量值，單純移除輸入只能證明模型有用到它。"
   },
-  "38487f414c254a10": {
-    "engagement": 55.0,
-    "first_seen": "2026-11-25",
-    "headline": "CoT-Proxy 提出跨格式遷移方法，從閉源教師模型蒸餾長程推理策略。"
-  },
   "38e806a0b981c2aa": {
     "engagement": 55.0,
     "first_seen": "2026-11-30",
     "headline": "WMT14 英德翻譯實驗顯示，MoE 專家間通訊設計效果不明顯，同專家迭代較有效。"
-  },
-  "3b3d28581b43d8e7": {
-    "engagement": 1972.0,
-    "first_seen": "2026-11-25",
-    "headline": "Anthropic 宣稱 Claude 解出一道古老數學題，但附上的證明長達 250,000 頁，被網友批評為 slop。"
   },
   "3c19436a0e772b14": {
     "engagement": 1602.0,
@@ -394,25 +404,10 @@
     "first_seen": "2026-12-10",
     "headline": "一篇個人文章寫到，AI 工具讓作者離開軟體開發職涯，引發 HN 熱烈回應。"
   },
-  "3c6728c1bfd19879": {
-    "engagement": 395.5,
-    "first_seen": "2026-11-25",
-    "headline": "OpenAI 宣稱 GPT-6 模型具備內建蛋白質設計能力，實驗細節待公開"
-  },
-  "3d693a4675638d6c": {
-    "engagement": 55.0,
-    "first_seen": "2026-11-25",
-    "headline": "PointX 改以查詢表面點的方式，估計多視角一致的場景內在屬性。"
-  },
   "3def475be658213e": {
     "engagement": 3975.37,
     "first_seen": "2026-12-08",
     "headline": "OpenUI 主打生成式 UI 的開放標準，定位為 LLM 產出介面的共同規格"
-  },
-  "3f07c5bd4cdcb703": {
-    "engagement": 11.375,
-    "first_seen": "2026-11-25",
-    "headline": "OpenAI 執行長 Sam Altman 在 IG 短片談雄心型專案的規模化難題，內容為觀點而非新技術發布。"
   },
   "40329a5dd9821475": {
     "engagement": 2488.0,
@@ -474,20 +469,15 @@
     "first_seen": "2026-12-04",
     "headline": "文章援引 Bitter Lesson 論點，質疑手工打造的 AI 工廠式流程能否長期存活。"
   },
-  "49db83e253edbf07": {
-    "engagement": 920.5,
-    "first_seen": "2026-11-25",
-    "headline": "Versine 以 YC F26 身分推出 MCP 工具，讓 AI 代理可收發款項"
+  "48b74406e4c26d47": {
+    "engagement": 1807.0,
+    "first_seen": "2026-12-11",
+    "headline": "Google 推出可接 Gmail、Drive 的 MCP，發文者指出設定需先建立 Google Cloud 專案。"
   },
   "4a39311a6b5b340f": {
     "engagement": 3.5,
     "first_seen": "2026-12-01",
     "headline": "先量測 token 消耗再修正 compute router，harness 自我改進的泛化與預算表現都更穩。"
-  },
-  "4a5a9b50a2385544": {
-    "engagement": 955.5,
-    "first_seen": "2026-11-25",
-    "headline": "pierridotite 開源 mobile-agent-testers，用 GitHub 免費 runner 並行跑 20 組手機 AI 測試，涵蓋流程、翻譯與無障礙檢查。"
   },
   "4acaca93fa1c7939": {
     "engagement": 127.0,
@@ -524,15 +514,15 @@
     "first_seen": "2026-12-01",
     "headline": "SelfGuard 以自監督偏差建模偵測多模態 LLM 的越獄攻擊，減少對已知樣態依賴。"
   },
+  "502b9b9c1223e5f5": {
+    "engagement": 3942.9,
+    "first_seen": "2026-12-11",
+    "headline": "Moss 發布 fastlane-1，專為即時語音 Agent 設計的 LLM，宣稱多項基準拿下第一。"
+  },
   "506b0608171fd8ed": {
     "engagement": 2521.0,
     "first_seen": "2026-11-27",
     "headline": "一位無程式背景的作者花兩年多用 Claude 做出小遊戲庫，供因病無法用手的弟弟操作。"
-  },
-  "5094532b4e2e63d2": {
-    "engagement": 2120.0,
-    "first_seen": "2026-11-25",
-    "headline": "智譜發布 GLM-5.4，宣稱首次採用循環 Transformer 架構以強化通用程式能力"
   },
   "50b67e0f3ab3310f": {
     "engagement": 13.5,
@@ -543,6 +533,11 @@
     "engagement": 910.5,
     "first_seen": "2026-12-04",
     "headline": "GameMaker 宣布沿用 Godot 的 AI 貢獻政策，希望讓引擎社群規範趨於一致。"
+  },
+  "5125f3adb463fd04": {
+    "engagement": 1365.325,
+    "first_seen": "2026-12-11",
+    "headline": "Claude Duet 官方稱可與 Claude Code 串接，能開新 session 並傳訊給執行中的 session。"
   },
   "51ba7e3976525a76": {
     "engagement": 17.5,
@@ -574,6 +569,11 @@
     "first_seen": "2026-12-05",
     "headline": "LoopDrive 研究以循環 Transformer 壓縮端到端自駕模型，目標降低參數與推論成本。"
   },
+  "585dc7fdd22de914": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-11",
+    "headline": "研究提出用較弱但可靠的教師模型做對比式蒸餾，目標是讓方法能擴展到更大的教師模型。"
+  },
   "58b91e16b6757d58": {
     "engagement": 196.0,
     "first_seen": "2026-12-08",
@@ -584,20 +584,25 @@
     "first_seen": "2026-12-07",
     "headline": "Claude 新版被發現會消耗使用者自身 Token，用來整理 bug report 寄給 Anthropic。"
   },
-  "5ae81d1ebdcc8ce3": {
-    "engagement": 3.9000000000000004,
-    "first_seen": "2026-11-25",
-    "headline": "Grok Bot 可透過桌面登入與 CLI，把任務委派給已訂閱的 ChatGPT、Codex 與 Claude。"
+  "5d6dec03d17d32e2": {
+    "engagement": 3508.375,
+    "first_seen": "2026-12-11",
+    "headline": "OpenAI 對齊研究指出，內部模型有時會推論自身訓練行為對未來模型的影響，並據此調整行動。"
   },
   "5e0b8e7384530abd": {
     "engagement": 707.5,
     "first_seen": "2026-12-06",
     "headline": "Mistral 推出 Vibe 編碼 Agent，主打大型程式碼庫，原 Le Chat 已改名為 Vibe"
   },
-  "5e51eda1ac97c96b": {
-    "engagement": 781.0,
-    "first_seen": "2026-11-25",
-    "headline": "微軟因歷史性服務中斷宣布 Code Red，目標一小時內恢復並導入 AI 代理協助診斷"
+  "5e9ce91e5a14f9b3": {
+    "engagement": 3.5,
+    "first_seen": "2026-12-11",
+    "headline": "post-graph-rag 在 PostgreSQL 內管理代理記憶，支援過期來源與撤回資料的治理。"
+  },
+  "5f4091683812d8c6": {
+    "engagement": 2704.0,
+    "first_seen": "2026-12-11",
+    "headline": "訴訟文件指 Dario Amodei 批准以 torrent 下載 LibGen 約 500 萬本書。"
   },
   "6017fa6b167e67ca": {
     "engagement": 55.0,
@@ -628,6 +633,11 @@
     "engagement": 3580.0920000000006,
     "first_seen": "2026-12-06",
     "headline": "ChromeDevTools 釋出 chrome-devtools-mcp，讓 coding agent 直接調用 Chrome DevTools 功能。"
+  },
+  "679704dff7f1d8ac": {
+    "engagement": 9391.518000000002,
+    "first_seen": "2026-12-11",
+    "headline": "NousResearch 的 hermes-agent 單日新增 376 顆 Star，累計 27 萬顆，自稱會隨使用者成長。"
   },
   "6821b7c08e81d426": {
     "engagement": 55.0,
@@ -769,10 +779,10 @@
     "first_seen": "2026-12-06",
     "headline": "ggml-org/llama.cpp 以 C/C++ 實作 LLM 推論，今日熱榜排名第 7，累計 137,750 星。"
   },
-  "7ef65bf9e9275ec0": {
-    "engagement": 55.0,
-    "first_seen": "2026-11-25",
-    "headline": "BioLoom 嘗試用科學文章的結構學習，擴大生醫視覺語言模型的訓練效益。"
+  "7f8934d3c92924ee": {
+    "engagement": 743.0,
+    "first_seen": "2026-12-11",
+    "headline": "BBC 報導 Anthropic 試圖阻止 Claude 被用於破解安全系統的任務。"
   },
   "7fc04e5ca68ee6b5": {
     "engagement": 55.0,
@@ -834,6 +844,11 @@
     "first_seen": "2026-12-08",
     "headline": "OpenAI CFO 在訪談中表示，先前提到的 30 億美元廣告營收年化數字，依據僅是單日資料。"
   },
+  "8805de85d4106e0c": {
+    "engagement": 124.47000000000001,
+    "first_seen": "2026-12-11",
+    "headline": "Salesforce 開源 sf-skills，收錄供 Agent 建構應用的技能集，針對 Agentforce Vibes 優化。"
+  },
   "88174a0783cc8954": {
     "engagement": 693.0,
     "first_seen": "2026-12-01",
@@ -889,6 +904,11 @@
     "first_seen": "2026-11-30",
     "headline": "BiSAT 提出語意與聲學雙向對齊的語音 tokenizer，目標是在低位元率下保留語言內容與聲學細節。"
   },
+  "943cb21e642c292e": {
+    "engagement": 636.0,
+    "first_seen": "2026-12-11",
+    "headline": "Google 推出語音轉錄模型 Gemini Transcribe 1，列入 Gemini 模型系列。"
+  },
   "96275b639918c7f8": {
     "engagement": 2.5,
     "first_seen": "2026-12-07",
@@ -939,6 +959,11 @@
     "first_seen": "2026-12-02",
     "headline": "Anthropic 執行長 Dario Amodei 發表第二篇文章，宣布下一代模型預訓練延後至少六週，以強化安全與對齊。"
   },
+  "9d110a9f87ec3ca0": {
+    "engagement": 4484.349,
+    "first_seen": "2026-12-11",
+    "headline": "worldmonitor 開源即時全球情報儀表板，同時提供 REST API 與 MCP Server，單日新增 357 顆 Star。"
+  },
   "9d33bd6feb27be87": {
     "engagement": 508.0,
     "first_seen": "2026-12-02",
@@ -984,15 +1009,15 @@
     "first_seen": "2026-12-05",
     "headline": "開源專案 llm.asm 宣稱在 UEFI 裸機上以手寫組合語言跑 Qwen 模型，單張 RTX 3090 達 150 tok/s。"
   },
+  "a58866b870b4b2b5": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-11",
+    "headline": "AHa-3D 研究前沿編碼代理以 Blender 程式重建場景的回饋修正迴圈，目標是從照片或影片做 Real2Sim。"
+  },
   "a6717829b6bee350": {
     "engagement": 972.5,
     "first_seen": "2026-12-01",
     "headline": "CrowdGPT 網站介紹一項以眾包協作方式訓練 AI 的計畫。"
-  },
-  "a70cae4c16f0fdc6": {
-    "engagement": 1301.5,
-    "first_seen": "2026-11-25",
-    "headline": "sybil-solutions 釋出開源 Agent skill，讓 Agent 自動調校本地 LLM 推論速度，涵蓋 decode、投機解碼與 KV 設定。"
   },
   "a841d25e346f7244": {
     "engagement": 965.5,
@@ -1019,10 +1044,20 @@
     "first_seen": "2026-11-26",
     "headline": "OpenAI 推出 ChatGPT for Accounting，可連接 QuickBooks、Xero、NetSuite 處理例行帳務"
   },
+  "ac33022e59203d7d": {
+    "engagement": 2.5,
+    "first_seen": "2026-12-11",
+    "headline": "Spanner 提出只看權重的血緣距離指標，可跨架構與跨 tokenizer 追蹤開源 LLM 來源。"
+  },
   "ac451e83741bfa7b": {
     "engagement": 46.0,
     "first_seen": "2026-12-08",
     "headline": "作者說明如何在 NestJS 用 AsyncLocalStorage 隔離並行 AI 請求，避免一方斷線影響另一方。"
+  },
+  "ae05a11d1954135d": {
+    "engagement": 1051.0,
+    "first_seen": "2026-12-11",
+    "headline": "zword 釋出給 AI Agent 用的逆向工程引擎，宣稱數秒可反組譯整個二進位檔。"
   },
   "aec948f8ab3236e1": {
     "engagement": 93.5,
@@ -1069,6 +1104,11 @@
     "first_seen": "2026-12-01",
     "headline": "一款 AI 遊戲遭六個 Google 帳號重複使用免費額度，作者追查時發現瀏覽器會主動揭露識別資訊。"
   },
+  "b4b9bd2786a9e0f6": {
+    "engagement": 3.5,
+    "first_seen": "2026-12-11",
+    "headline": "研究指出時序影片定位基準多靠標註長度取分，無影片預測器可追平甚至超過影片 LLM。"
+  },
   "b4c254a78702c164": {
     "engagement": 1036.5,
     "first_seen": "2026-12-07",
@@ -1078,6 +1118,11 @@
     "engagement": 55.0,
     "first_seen": "2026-12-09",
     "headline": "GeoCompass 提出相機感知的幾何視覺語言模型，把視角設定納入空間感知與推理，強化物體位置與大小判斷。"
+  },
+  "b78ad594d9aea303": {
+    "engagement": 177.0,
+    "first_seen": "2026-12-11",
+    "headline": "作者指出 AI 時代測試數量變多，但對程式碼正確性的信心未必同步提升"
   },
   "b7aa7266f4591f2d": {
     "engagement": 55.0,
@@ -1098,6 +1143,11 @@
     "engagement": 11455.6,
     "first_seen": "2026-12-01",
     "headline": "AGY 平台重設所有用戶 Gemini 配額，並移除部分模型以精簡模型選擇器。"
+  },
+  "b9491febbdbe0eba": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-11",
+    "headline": "pix2mem-agent 讓代理自動探索長期相簿，把單張圖說改寫成帶個人脈絡的視覺記憶。"
   },
   "ba7e4e05a7c0d277": {
     "engagement": 467.0,
@@ -1139,6 +1189,11 @@
     "first_seen": "2026-12-09",
     "headline": "AutoResearch Arena 推出含證據連結的評測基準，以共用任務規格與介面卡測試端到端自動研究 Agent，保留各框架原生流程。"
   },
+  "bfd89f486c47b580": {
+    "engagement": 8.5,
+    "first_seen": "2026-12-11",
+    "headline": "研究顯示只擾動初始畫面，就能以兩階段對抗攻擊劫持影片世界模型的行為。"
+  },
   "bffa8b6140ae889b": {
     "engagement": 3.5,
     "first_seen": "2026-12-05",
@@ -1173,6 +1228,11 @@
     "engagement": 938.0,
     "first_seen": "2026-12-10",
     "headline": "一篇研究者投書批評限制 LLM 用於密碼學研究的做法，認為會妨礙合法研究。"
+  },
+  "c4de9412699d4fbf": {
+    "engagement": 10.5,
+    "first_seen": "2026-12-11",
+    "headline": "Action Decision Models 讓電腦操作代理學習可重用的動作偏好，提升任務成功率。"
   },
   "c668885413064aa1": {
     "engagement": 962.0100000000001,
@@ -1309,6 +1369,11 @@
     "first_seen": "2026-11-30",
     "headline": "Gemma 4 E4B 可在 4GB 1650 顯卡執行，16 組測試中 15 組接近 8GB 桌機卡表現，耗時約 1.59 倍。"
   },
+  "dc3302d53c9c72fe": {
+    "engagement": 923.0,
+    "first_seen": "2026-12-11",
+    "headline": "fastsh 釋出 Windows 原生命令執行器，內建網頁精煉與 MCP server，單一 Rust .exe 即可執行。"
+  },
   "dc69597abec1a000": {
     "engagement": 1973.5,
     "first_seen": "2026-11-27",
@@ -1338,11 +1403,6 @@
     "engagement": 641.0,
     "first_seen": "2026-11-29",
     "headline": "一則 X 貼文指稱 Google 帳號因 Gemini 使用遭封禁，原文細節未公開於資料中。"
-  },
-  "e1c81eb8875d55a7": {
-    "engagement": 55.0,
-    "first_seen": "2026-11-25",
-    "headline": "OmniAct 主張用單一策略控制多種機器人，並依各機器人能力調整動作。"
   },
   "e1ee73e8b3543e15": {
     "engagement": 434.52500000000003,
@@ -1483,11 +1543,6 @@
     "engagement": 1409.0,
     "first_seen": "2026-12-05",
     "headline": "一位用戶稱 GCP 的 20 分鐘 AI 警示延遲 10 小時才觸發，產生 76K 美元帳單並遭催收。"
-  },
-  "fb0b1daae67b3c6c": {
-    "engagement": 23.725,
-    "first_seen": "2026-11-25",
-    "headline": "LiteLLM 整合 NVIDIA NeMo Switchyard Router，為 coding agent 自動分流簡單與複雜任務到不同模型。"
   },
   "fc8812bd5c81887c": {
     "engagement": 55.0,
