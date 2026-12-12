@@ -4,11 +4,6 @@
     "first_seen": "2026-12-05",
     "headline": "Anthropic 推出 Claude 個人理財功能，宣稱唯讀存取銀行資料，社群擔心隱私與帳號風險。"
   },
-  "00882cfc5e59202e": {
-    "engagement": 55.0,
-    "first_seen": "2026-11-27",
-    "headline": "arXiv 論文量化自編碼器無線通訊對通道模型失配的敏感度，並探討以遷移學習調整頻譜適應"
-  },
   "00b2b3cb1014f8b8": {
     "engagement": 2649.0750000000003,
     "first_seen": "2026-12-11",
@@ -39,10 +34,10 @@
     "first_seen": "2026-11-28",
     "headline": "作者向 Claude 提出 fursona 等問題，記錄模型的人格傾向與口癖。"
   },
-  "037020c00b794a34": {
-    "engagement": 2409.0,
-    "first_seen": "2026-11-27",
-    "headline": "原文作者抱怨 AI 生成的粗糙作品越來越多，重點是缺乏投入與在意，而非程式碼本身。"
+  "0319dbba8f92f39c": {
+    "engagement": 7.0,
+    "first_seen": "2026-12-13",
+    "headline": "研究團隊提出 1B 級 LLM 型 ASR 訓練流程，串接 CTC 預訓練、SFT 與 GRPO，英文辨識達同級 SOTA。"
   },
   "037550e97394e890": {
     "engagement": 2.5,
@@ -74,6 +69,11 @@
     "first_seen": "2026-12-04",
     "headline": "MiniMax 釋出 M4，X 作者以個人測試主張其蒸餾自 Claude Fable 5.1 與 Opus 5.5。"
   },
+  "0992195880a1827f": {
+    "engagement": 6886.755000000001,
+    "first_seen": "2026-12-13",
+    "headline": "社群延續版 ARTEX 以 Go 做自架 AI 自動滲透測試，發現項目附證據輸出，採 AGPL-3.0 授權。"
+  },
   "0af536c0cb6757f4": {
     "engagement": 107.0,
     "first_seen": "2026-11-30",
@@ -94,6 +94,11 @@
     "first_seen": "2026-12-11",
     "headline": "StreamJIT 提出雙工推論，嘗試把回答生成移出事件觸發後的關鍵路徑，加快主動式影片互動回應。"
   },
+  "0e2f954bc1711385": {
+    "engagement": 51.0,
+    "first_seen": "2026-12-13",
+    "headline": "密碼學研究者發表聯名聲明，要求 Anthropic 與 OpenAI 開放模型存取，協助找出密碼學弱點。"
+  },
   "0e3bf56e0ae9b22b": {
     "engagement": 1553.5,
     "first_seen": "2026-12-01",
@@ -108,6 +113,11 @@
     "engagement": 1628.181,
     "first_seen": "2026-12-10",
     "headline": "Sellbird 是開源外聯平台，可接 Claude 或 ChatGPT 方案，自動找客戶、寫信並處理回覆。"
+  },
+  "105ce8b24cd0a85f": {
+    "engagement": 925.0,
+    "first_seen": "2026-12-13",
+    "headline": "OpenAI 在 openai/math 倉庫公開 abc 猜想預印本 PDF，社群仍待獨立驗證。"
   },
   "10b728d097c7fc8c": {
     "engagement": 55.0,
@@ -209,11 +219,6 @@
     "first_seen": "2026-12-01",
     "headline": "作者 Maarten Grootendorst 以圖解比較多款 Agent Harness 的組成與差異。"
   },
-  "1d45997e4997625f": {
-    "engagement": 502.0,
-    "first_seen": "2026-11-27",
-    "headline": "社群開發者推出 AMD 專用 llama.cpp 分支，針對特定 GPU 做優化。"
-  },
   "1decdf49ac1e0160": {
     "engagement": 5.0,
     "first_seen": "2026-12-05",
@@ -233,11 +238,6 @@
     "engagement": 1223.0,
     "first_seen": "2026-12-11",
     "headline": "Sara Jacobs 議員辦公室公布法案草案，擬為前沿 AI 建立聯邦監督。"
-  },
-  "1eed13ab3759f44f": {
-    "engagement": 3413.5,
-    "first_seen": "2026-11-27",
-    "headline": "社群討論 GPT-6 Astra 參與一篇量子重力理論論文，目前僅見摘要與宣稱，尚無獨立驗證。"
   },
   "1f9cb2a43a3bb865": {
     "engagement": 55.0,
@@ -274,11 +274,6 @@
     "first_seen": "2026-11-30",
     "headline": "研究團隊以 3,160 人進行八週預先登記的現場實驗，隱性聊天機器人對政治觀點影響有限。"
   },
-  "244a3e8cb4f170fa": {
-    "engagement": 1132.5,
-    "first_seen": "2026-11-27",
-    "headline": "OpenAI 調降 GPT-6.2 用量，Astra 觸頂速度快 40%，Sol 快 25%。"
-  },
   "2512d0171cbdd12a": {
     "engagement": 2.5,
     "first_seen": "2026-12-02",
@@ -305,9 +300,9 @@
     "headline": "hindsightai 開源 Agent 記憶專案，主打從過往互動學習，單日新增 2,236 顆 Star。"
   },
   "27b489803ff03754": {
-    "engagement": 9200.547,
-    "first_seen": "2026-12-12",
-    "headline": "ponytail 主打讓 AI agent 像資深工程師一樣務實偷懶，核心理念是最好的程式碼是不用寫。"
+    "engagement": 11742.138000000003,
+    "first_seen": "2026-12-13",
+    "headline": "ponytail 以「最懶資深工程師」為設計理念推動 AI agent 少寫程式，原始資料未附具體機制與實測數據。"
   },
   "28b623dd60bf5fbc": {
     "engagement": 2349.0,
@@ -559,11 +554,6 @@
     "first_seen": "2026-12-11",
     "headline": "Moss 發布 fastlane-1，專為即時語音 Agent 設計的 LLM，宣稱多項基準拿下第一。"
   },
-  "506b0608171fd8ed": {
-    "engagement": 2521.0,
-    "first_seen": "2026-11-27",
-    "headline": "一位無程式背景的作者花兩年多用 Claude 做出小遊戲庫，供因病無法用手的弟弟操作。"
-  },
   "50b67e0f3ab3310f": {
     "engagement": 13.5,
     "first_seen": "2026-12-07",
@@ -598,6 +588,11 @@
     "engagement": 4.0,
     "first_seen": "2026-12-08",
     "headline": "Buttondown 作者撰文警告，不應以 vibe coding 直接開發電子報應用程式"
+  },
+  "5756eef17ec61513": {
+    "engagement": 1035.0,
+    "first_seen": "2026-12-13",
+    "headline": "Dan Shapiro 撰文指出，AI 會挑選搜尋結果來護航既定結論。"
   },
   "5790bafc3f775853": {
     "engagement": 55.0,
@@ -665,9 +660,14 @@
     "headline": "推文稱 GPT-6.3 Astra 持續模式在 4,000 題內部數學基準得 78.5%，作者推估解出超過 3,000 題"
   },
   "6426decba2ef7b96": {
-    "engagement": 4809.969,
-    "first_seen": "2026-12-12",
-    "headline": "Cloudflare 開源 coding agent 安全稽核 Skill，分階段審計並輸出獨立驗證後的機讀結果。"
+    "engagement": 10050.858,
+    "first_seen": "2026-12-13",
+    "headline": "Cloudflare 釋出 coding agent 安全稽核 skill，分階段執行並輸出可機讀且宣稱經獨立驗證的發現項目。"
+  },
+  "66d8794ac0ddebc4": {
+    "engagement": 1437.5,
+    "first_seen": "2026-12-13",
+    "headline": "OpenFace 網站上線，定位為開源 AI 模型的永久存檔，供社群長期取得模型。"
   },
   "674f2568edb2dc02": {
     "engagement": 3580.0920000000006,
@@ -684,6 +684,11 @@
     "first_seen": "2026-11-30",
     "headline": "論文指出醫療多模態模型以 LLM 評審獎勵做強化學習時，有四項可靠性缺陷。"
   },
+  "6847870f4bb0b0c3": {
+    "engagement": 6328.400000000001,
+    "first_seen": "2026-12-13",
+    "headline": "作者展示 GPT-6.3 Astra 約 50 分鐘做出一款遊戲原型，用掉 $200 Pro 方案額度的 2%，並用 Python 在 Blender 批次生成 80 組網格。"
+  },
   "68ad145706fc1afd": {
     "engagement": 419.0,
     "first_seen": "2026-12-08",
@@ -693,6 +698,11 @@
     "engagement": 488.0,
     "first_seen": "2026-12-04",
     "headline": "文章主張 Agent harness 應借用 eBPF 等核心層機制，補強應用層的約束與觀測。"
+  },
+  "69faaf25ab1d8c6a": {
+    "engagement": 5.0,
+    "first_seen": "2026-12-13",
+    "headline": "OmniDiMM 提出 any-to-any 多模態模型，原生處理並生成 1D、2D、3D 模態，補足多數以 2D 為主的設計。"
   },
   "6adc200fb4c45f2a": {
     "engagement": 2014.0,
@@ -733,11 +743,6 @@
     "engagement": 37.0,
     "first_seen": "2026-12-04",
     "headline": "作者指控 Claude Code 的改動讓自家引擎慢 300 倍，單一動作膨脹到 2000 行。"
-  },
-  "6f6a6b07f17a726f": {
-    "engagement": 916.5,
-    "first_seen": "2026-11-27",
-    "headline": "Google 將要求 AI Agent 改走其 MCP 伺服器存取 Workspace，但 Gmail MCP 無法寄信。"
   },
   "6fb955f38c173c7a": {
     "engagement": 55.0,
@@ -839,6 +844,11 @@
     "first_seen": "2026-12-01",
     "headline": "研究團隊以複雜度理論分析 Muon 與 SGD 的差異，提出分離性結論。"
   },
+  "8176e92ea46f9b60": {
+    "engagement": 1035.0,
+    "first_seen": "2026-12-13",
+    "headline": "GPT-6.3 Astra 在第三方智能評測僅落後 Claude Fable 5.2 一分，每任務成本約低四倍。"
+  },
   "81954b06968994f6": {
     "engagement": 1807.083,
     "first_seen": "2026-12-07",
@@ -853,11 +863,6 @@
     "engagement": 678.0,
     "first_seen": "2026-12-02",
     "headline": "Linux Squashfs 提交一批修補，標題列出 AI issues 與 AI style issues。"
-  },
-  "82a13b62ffcbeb2a": {
-    "engagement": 1098.0,
-    "first_seen": "2026-11-27",
-    "headline": "部落格推論 OpenAI 進入成本控管模式，社群指重置額度次數大幅減少。"
   },
   "848c48c0c455bf5b": {
     "engagement": 273.0,
@@ -954,6 +959,11 @@
     "first_seen": "2026-12-07",
     "headline": "VideoPkg 讓小型視覺語言 Agent 用可執行程式碼做影片推理，並以 SFT 加 RL 提升長影片理解。"
   },
+  "90b41d8ab682edc1": {
+    "engagement": 39.5,
+    "first_seen": "2026-12-13",
+    "headline": "作者以 AgntCon 與 MCP Japan 演講為本，整理 2026 年 MCP 工具伺服器設計做法。"
+  },
   "90bb3b9417384ea4": {
     "engagement": 128.5,
     "first_seen": "2026-12-06",
@@ -978,6 +988,11 @@
     "engagement": 72.5,
     "first_seen": "2026-11-30",
     "headline": "Vernier 工具量測時序預測排行榜的最小可分辨分差，發現多數榜單分不出頂尖模型。"
+  },
+  "9736e676b890fe4a": {
+    "engagement": 1689.0930000000003,
+    "first_seen": "2026-12-13",
+    "headline": "CopilotKit 推出 OpenBot，自架開源聊天機器人框架，宣稱可接任意 agent、模型與工具。"
   },
   "977b13d55e777f24": {
     "engagement": 838.5,
@@ -1044,6 +1059,11 @@
     "first_seen": "2026-12-07",
     "headline": "Blender 外掛內建 MCP 伺服器，讓 ChatGPT、Claude、Ollama 等模型直接操作 3D 場景與 bpy 腳本。"
   },
+  "a08384830f3d9efa": {
+    "engagement": 17.0,
+    "first_seen": "2026-12-13",
+    "headline": "Apple 在 macOS 27 內建 fm serve，可將裝置端模型開放為本地伺服器。"
+  },
   "a0beaac744c1327e": {
     "engagement": 1612.5,
     "first_seen": "2026-12-12",
@@ -1053,6 +1073,11 @@
     "engagement": 791.5,
     "first_seen": "2026-12-02",
     "headline": "Requesty 文章比較 Claude 5 分鐘與 GPT 30 分鐘 prompt cache，量化閒置停頓的成本。"
+  },
+  "a2963bd9e8a1482c": {
+    "engagement": 64.0,
+    "first_seen": "2026-12-13",
+    "headline": "作者提出以費洛蒙、基因組與負向記憶組織 LLM 研究協作的構想。"
   },
   "a30369a1d2546e51": {
     "engagement": 2390.8500000000004,
@@ -1139,6 +1164,16 @@
     "first_seen": "2026-12-10",
     "headline": "Unsloth 提供本機 UI，可執行與訓練 LLM 及擴散模型，支援 GGUF、MLX 與多款新模型。"
   },
+  "b026f5435d91e559": {
+    "engagement": 1439.5,
+    "first_seen": "2026-12-13",
+    "headline": "Misakago 開源 LangCore 用的 Live2D 工作室，免 SDK 跑 WebGL2，臉部追蹤在本機完成。"
+  },
+  "b0632685d77d5895": {
+    "engagement": 12.5,
+    "first_seen": "2026-12-13",
+    "headline": "研究指出影片與世界模型的時間方向評測，會被非對稱視訊編碼殘影誤導，未必代表真正理解時間。"
+  },
   "b328f8bf4a145376": {
     "engagement": 479.05,
     "first_seen": "2026-11-30",
@@ -1173,6 +1208,11 @@
     "engagement": 1036.5,
     "first_seen": "2026-12-07",
     "headline": "ibelick 公開 skills 倉庫，主題為以 Agent 製作事物，目前公開摘要僅一句話。"
+  },
+  "b50641ee1040e4be": {
+    "engagement": 6.0,
+    "first_seen": "2026-12-13",
+    "headline": "研究提出 Retention-Guided Self-Play，模型自生並驗證任務，保留參考限制更新，提升推理原則遵循度。"
   },
   "b53f172ddd790538": {
     "engagement": 55.0,
@@ -1254,6 +1294,11 @@
     "first_seen": "2026-12-09",
     "headline": "AutoResearch Arena 推出含證據連結的評測基準，以共用任務規格與介面卡測試端到端自動研究 Agent，保留各框架原生流程。"
   },
+  "be8e381954d160fb": {
+    "engagement": 7136.675,
+    "first_seen": "2026-12-13",
+    "headline": "OpenAI 員工表示 GPT-6.3 Astra 採用速度前所未見，方案的速度略降，API 目前無問題，團隊正調度算力修復。"
+  },
   "bfd89f486c47b580": {
     "engagement": 8.5,
     "first_seen": "2026-12-11",
@@ -1289,10 +1334,15 @@
     "first_seen": "2026-12-10",
     "headline": "ID_AA_Carmack 帳號發文，表示好奇反 AI 立場的動機，引發 HN 大量討論。"
   },
+  "c41d04d39c71d2d5": {
+    "engagement": 753.35,
+    "first_seen": "2026-12-13",
+    "headline": "Figma 官方 MCP server 回應變快、Token 用量下降，並新增 shaders、plugins 與 comments 工具，24 小時內解除速率限制。"
+  },
   "c4764ac37ccdddc8": {
-    "engagement": 1649.889,
-    "first_seen": "2026-12-09",
-    "headline": "context-mode 以沙盒與 SQLite FTS5 搜尋攔住工具輸出，宣稱減少 99% 進入上下文的位元組。"
+    "engagement": 7961.166,
+    "first_seen": "2026-12-13",
+    "headline": "開源外掛 context-mode 把工具輸出移出 Context，改用沙盒與 SQLite FTS5 檢索，專案宣稱減少 99% 位元組。"
   },
   "c4d12c020c937e9f": {
     "engagement": 938.0,
@@ -1419,6 +1469,11 @@
     "first_seen": "2026-11-30",
     "headline": "Firecrawl 推出知識基礎設施，以單一 API 存取 550 多個資料來源的搜尋與爬取。"
   },
+  "d67889607c6f70f9": {
+    "engagement": 6.0,
+    "first_seen": "2026-12-13",
+    "headline": "FlowRDM 以獎勵加權的特徵分佈匹配後訓練 flow 模型，不需獎勵梯度，影像生成與具身控制皆有提升。"
+  },
   "d725f00459374319": {
     "engagement": 26.0,
     "first_seen": "2026-12-09",
@@ -1454,11 +1509,6 @@
     "first_seen": "2026-12-11",
     "headline": "fastsh 釋出 Windows 原生命令執行器，內建網頁精煉與 MCP server，單一 Rust .exe 即可執行。"
   },
-  "dc69597abec1a000": {
-    "engagement": 1973.5,
-    "first_seen": "2026-11-27",
-    "headline": "報導指 NYT 警告攝影師暫勿更新 Photoshop，原因為新增 AI 功能。"
-  },
   "dd96f34d8a7655a0": {
     "engagement": 2179.467,
     "first_seen": "2026-11-30",
@@ -1468,11 +1518,6 @@
     "engagement": 2237.0,
     "first_seen": "2026-12-04",
     "headline": "Dwarkesh 文章討論 Anthropic 與 OpenAI 內部模型與對外版本的落差，並主張公開。"
-  },
-  "de37ba9f4e662f9a": {
-    "engagement": 907.0,
-    "first_seen": "2026-11-27",
-    "headline": "開源推論工具 openset-llm 宣稱可在純 CPU、8 GB RAM 環境跑本地 LLM，並提供 OpenAI 相容伺服器。"
   },
   "df7354f9899b68fa": {
     "engagement": 641.0,
@@ -1514,6 +1559,11 @@
     "first_seen": "2026-12-07",
     "headline": "作者用 BULX 免費模擬，測試 16 個 AI Agent 能否代理小額訴訟"
   },
+  "e3adcddd16c4e601": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-13",
+    "headline": "VITRO 團隊提出以 Gaussian ray tracing 從折射容器中提取物件的方法，目標是博物館標本等密封樣本。"
+  },
   "e4d0ac3cf60a89ae": {
     "engagement": 55.0,
     "first_seen": "2026-12-05",
@@ -1529,6 +1579,11 @@
     "first_seen": "2026-12-06",
     "headline": "Anthropic 與 OpenAI 發表聯合聲明，談密碼學進展，並表示已向美國政府通報相關弱點"
   },
+  "e6a80314a6400c4b": {
+    "engagement": 2562.625,
+    "first_seen": "2026-12-13",
+    "headline": "Artificial Analysis 將 GPT-6.3 Astra 列為智慧指數第二，僅落後 Claude Fable 5.2 一分，單任務成本約低四倍。"
+  },
   "e82724b259720014": {
     "engagement": 7.5,
     "first_seen": "2026-11-30",
@@ -1538,6 +1593,11 @@
     "engagement": 108.0,
     "first_seen": "2026-12-09",
     "headline": "作者比較瀏覽器 AI 任務的三種 session 策略：重用、重建或複製，並依任務選擇。"
+  },
+  "eccf946fc529261f": {
+    "engagement": 2211.0,
+    "first_seen": "2026-12-13",
+    "headline": "推文聲稱美國政府與前沿 AI 實驗室正規劃淘汰開源權重模型，HN 熱議。"
   },
   "ecd947f27e2cd6b6": {
     "engagement": 804.5,
