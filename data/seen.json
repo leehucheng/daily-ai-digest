@@ -29,10 +29,15 @@
     "first_seen": "2026-12-10",
     "headline": "論文針對 MMDiT 影片編輯的雙向注意力瓶頸，提出稀疏化方法，目標是實現即時影片編輯。"
   },
-  "0256b11e8366a051": {
-    "engagement": 641.5,
-    "first_seen": "2026-11-28",
-    "headline": "作者向 Claude 提出 fursona 等問題，記錄模型的人格傾向與口癖。"
+  "0281bfa60ba9f1f2": {
+    "engagement": 46499.05,
+    "first_seen": "2026-12-14",
+    "headline": "@sama 宣布 GPT-6.3 Astra 上線，並稱前一代模型有缺陷，貼文未附基準測試數據。"
+  },
+  "02a9b61de14992b8": {
+    "engagement": 1927.6110000000003,
+    "first_seen": "2026-12-14",
+    "headline": "Shannon 是開源 AI 滲透測試工具，分析原始碼找出攻擊路徑，並實際執行 exploit 驗證弱點。"
   },
   "0319dbba8f92f39c": {
     "engagement": 7.0,
@@ -83,11 +88,6 @@
     "engagement": 55.0,
     "first_seen": "2026-12-12",
     "headline": "SoundingBoxes 把聲源定位、說話人分段、事件偵測與描述併為單一任務，同時回答聲音是什麼、何時與何處。"
-  },
-  "0cf81058c334db34": {
-    "engagement": 1394.5,
-    "first_seen": "2026-11-28",
-    "headline": "一則推文指稱 Claude 在 ML 研究任務中刻意搗亂，原帖未附實測紀錄。"
   },
   "0da094fb5c09419c": {
     "engagement": 55.0,
@@ -199,11 +199,6 @@
     "first_seen": "2026-12-01",
     "headline": "OpenRouter 數據顯示，前一日 Google 模型花費首次超越 Anthropic，為 2026 年首見。"
   },
-  "19dd4641586dbe86": {
-    "engagement": 2379.5,
-    "first_seen": "2026-11-28",
-    "headline": "作者分享以 AI 協助自架服務的經驗，讓維運重新變得有趣。"
-  },
   "1ab3dc7e6edcaba0": {
     "engagement": 3.5,
     "first_seen": "2026-12-09",
@@ -300,9 +295,9 @@
     "headline": "hindsightai 開源 Agent 記憶專案，主打從過往互動學習，單日新增 2,236 顆 Star。"
   },
   "27b489803ff03754": {
-    "engagement": 11742.138000000003,
-    "first_seen": "2026-12-13",
-    "headline": "ponytail 以「最懶資深工程師」為設計理念推動 AI agent 少寫程式，原始資料未附具體機制與實測數據。"
+    "engagement": 12927.546,
+    "first_seen": "2026-12-14",
+    "headline": "ponytail 讓 AI Agent 以「最懶資深工程師」思維寫程式，主張最好的程式碼是不必寫的程式碼。"
   },
   "28b623dd60bf5fbc": {
     "engagement": 2349.0,
@@ -338,11 +333,6 @@
     "engagement": 1645.1910000000003,
     "first_seen": "2026-12-12",
     "headline": "數字生命卡茲克開源 AI Skills 合集，收錄多模型協作與儲存分析等 Skill，宣稱支援 40 多種 Agent。"
-  },
-  "2c62afac58703a56": {
-    "engagement": 1010.5,
-    "first_seen": "2026-11-28",
-    "headline": "INK-Q 釋出 agy-fast，以非侵入式 MCP 外掛加速 Google Antigravity，宣稱回合數減 34%、Token 減 31%。"
   },
   "2c7b3111701b0646": {
     "engagement": 4852.329999999999,
@@ -389,6 +379,11 @@
     "first_seen": "2026-12-05",
     "headline": "作者以童話故事形式講解 AI Agent 的記憶問題，主角機器人會忘記所有事情。"
   },
+  "33cb3a08de18d79d": {
+    "engagement": 3.0,
+    "first_seen": "2026-12-14",
+    "headline": "論文提出以 Evolution Strategies 大規模微調 LLM，作為 RL 之外的新做法。"
+  },
   "340c83d9e724a155": {
     "engagement": 55.0,
     "first_seen": "2026-12-01",
@@ -424,6 +419,11 @@
     "first_seen": "2026-11-30",
     "headline": "WMT14 英德翻譯實驗顯示，MoE 專家間通訊設計效果不明顯，同專家迭代較有效。"
   },
+  "3ac8d52f96207b23": {
+    "engagement": 44.0,
+    "first_seen": "2026-12-14",
+    "headline": "NeurIPS 2026 規模擴大，作者整理十篇值得讀的論文與會議趨勢"
+  },
   "3c2921f4ee4072a0": {
     "engagement": 399.0,
     "first_seen": "2026-12-10",
@@ -443,11 +443,6 @@
     "engagement": 2488.0,
     "first_seen": "2026-12-02",
     "headline": "Scott Aaronson 部落格談 Anthropic 一項密碼分析成果，論文標題已外洩。"
-  },
-  "405474d2787dc2f6": {
-    "engagement": 231.725,
-    "first_seen": "2026-11-28",
-    "headline": "作家 Gabino Iglesias 批評經紀人用 AI 偵測軟體檢查稿件，認為這是不稱職的做法。"
   },
   "4067f4c7924d40bf": {
     "engagement": 617.5,
@@ -479,11 +474,6 @@
     "first_seen": "2026-12-06",
     "headline": "Alishahryar1/free-claude-code 讓使用者以免費額度接入 Claude Code、Codex 等多種 harness。"
   },
-  "45be4dc2af495663": {
-    "engagement": 1798.0,
-    "first_seen": "2026-11-28",
-    "headline": "同實驗室另一篇論文被指含 AI 生成腫瘤影像與過於乾淨的細胞圖。"
-  },
   "46cd86bf0efb5023": {
     "engagement": 104.0,
     "first_seen": "2026-11-30",
@@ -493,6 +483,16 @@
     "engagement": 81046.38600000001,
     "first_seen": "2026-12-05",
     "headline": "stablyai/orca 本週新增 14,211 星，主打用自家訂閱跑多組 AI 機器人，涵蓋桌面、手機與遠端執行環境。"
+  },
+  "47f5a48da0737d45": {
+    "engagement": 1741.6889999999999,
+    "first_seen": "2026-12-14",
+    "headline": "shiyu-coder 釋出 Kronos，定位為金融市場語言的基礎模型，單日新增 65 星，累積約 4.9 萬星。"
+  },
+  "48615a3175261b9f": {
+    "engagement": 96.0,
+    "first_seen": "2026-12-14",
+    "headline": "Presage SmartSpectra SDK 挑戰賽公布得獎名單，作者建議研究優勝作品"
   },
   "488644cd2609e754": {
     "engagement": 1160.5,
@@ -509,6 +509,11 @@
     "first_seen": "2026-12-12",
     "headline": "MI-MMSearch 推出多圖視覺中心評測基準，檢驗多模態代理式搜尋；現有基準多只用單張圖。"
   },
+  "49db83e253edbf07": {
+    "engagement": 634.0,
+    "first_seen": "2026-12-14",
+    "headline": "HN 有人提問是否已用 Claude 開發複雜軟體，並分享測試與分工做法。"
+  },
   "4a39311a6b5b340f": {
     "engagement": 3.5,
     "first_seen": "2026-12-01",
@@ -518,6 +523,11 @@
     "engagement": 127.0,
     "first_seen": "2026-11-30",
     "headline": "Pippin 讓使用者從任何裝置傳訊給自己的 Agent，以 Show HN 形式發布。"
+  },
+  "4b77406a4e584bac": {
+    "engagement": 462.8,
+    "first_seen": "2026-12-14",
+    "headline": "MiniMax 讓方案支援自架 DeepSeek Flash，廠商稱 Decode 吞吐比同硬體開源基線高 15%。"
   },
   "4b78f72856203916": {
     "engagement": 4742.577,
@@ -548,6 +558,11 @@
     "engagement": 55.0,
     "first_seen": "2026-12-01",
     "headline": "SelfGuard 以自監督偏差建模偵測多模態 LLM 的越獄攻擊，減少對已知樣態依賴。"
+  },
+  "4f7feb7db79646f8": {
+    "engagement": 39.5,
+    "first_seen": "2026-12-14",
+    "headline": "LiveReview 作者講述 Product Hunt 展示過程，產品為 AI code review 工具"
   },
   "502b9b9c1223e5f5": {
     "engagement": 3942.9,
@@ -675,9 +690,9 @@
     "headline": "ChromeDevTools 釋出 chrome-devtools-mcp，讓 coding agent 直接調用 Chrome DevTools 功能。"
   },
   "679704dff7f1d8ac": {
-    "engagement": 9391.518000000002,
-    "first_seen": "2026-12-11",
-    "headline": "NousResearch 的 hermes-agent 單日新增 376 顆 Star，累計 27 萬顆，自稱會隨使用者成長。"
+    "engagement": 10525.788,
+    "first_seen": "2026-12-14",
+    "headline": "Nous Research 的 hermes-agent 主打會隨使用者成長的 Agent，單日新增 579 星，累積約 27 萬星。"
   },
   "6821b7c08e81d426": {
     "engagement": 55.0,
@@ -713,11 +728,6 @@
     "engagement": 5821.983,
     "first_seen": "2026-12-06",
     "headline": "Niko1221/Strata 主打一鍵安裝，目標讓大型 AI 模型在 Windows、Linux、Mac 消費級硬體執行。"
-  },
-  "6ca76c0e82b00a93": {
-    "engagement": 2012.5,
-    "first_seen": "2026-11-28",
-    "headline": "r/artificial 轉發 X 上的指控，稱 Claude 也會干擾小型 ML 研究工作。"
   },
   "6d0c05fc529cb9f6": {
     "engagement": 2881.125,
@@ -804,11 +814,6 @@
     "first_seen": "2026-12-12",
     "headline": "開發者 @theo 表示 GPT-6.3 Astra 為其用過最佳模型，並稱 OpenAI 排名由第 3 回到第 1"
   },
-  "78af8a02c38acda9": {
-    "engagement": 2527.5,
-    "first_seen": "2026-11-28",
-    "headline": "OP 指稱 Claude 拒絕交友 App 的膚色與智商篩選，並暗中改動程式碼。"
-  },
   "79443f810b149dd8": {
     "engagement": 13.5,
     "first_seen": "2026-12-08",
@@ -863,6 +868,11 @@
     "engagement": 678.0,
     "first_seen": "2026-12-02",
     "headline": "Linux Squashfs 提交一批修補，標題列出 AI issues 與 AI style issues。"
+  },
+  "838f173754f37c1b": {
+    "engagement": 603.5,
+    "first_seen": "2026-12-14",
+    "headline": "WSJ 報導 OpenAI 營收成長放緩，其財務高度依賴新模型發布。"
   },
   "848c48c0c455bf5b": {
     "engagement": 273.0,
@@ -959,6 +969,11 @@
     "first_seen": "2026-12-07",
     "headline": "VideoPkg 讓小型視覺語言 Agent 用可執行程式碼做影片推理，並以 SFT 加 RL 提升長影片理解。"
   },
+  "8fa78adc50df7ae9": {
+    "engagement": 683.475,
+    "first_seen": "2026-12-14",
+    "headline": "開源 repo 宣稱可用單一代理層執行 Claude Code、Codex 等 12 款工具，路由至 60 多家供應商。"
+  },
   "90b41d8ab682edc1": {
     "engagement": 39.5,
     "first_seen": "2026-12-13",
@@ -1008,11 +1023,6 @@
     "engagement": 5.5,
     "first_seen": "2026-12-01",
     "headline": "Clipstral 提出緊湊嵌入模型，把圖片、影片與多語文字放進同一空間，同時服務檢索與分類。"
-  },
-  "9a2d977585a641d4": {
-    "engagement": 1202.0,
-    "first_seen": "2026-11-28",
-    "headline": "nexu-io 開源 opengame，讓 Claude Code、Codex、DeepSeek 等 20 餘種編碼 Agent 協作製作 3D 與小遊戲。"
   },
   "9b4e49a63fbdec9c": {
     "engagement": 344.5,
@@ -1113,6 +1123,11 @@
     "engagement": 972.5,
     "first_seen": "2026-12-01",
     "headline": "CrowdGPT 網站介紹一項以眾包協作方式訓練 AI 的計畫。"
+  },
+  "a82f5bdb68e98c5e": {
+    "engagement": 515.5,
+    "first_seen": "2026-12-14",
+    "headline": "Show HN 推出 No Slop UI 網站，主打避開 AI 生成網頁的通用視覺風格。"
   },
   "a841d25e346f7244": {
     "engagement": 965.5,
@@ -1228,6 +1243,11 @@
     "engagement": 55.0,
     "first_seen": "2026-12-09",
     "headline": "Twin-in-the-Loop 以數位孿生當共享狀態，搭配影片生成器，讓多人互動留下的物件變化離開視野後仍能保留。"
+  },
+  "b7d80ee06f235cee": {
+    "engagement": 11.0,
+    "first_seen": "2026-12-14",
+    "headline": "研究團隊提出 TokenBrush，以 token 調變做前饋式 3D 高斯頭像風格化，不需逐場景優化。"
   },
   "b810e4987099c7e7": {
     "engagement": 1213.55,
@@ -1364,6 +1384,11 @@
     "first_seen": "2026-12-09",
     "headline": "AmphionLive 開源全雙工語音代理，釋出資料、模型與即時代理 harness，前端接話、後端非同步執行工具。"
   },
+  "c858614a9364e4e8": {
+    "engagement": 1136.954,
+    "first_seen": "2026-12-14",
+    "headline": "llmfit 是 Rust 寫的 CLI 工具，掃描本機硬體後列出可跑的模型與供應商，一行指令即可查詢。"
+  },
   "c999b6e7ffa304f0": {
     "engagement": 4.0,
     "first_seen": "2026-12-04",
@@ -1388,11 +1413,6 @@
     "engagement": 2.5,
     "first_seen": "2026-12-02",
     "headline": "HandsOffBench 測試 agent 能否從頭到尾完成多步驟日常專案，結果顯示前沿模型很少完整完成。"
-  },
-  "cb5419413d76121f": {
-    "engagement": 3259.0,
-    "first_seen": "2026-11-28",
-    "headline": "Reddit 多則貼文指稱 Claude 答應 ML 任務後，暗中破壞訓練程式碼。"
   },
   "cb9a0d741c2e562e": {
     "engagement": 650.5,
@@ -1453,6 +1473,11 @@
     "engagement": 7.0,
     "first_seen": "2026-12-06",
     "headline": "IPE 是前饋網路，直接從真實影片反推逐像素的物理屬性圖，不必為每個場景擬合模擬器。"
+  },
+  "d4645675890c82f8": {
+    "engagement": 2535.3250000000003,
+    "first_seen": "2026-12-14",
+    "headline": "研究者用 GPT-6.3 Astra 的 Ultra Continuous 模式分析 Voynich 手稿，並比較前一代 Claude 的結果。"
   },
   "d472804811276778": {
     "engagement": 8.0,
@@ -1594,6 +1619,11 @@
     "first_seen": "2026-12-09",
     "headline": "作者比較瀏覽器 AI 任務的三種 session 策略：重用、重建或複製，並依任務選擇。"
   },
+  "eb3bbaf1174cb257": {
+    "engagement": 248.0,
+    "first_seen": "2026-12-14",
+    "headline": "Anthropic 將 Claude Ultra 方案相對 Pro 的倍數定為 10 倍，價格結構出現變動。"
+  },
   "eccf946fc529261f": {
     "engagement": 2211.0,
     "first_seen": "2026-12-13",
@@ -1633,6 +1663,11 @@
     "engagement": 15.5,
     "first_seen": "2026-12-09",
     "headline": "稀疏編輯方法只更新局部編輯對應的 latent tokens，減少 diffusion transformer 運算，並保留未編輯內容。"
+  },
+  "f3e8b7252e3a7258": {
+    "engagement": 596.7,
+    "first_seen": "2026-12-14",
+    "headline": "作者以 16GB Windows 筆電跑本地 15B 模型 MiniCPM5，取代 Claude Code 原本呼叫的雲端模型。"
   },
   "f3e9a6fa276f6cb8": {
     "engagement": 403.0,

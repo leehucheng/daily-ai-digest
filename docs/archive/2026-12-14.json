@@ -1,0 +1,1311 @@
+{
+  "issue_date": "2026-12-14",
+  "executive_takeaway_zh": "跨 X, HN, GH Trending, HF Papers, Lobsters, Dev.to 共 6 個來源彙整；今日焦點集中在 GPT-6.3 Astra 發布、會成長的 Agent、最懶工程師提示。",
+  "top1_diagram": {
+    "story_id": "4b77406a4e584bac",
+    "title_zh": "DeepSeek Flash 自架推論加速路徑",
+    "nodes": [
+      {
+        "step": "01 BEFORE",
+        "label_zh": "推論吞吐偏低",
+        "detail_zh": "開源引擎基線未針對 Agent 負載調優",
+        "tone": "neutral"
+      },
+      {
+        "step": "02 CHANGE",
+        "label_zh": "疊加多項底層優化",
+        "detail_zh": "投機解碼、低階 kernel 與 runtime 開銷一併調整",
+        "tone": "change"
+      },
+      {
+        "step": "03 IMPACT",
+        "label_zh": "Decode 吞吐 +15%",
+        "detail_zh": "Prefill +5%，廠商自述，同硬體同負載",
+        "tone": "impact"
+      },
+      {
+        "step": "04 DEBATE",
+        "label_zh": "數字未附完整基準",
+        "detail_zh": "僅廠商自述，需用自己的負載重測",
+        "tone": "tension"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "0281bfa60ba9f1f2",
+      "short_tag": "GPT-6.3 Astra 發布",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-12 03:24",
+      "importance_score": 80,
+      "popularity_score": 98,
+      "rank_reason_zh": "前沿模型正式發布，但貼文只有宣傳語，缺乏實測數字。",
+      "headline_zh": "@sama 宣布 GPT-6.3 Astra 上線，並稱前一代模型有缺陷，貼文未附基準測試數據。",
+      "community_consensus_zh": "目前以轉發與按讚為主，留言未取得，尚無顯著正反論戰。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "x",
+          "label": "X 58,637 讚 / 2,664 回覆 / 3,120 轉推",
+          "published_at": "2026-12-12 03:24",
+          "url": "https://x.com/sama/status/2131470192236515461"
+        }
+      ],
+      "primary_url": "https://x.com/sama/status/2131470192236515461",
+      "wait_what": {
+        "premise_zh": "OpenAI 發布新模型 GPT-6.3 Astra。發文者說前一代模型表現不佳，並稱新模型做出自己的發表影片。文中沒有價格、上下文長度或延遲資料。",
+        "why_it_matters_to_you_zh": "目前無法評估推論成本與延遲。若要換掉 Agent 工作流的預設模型，應等獨立評測與 API 定價出來後再測。",
+        "glossary_notes": []
+      },
+      "community_voices": [],
+      "composite_score": 90.3,
+      "rank": 1,
+      "source_section": "x"
+    },
+    {
+      "id": "679704dff7f1d8ac",
+      "short_tag": "會成長的 Agent",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-14",
+      "importance_score": 78,
+      "popularity_score": 86,
+      "rank_reason_zh": "累積星數與 fork 數都高，單日新增 579 星，熱度持續。",
+      "headline_zh": "Nous Research 的 hermes-agent 主打會隨使用者成長的 Agent，單日新增 579 星，累積約 27 萬星。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，來源僅含 GitHub 星數，無留言可引用。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "github",
+          "label": "GitHub Trending 今日 +579★ / 總 271,544★ / 62,341 forks",
+          "published_at": "2026-12-14",
+          "url": "https://github.com/NousResearch/hermes-agent"
+        }
+      ],
+      "primary_url": "https://github.com/NousResearch/hermes-agent",
+      "wait_what": {
+        "premise_zh": "hermes-agent 的官方定位是「會隨使用者成長的 Agent」。摘要只提供這句定位，未說明具體的記憶或學習機制。要判斷它的實作方式，需要讀完整 README 與程式碼。",
+        "why_it_matters_to_you_zh": "若你的 Agent 工作流需要跨對話保留偏好與經驗，可以評估它的記憶與技能設計。記憶體佔用與推論成本需用你的模型與負載實測。",
+        "glossary_notes": []
+      },
+      "community_voices": [],
+      "composite_score": 83.6,
+      "rank": 2,
+      "source_section": "github_trending"
+    },
+    {
+      "id": "27b489803ff03754",
+      "short_tag": "最懶工程師提示",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-14",
+      "importance_score": 70,
+      "popularity_score": 88,
+      "rank_reason_zh": "單日新增 1,323 星居本批次首位，但摘要未附實測數據。",
+      "headline_zh": "ponytail 讓 AI Agent 以「最懶資深工程師」思維寫程式，主張最好的程式碼是不必寫的程式碼。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，來源僅含 GitHub 星數，無留言可引用。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "github",
+          "label": "GitHub Trending 今日 +1,323★ / 總 211,698★ / 12,707 forks",
+          "published_at": "2026-12-14",
+          "url": "https://github.com/DietrichGebert/ponytail"
+        }
+      ],
+      "primary_url": "https://github.com/DietrichGebert/ponytail",
+      "wait_what": {
+        "premise_zh": "ponytail 的定位是改變 AI Agent 的寫程式習慣，要求它少寫、少加功能。摘要沒有說明實作形式，也沒有提供前後對照的任務結果。",
+        "why_it_matters_to_you_zh": "若你要在日常 Agent 工作流導入這類設定，可用同一批任務做前後對照，比較程式碼行數與修正次數。它對推論成本沒有直接影響，不宜只憑星數判斷。",
+        "glossary_notes": []
+      },
+      "community_voices": [],
+      "composite_score": 80.1,
+      "rank": 3,
+      "source_section": "github_trending"
+    },
+    {
+      "id": "4b77406a4e584bac",
+      "short_tag": "DeepSeek Flash 推論加速",
+      "topic_id": "models-edge",
+      "topic_name": "Open-Source LLMs / VLM / Edge AI",
+      "published_at_display": "2026-12-13 16:23",
+      "importance_score": 84,
+      "popularity_score": 62,
+      "rank_reason_zh": "實測吞吐數字具體，直接關係推論成本與 Agent 負載。",
+      "headline_zh": "MiniMax 讓方案支援自架 DeepSeek Flash，廠商稱 Decode 吞吐比同硬體開源基線高 15%。",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；留言內容未取得，無法判讀細節。",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "x",
+          "label": "X 439 讚 / 90 回覆 / 24 轉推",
+          "published_at": "2026-12-13 16:23",
+          "url": "https://x.com/Ronny_MiniMax/status/2132028673817751833"
+        }
+      ],
+      "primary_url": "https://x.com/Ronny_MiniMax/status/2132028673817751833",
+      "wait_what": {
+        "premise_zh": "DeepSeek 的開源模型可以自架部署。MiniMax 在 DeepSeek 開源推論引擎 DeepInfer 之上，調整投機解碼、低階 kernel 與 runtime 開銷。文中稱同硬體與同請求量下，Prefill 高 5%，Decode 高 15%。",
+        "why_it_matters_to_you_zh": "若你自架 DeepSeek 系列，Decode 吞吐提升 15% 可換算成更少 GPU 或更低單位成本。數字來自廠商自述，需用自己的負載重測。",
+        "glossary_notes": [
+          {
+            "term": "Speculative Decoding",
+            "explain_zh": "小模型先草擬數個 token，大模型一次驗收，減少逐字等待。"
+          },
+          {
+            "term": "DeepInfer",
+            "explain_zh": "DeepSeek 的開源推論引擎，角色類似 vLLM。"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 75.6,
+      "rank": 4,
+      "source_section": "x"
+    },
+    {
+      "id": "eb3bbaf1174cb257",
+      "short_tag": "Ultra 改為 Pro 10 倍",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-13 05:12",
+      "importance_score": 82,
+      "popularity_score": 57,
+      "rank_reason_zh": "直接影響重度 Agent 使用者的訂閱成本，社群留言討論熱烈。",
+      "headline_zh": "Anthropic 將 Claude Ultra 方案相對 Pro 的倍數定為 10 倍，價格結構出現變動。",
+      "community_consensus_zh": "社群分成兩派：有人改買 Pro 轉用 Gemini，也有人認為定價變得更透明。",
+      "sentiment_tag": "mixed",
+      "sources": [
+        {
+          "platform": "hackernews",
+          "label": "HN 68▲ / 72則留言",
+          "published_at": "2026-12-13 05:12",
+          "url": "https://news.ycombinator.com/item?id=50869666"
+        }
+      ],
+      "primary_url": "https://claude.com/pricing",
+      "wait_what": {
+        "premise_zh": "Claude 訂閱分成 Pro 與 Ultra 等不同方案，用量上限與價格各不相同。標題指出 Ultra 目前相對 Pro 的倍數為 10 倍。原始資料沒有提供舊價格與新價格的具體數字。",
+        "why_it_matters_to_you_zh": "若每天跑多個 Agent 工作流，需要重算 Ultra 與 Pro 的每月成本，不能只看方案名稱。",
+        "glossary_notes": []
+      },
+      "community_voices": [
+        {
+          "stance": "con",
+          "platform": "hackernews",
+          "author": "vcryan",
+          "quote_zh": "作者已把 Ultra 降為 Pro，因為 Gemini 提供更多用量，認為 Anthropic 目前的高價缺乏明顯優勢。",
+          "url": "https://news.ycombinator.com/item?id=50869994"
+        },
+        {
+          "stance": "nuance",
+          "platform": "hackernews",
+          "author": "alpineman",
+          "quote_zh": "這種差異一直存在，只是現在行銷講得更直白。",
+          "url": "https://news.ycombinator.com/item?id=50870012"
+        }
+      ],
+      "composite_score": 72.5,
+      "rank": 5,
+      "source_section": "hackernews"
+    },
+    {
+      "id": "49db83e253edbf07",
+      "short_tag": "用 Claude 寫複雜系統",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-13 22:22",
+      "importance_score": 74,
+      "popularity_score": 65,
+      "rank_reason_zh": "一線開發者直接回報 Claude 寫大型系統的成功與失敗經驗。",
+      "headline_zh": "HN 有人提問是否已用 Claude 開發複雜軟體，並分享測試與分工做法。",
+      "community_consensus_zh": "多數實作者說可行，靠單元測試與模組化驗證；也有人質疑模型品質下滑。",
+      "sentiment_tag": "mixed",
+      "sources": [
+        {
+          "platform": "hackernews",
+          "label": "HN 36▲ / 60則留言",
+          "published_at": "2026-12-13 22:22",
+          "url": "https://news.ycombinator.com/item?id=50876719"
+        }
+      ],
+      "primary_url": "https://news.ycombinator.com/item?id=50876719",
+      "wait_what": {
+        "premise_zh": "這是一則 Ask HN 提問，詢問開發者是否用 Claude 完成過複雜的軟體系統。留言以個人實測經驗為主，沒有統一的評測數據。",
+        "why_it_matters_to_you_zh": "留言提供的做法是把系統拆成小步驟，每步用單元測試驗證，這可直接套用在 Agent 派工流程。",
+        "glossary_notes": [
+          {
+            "term": "hypernerfed",
+            "explain_zh": "指模型能力被悄悄降級，nerf 原指遊戲中削弱角色的平衡調整。"
+          }
+        ]
+      },
+      "community_voices": [
+        {
+          "stance": "pro",
+          "platform": "hackernews",
+          "author": "kenniskrag",
+          "quote_zh": "用單元測試驗證每個小步驟，再依序建置資料流程、機器學習與視覺化，這樣做可行。",
+          "url": "https://news.ycombinator.com/item?id=50877065"
+        },
+        {
+          "stance": "con",
+          "platform": "hackernews",
+          "author": "0gs",
+          "quote_zh": "作者仍在確認效果是否真的可用，並認為 IPO 後 Claude 的模型品質明顯下降。",
+          "url": "https://news.ycombinator.com/item?id=50877093"
+        }
+      ],
+      "composite_score": 71.7,
+      "rank": 6,
+      "source_section": "hackernews"
+    },
+    {
+      "id": "3ac8d52f96207b23",
+      "short_tag": "NeurIPS 2026 論文清單",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-13 10:08",
+      "importance_score": 70,
+      "popularity_score": 44,
+      "rank_reason_zh": "以大會論文導讀為主，可作為研究閱讀入口，但缺實測數據。",
+      "headline_zh": "NeurIPS 2026 規模擴大，作者整理十篇值得讀的論文與會議趨勢",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "devto",
+          "label": "Dev.to 29 likes / 6 則留言",
+          "published_at": "2026-12-13 10:08",
+          "url": "https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk"
+        }
+      ],
+      "primary_url": "https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk",
+      "wait_what": {
+        "premise_zh": "NeurIPS 是機器學習領域的重要年度學術會議，2026 年已滿 40 歲。本文挑出十篇論文，並談大會的整體走向。原摘要未列出論文名稱與實驗數據。",
+        "why_it_matters_to_you_zh": "論文清單可當作閱讀入口，但摘要未提供延遲、顯存或部署成本的數字，需點開原文確認是否與你的工作相關。",
+        "glossary_notes": []
+      },
+      "community_voices": [],
+      "composite_score": 59.8,
+      "rank": 7,
+      "source_section": "devto"
+    },
+    {
+      "id": "4f7feb7db79646f8",
+      "short_tag": "LiveReview 產品展示回顧",
+      "topic_id": "agents",
+      "topic_name": "AI Agents & Coding Tools",
+      "published_at_display": "2026-12-13 22:02",
+      "importance_score": 55,
+      "popularity_score": 43,
+      "rank_reason_zh": "AI code review 工具的開發過程，但內容偏產品宣傳。",
+      "headline_zh": "LiveReview 作者講述 Product Hunt 展示過程，產品為 AI code review 工具",
+      "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰",
+      "sentiment_tag": "neutral",
+      "sources": [
+        {
+          "platform": "devto",
+          "label": "Dev.to 37 likes / 1 則留言",
+          "published_at": "2026-12-13 22:02",
+          "url": "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30"
+        }
+      ],
+      "primary_url": "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30",
+      "wait_what": {
+        "premise_zh": "LiveReview 是一款 AI code review 工具，作者以 blast-radius aware 作為產品定位。本文回顧產品在 Product Hunt 的展示過程，內容含 Blender、Claude 與多台筆電的使用情境。",
+        "why_it_matters_to_you_zh": "若你想讓 Agent 自動審查 PR，可評估此類工具的做法。文章屬產品宣傳，準確率與效能數字需自行實測驗證。",
+        "glossary_notes": [
+          {
+            "term": "Blast radius",
+            "explain_zh": "一次改動會波及的程式範圍，類似影響半徑"
+          }
+        ]
+      },
+      "community_voices": [],
+      "composite_score": 50.8,
+      "rank": 8,
+      "source_section": "devto"
+    }
+  ],
+  "sections": [
+    {
+      "source": "x",
+      "label": "X",
+      "takeaway_zh": "今日重點是本地與自架推論的實測數字，多數模型發布仍只有廠商自述。",
+      "top_diagram": {
+        "story_id": "4b77406a4e584bac",
+        "title_zh": "DeepSeek Flash 自架推論加速路徑",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "推論吞吐偏低",
+            "detail_zh": "開源引擎基線未針對 Agent 負載調優",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "疊加多項底層優化",
+            "detail_zh": "投機解碼、低階 kernel 與 runtime 開銷一併調整",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "Decode 吞吐 +15%",
+            "detail_zh": "Prefill +5%，廠商自述，同硬體同負載",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "數字未附完整基準",
+            "detail_zh": "僅廠商自述，需用自己的負載重測",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "0281bfa60ba9f1f2",
+          "short_tag": "GPT-6.3 Astra 發布",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-12 03:24",
+          "importance_score": 80,
+          "popularity_score": 98,
+          "rank_reason_zh": "前沿模型正式發布，但貼文只有宣傳語，缺乏實測數字。",
+          "headline_zh": "@sama 宣布 GPT-6.3 Astra 上線，並稱前一代模型有缺陷，貼文未附基準測試數據。",
+          "community_consensus_zh": "目前以轉發與按讚為主，留言未取得，尚無顯著正反論戰。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "x",
+              "label": "X 58,637 讚 / 2,664 回覆 / 3,120 轉推",
+              "published_at": "2026-12-12 03:24",
+              "url": "https://x.com/sama/status/2131470192236515461"
+            }
+          ],
+          "primary_url": "https://x.com/sama/status/2131470192236515461",
+          "wait_what": {
+            "premise_zh": "OpenAI 發布新模型 GPT-6.3 Astra。發文者說前一代模型表現不佳，並稱新模型做出自己的發表影片。文中沒有價格、上下文長度或延遲資料。",
+            "why_it_matters_to_you_zh": "目前無法評估推論成本與延遲。若要換掉 Agent 工作流的預設模型，應等獨立評測與 API 定價出來後再測。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 90.3,
+          "rank": 1,
+          "source_section": "x"
+        },
+        {
+          "id": "4b77406a4e584bac",
+          "short_tag": "DeepSeek Flash 推論加速",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-13 16:23",
+          "importance_score": 84,
+          "popularity_score": 62,
+          "rank_reason_zh": "實測吞吐數字具體，直接關係推論成本與 Agent 負載。",
+          "headline_zh": "MiniMax 讓方案支援自架 DeepSeek Flash，廠商稱 Decode 吞吐比同硬體開源基線高 15%。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；留言內容未取得，無法判讀細節。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "x",
+              "label": "X 439 讚 / 90 回覆 / 24 轉推",
+              "published_at": "2026-12-13 16:23",
+              "url": "https://x.com/Ronny_MiniMax/status/2132028673817751833"
+            }
+          ],
+          "primary_url": "https://x.com/Ronny_MiniMax/status/2132028673817751833",
+          "wait_what": {
+            "premise_zh": "DeepSeek 的開源模型可以自架部署。MiniMax 在 DeepSeek 開源推論引擎 DeepInfer 之上，調整投機解碼、低階 kernel 與 runtime 開銷。文中稱同硬體與同請求量下，Prefill 高 5%，Decode 高 15%。",
+            "why_it_matters_to_you_zh": "若你自架 DeepSeek 系列，Decode 吞吐提升 15% 可換算成更少 GPU 或更低單位成本。數字來自廠商自述，需用自己的負載重測。",
+            "glossary_notes": [
+              {
+                "term": "Speculative Decoding",
+                "explain_zh": "小模型先草擬數個 token，大模型一次驗收，減少逐字等待。"
+              },
+              {
+                "term": "DeepInfer",
+                "explain_zh": "DeepSeek 的開源推論引擎，角色類似 vLLM。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 75.6,
+          "rank": 2,
+          "source_section": "x"
+        },
+        {
+          "id": "8fa78adc50df7ae9",
+          "short_tag": "免費路由 Agent CLI repo",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-13 13:00",
+          "importance_score": 70,
+          "popularity_score": 65,
+          "rank_reason_zh": "可直接用於 Agent 工作流，但免費額度與授權條款尚未驗證。",
+          "headline_zh": "開源 repo 宣稱可用單一代理層執行 Claude Code、Codex 等 12 款工具，路由至 60 多家供應商。",
+          "community_consensus_zh": "目前以轉發與收藏為主，留言未取得，尚無顯著正反論戰，貼文語氣偏宣傳。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "x",
+              "label": "X 492 讚 / 143 回覆 / 101 轉推",
+              "published_at": "2026-12-13 13:00",
+              "url": "https://x.com/Trextxxy/status/2131977420664459277"
+            }
+          ],
+          "primary_url": "https://x.com/Trextxxy/status/2131977420664459277",
+          "wait_what": {
+            "premise_zh": "Claude Code 與 Codex 都是終端機型 coding agent，預設綁定各家 API。這個 repo 充當代理層，把請求轉送到 DeepSeek、Groq、Gemini 等其他供應商。貼文稱每月有 13 億免費 token，此數字未經驗證。",
+            "why_it_matters_to_you_zh": "若端點切換可行，日常寫程式的 API 成本會下降。但不同模型的 tool calling 與 context 行為可能不一致，需先用自己的 Skills 與 MCP 流程測試。",
+            "glossary_notes": [
+              {
+                "term": "API 路由代理",
+                "explain_zh": "像交換機，把同一個請求轉送到不同供應商。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 69.4,
+          "rank": 3,
+          "source_section": "x"
+        },
+        {
+          "id": "d4645675890c82f8",
+          "short_tag": "Voynich 手稿個人測試",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-13 07:47",
+          "importance_score": 58,
+          "popularity_score": 75,
+          "rank_reason_zh": "個人長程推理測試有實際情境，但沒有量化指標。",
+          "headline_zh": "研究者用 GPT-6.3 Astra 的 Ultra Continuous 模式分析 Voynich 手稿，並比較前一代 Claude 的結果。",
+          "community_consensus_zh": "目前以轉發與收藏為主，留言未取得，尚無正反論戰，評價仍偏個人體驗。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "x",
+              "label": "X 3,149 讚 / 179 回覆 / 152 轉推",
+              "published_at": "2026-12-13 07:47",
+              "url": "https://x.com/paz_al3x/status/2131898751098683664"
+            }
+          ],
+          "primary_url": "https://x.com/paz_al3x/status/2131898751098683664",
+          "wait_what": {
+            "premise_zh": "Voynich 手稿是 15 世紀寫成、至今仍無定論的文本。作者把它當成長程推理的測試題，每次有新模型就拿來試。這次他用 GPT-6.3 Astra 的 Ultra Continuous 模式，並拿 Claude 的舊結果對照。",
+            "why_it_matters_to_you_zh": "這類測試偏重開放式推理，不能直接當成 Agent 工具鏈的效能依據。它顯示長程推理的體感差異，但沒有 token 數、延遲或成本資料。",
+            "glossary_notes": [
+              {
+                "term": "Ultra Continuous mode",
+                "explain_zh": "文中指 GPT-6.3 Astra 的持續推理模式，細節未公開。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 67.3,
+          "rank": 4,
+          "source_section": "x"
+        },
+        {
+          "id": "f3e8b7252e3a7258",
+          "short_tag": "本地 15B 取代雲端",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-11 18:05",
+          "importance_score": 66,
+          "popularity_score": 64,
+          "rank_reason_zh": "本地模型取代雲端 API 的實際案例，但文中無效能數據。",
+          "headline_zh": "作者以 16GB Windows 筆電跑本地 15B 模型 MiniCPM5，取代 Claude Code 原本呼叫的雲端模型。",
+          "community_consensus_zh": "目前以收藏與轉發為主，留言未取得，尚無顯著正反論戰，僅見作者自述。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "x",
+              "label": "X 620 讚 / 72 回覆 / 59 轉推",
+              "published_at": "2026-12-11 18:05",
+              "url": "https://x.com/Kanojiyaaakash1/status/2131329538047295645"
+            }
+          ],
+          "primary_url": "https://x.com/Kanojiyaaakash1/status/2131329538047295645",
+          "wait_what": {
+            "premise_zh": "OpenBMB 發布 MiniCPM5 模型，作者指其為 15B 級參數。作者把 Claude Code 的模型來源換成本機執行的版本，不需要獨立 GPU 或雲端推論。文中提供設定教學連結。",
+            "why_it_matters_to_you_zh": "在 16GB 筆電 RAM 跑 15B，量化等級與 KV-Cache 占用會決定是否可用。文中未提供 TTFT 或 TPOT 數字，需要自行量測。",
+            "glossary_notes": [
+              {
+                "term": "MiniCPM5",
+                "explain_zh": "OpenBMB 發布的 15B 級模型，文中稱可在本機執行。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 66.4,
+          "rank": 5,
+          "source_section": "x"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "label": "HN",
+      "takeaway_zh": "Claude Ultra 方案改為 Pro 的 10 倍，社群焦點落在降級與替代模型的成本比較。",
+      "top_diagram": {
+        "story_id": "eb3bbaf1174cb257",
+        "title_zh": "Ultra 相對 Pro 的倍數調整",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "舊方案倍數未明",
+            "detail_zh": "原始資料未附舊版 Ultra 與 Pro 價差",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "Ultra 定為 Pro 的 10 倍",
+            "detail_zh": "標題與定價頁顯示 Ultra 相對 Pro 為 10 倍",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "成本需自行重算",
+            "detail_zh": "使用者要比對每月用量與實際價格才知划不划算",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "降級與替代方案風向",
+            "detail_zh": "有人改回 Pro 並轉用 Gemini，認為 Ultra 優勢不明",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "eb3bbaf1174cb257",
+          "short_tag": "Ultra 改為 Pro 10 倍",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-13 05:12",
+          "importance_score": 82,
+          "popularity_score": 57,
+          "rank_reason_zh": "直接影響重度 Agent 使用者的訂閱成本，社群留言討論熱烈。",
+          "headline_zh": "Anthropic 將 Claude Ultra 方案相對 Pro 的倍數定為 10 倍，價格結構出現變動。",
+          "community_consensus_zh": "社群分成兩派：有人改買 Pro 轉用 Gemini，也有人認為定價變得更透明。",
+          "sentiment_tag": "mixed",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "HN 68▲ / 72則留言",
+              "published_at": "2026-12-13 05:12",
+              "url": "https://news.ycombinator.com/item?id=50869666"
+            }
+          ],
+          "primary_url": "https://claude.com/pricing",
+          "wait_what": {
+            "premise_zh": "Claude 訂閱分成 Pro 與 Ultra 等不同方案，用量上限與價格各不相同。標題指出 Ultra 目前相對 Pro 的倍數為 10 倍。原始資料沒有提供舊價格與新價格的具體數字。",
+            "why_it_matters_to_you_zh": "若每天跑多個 Agent 工作流，需要重算 Ultra 與 Pro 的每月成本，不能只看方案名稱。",
+            "glossary_notes": []
+          },
+          "community_voices": [
+            {
+              "stance": "con",
+              "platform": "hackernews",
+              "author": "vcryan",
+              "quote_zh": "作者已把 Ultra 降為 Pro，因為 Gemini 提供更多用量，認為 Anthropic 目前的高價缺乏明顯優勢。",
+              "url": "https://news.ycombinator.com/item?id=50869994"
+            },
+            {
+              "stance": "nuance",
+              "platform": "hackernews",
+              "author": "alpineman",
+              "quote_zh": "這種差異一直存在，只是現在行銷講得更直白。",
+              "url": "https://news.ycombinator.com/item?id=50870012"
+            }
+          ],
+          "composite_score": 72.5,
+          "rank": 1,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "49db83e253edbf07",
+          "short_tag": "用 Claude 寫複雜系統",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-13 22:22",
+          "importance_score": 74,
+          "popularity_score": 65,
+          "rank_reason_zh": "一線開發者直接回報 Claude 寫大型系統的成功與失敗經驗。",
+          "headline_zh": "HN 有人提問是否已用 Claude 開發複雜軟體，並分享測試與分工做法。",
+          "community_consensus_zh": "多數實作者說可行，靠單元測試與模組化驗證；也有人質疑模型品質下滑。",
+          "sentiment_tag": "mixed",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "HN 36▲ / 60則留言",
+              "published_at": "2026-12-13 22:22",
+              "url": "https://news.ycombinator.com/item?id=50876719"
+            }
+          ],
+          "primary_url": "https://news.ycombinator.com/item?id=50876719",
+          "wait_what": {
+            "premise_zh": "這是一則 Ask HN 提問，詢問開發者是否用 Claude 完成過複雜的軟體系統。留言以個人實測經驗為主，沒有統一的評測數據。",
+            "why_it_matters_to_you_zh": "留言提供的做法是把系統拆成小步驟，每步用單元測試驗證，這可直接套用在 Agent 派工流程。",
+            "glossary_notes": [
+              {
+                "term": "hypernerfed",
+                "explain_zh": "指模型能力被悄悄降級，nerf 原指遊戲中削弱角色的平衡調整。"
+              }
+            ]
+          },
+          "community_voices": [
+            {
+              "stance": "pro",
+              "platform": "hackernews",
+              "author": "kenniskrag",
+              "quote_zh": "用單元測試驗證每個小步驟，再依序建置資料流程、機器學習與視覺化，這樣做可行。",
+              "url": "https://news.ycombinator.com/item?id=50877065"
+            },
+            {
+              "stance": "con",
+              "platform": "hackernews",
+              "author": "0gs",
+              "quote_zh": "作者仍在確認效果是否真的可用，並認為 IPO 後 Claude 的模型品質明顯下降。",
+              "url": "https://news.ycombinator.com/item?id=50877093"
+            }
+          ],
+          "composite_score": 71.7,
+          "rank": 2,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "838f173754f37c1b",
+          "short_tag": "OpenAI 營收放緩傳聞",
+          "topic_id": "industry",
+          "topic_name": "AI 產業與新模型發布",
+          "published_at_display": "2026-12-13 05:00",
+          "importance_score": 72,
+          "popularity_score": 64,
+          "rank_reason_zh": "頭部 AI 公司財務訊號，且與新模型發布節奏直接相關。",
+          "headline_zh": "WSJ 報導 OpenAI 營收成長放緩，其財務高度依賴新模型發布。",
+          "community_consensus_zh": "留言多半懷疑拒答頻繁與高估值壓力，也有人認為 OpenAI 模型仍是最強。",
+          "sentiment_tag": "critical",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "HN 201▲ / 161則留言",
+              "published_at": "2026-12-13 05:00",
+              "url": "https://news.ycombinator.com/item?id=50869544"
+            }
+          ],
+          "primary_url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+          "wait_what": {
+            "premise_zh": "華爾街日報引用內部財務資料，指出 OpenAI 營收成長趨緩。報導重點是公司營收預期與新模型上市時程綁定。本次僅依標題與留言判讀，未取得完整文章內容。",
+            "why_it_matters_to_you_zh": "若依賴單一供應商的 API，營收壓力可能影響定價、模型下架時程與拒答政策，需保留替代方案。",
+            "glossary_notes": []
+          },
+          "community_voices": [
+            {
+              "stance": "con",
+              "platform": "hackernews",
+              "author": "arend321",
+              "quote_zh": "頻繁拒答可能是營收放緩的主要原因，使用者體驗下降會影響付費意願。",
+              "url": "https://news.ycombinator.com/item?id=50870050"
+            },
+            {
+              "stance": "nuance",
+              "platform": "hackernews",
+              "author": "notlegaladvice",
+              "quote_zh": "過高估值會讓下一輪募資變難，公司必須讓營收追上估值。",
+              "url": "https://news.ycombinator.com/item?id=50869607"
+            },
+            {
+              "stance": "pro",
+              "platform": "hackernews",
+              "author": "dmvaldman",
+              "quote_zh": "OpenAI 仍有最好的模型，智慧成本持續下降，認為這是正面結果。",
+              "url": "https://news.ycombinator.com/item?id=50870416"
+            }
+          ],
+          "composite_score": 69.1,
+          "rank": 3,
+          "source_section": "hackernews"
+        },
+        {
+          "id": "a82f5bdb68e98c5e",
+          "short_tag": "No Slop UI 設計資源",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-12 20:34",
+          "importance_score": 66,
+          "popularity_score": 63,
+          "rank_reason_zh": "可直接給 Agent 參考的前端設計資源，適合日常開發流程。",
+          "headline_zh": "Show HN 推出 No Slop UI 網站，主打避開 AI 生成網頁的通用視覺風格。",
+          "community_consensus_zh": "留言者表示會讓 Agent 參考此設計，也有人以 daisyUI 主題作為起點。",
+          "sentiment_tag": "mostly_positive",
+          "sources": [
+            {
+              "platform": "hackernews",
+              "label": "HN 193▲ / 129則留言",
+              "published_at": "2026-12-12 20:34",
+              "url": "https://news.ycombinator.com/item?id=50865101"
+            }
+          ],
+          "primary_url": "https://no-slop-ui.dev/",
+          "wait_what": {
+            "premise_zh": "這是一個 Show HN 專案，網站名為 No Slop UI。內容目標是避免 AI 生成的網頁陷入千篇一律的配色與版型。原始資料未提供完整功能說明，本次以留言描述為主。",
+            "why_it_matters_to_you_zh": "若讓 Agent 直接生成前端，可先提供這類設計規範當上下文，減少一次性產出的泛用風格。",
+            "glossary_notes": []
+          },
+          "community_voices": [
+            {
+              "stance": "pro",
+              "platform": "hackernews",
+              "author": "captbean",
+              "quote_zh": "作者打算讓自己的 Agent 參考這個網站，並計畫近期測試。",
+              "url": "https://news.ycombinator.com/item?id=50865174"
+            },
+            {
+              "stance": "nuance",
+              "platform": "hackernews",
+              "author": "8by3",
+              "quote_zh": "作者很少遇到紫色系 AI 網頁，多半因為不一次生成整體設計，並使用 daisyUI 主題起步。",
+              "url": "https://news.ycombinator.com/item?id=50865440"
+            }
+          ],
+          "composite_score": 66.3,
+          "rank": 4,
+          "source_section": "hackernews"
+        }
+      ]
+    },
+    {
+      "source": "github_trending",
+      "label": "GH Trending",
+      "takeaway_zh": "AI Agent 與本機模型工具占今日熱榜主流，但缺少留言資料，需自行實測驗證。",
+      "top_diagram": {
+        "story_id": "c858614a9364e4e8",
+        "title_zh": "本機模型適配篩選流程",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "選模型靠猜",
+            "detail_zh": "不確定本機記憶體與顯存能跑哪些模型",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "一行指令掃描硬體",
+            "detail_zh": "跨多家模型與供應商比對可執行清單",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "縮短選型篩選時間",
+            "detail_zh": "省去逐一下載與試跑的篩選成本",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "估算準確度待驗證",
+            "detail_zh": "目前無留言資料，需用實機結果比對估算值",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "679704dff7f1d8ac",
+          "short_tag": "會成長的 Agent",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-14",
+          "importance_score": 78,
+          "popularity_score": 86,
+          "rank_reason_zh": "累積星數與 fork 數都高，單日新增 579 星，熱度持續。",
+          "headline_zh": "Nous Research 的 hermes-agent 主打會隨使用者成長的 Agent，單日新增 579 星，累積約 27 萬星。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，來源僅含 GitHub 星數，無留言可引用。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +579★ / 總 271,544★ / 62,341 forks",
+              "published_at": "2026-12-14",
+              "url": "https://github.com/NousResearch/hermes-agent"
+            }
+          ],
+          "primary_url": "https://github.com/NousResearch/hermes-agent",
+          "wait_what": {
+            "premise_zh": "hermes-agent 的官方定位是「會隨使用者成長的 Agent」。摘要只提供這句定位，未說明具體的記憶或學習機制。要判斷它的實作方式，需要讀完整 README 與程式碼。",
+            "why_it_matters_to_you_zh": "若你的 Agent 工作流需要跨對話保留偏好與經驗，可以評估它的記憶與技能設計。記憶體佔用與推論成本需用你的模型與負載實測。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 83.6,
+          "rank": 1,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "27b489803ff03754",
+          "short_tag": "最懶工程師提示",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-14",
+          "importance_score": 70,
+          "popularity_score": 88,
+          "rank_reason_zh": "單日新增 1,323 星居本批次首位，但摘要未附實測數據。",
+          "headline_zh": "ponytail 讓 AI Agent 以「最懶資深工程師」思維寫程式，主張最好的程式碼是不必寫的程式碼。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，來源僅含 GitHub 星數，無留言可引用。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +1,323★ / 總 211,698★ / 12,707 forks",
+              "published_at": "2026-12-14",
+              "url": "https://github.com/DietrichGebert/ponytail"
+            }
+          ],
+          "primary_url": "https://github.com/DietrichGebert/ponytail",
+          "wait_what": {
+            "premise_zh": "ponytail 的定位是改變 AI Agent 的寫程式習慣，要求它少寫、少加功能。摘要沒有說明實作形式，也沒有提供前後對照的任務結果。",
+            "why_it_matters_to_you_zh": "若你要在日常 Agent 工作流導入這類設定，可用同一批任務做前後對照，比較程式碼行數與修正次數。它對推論成本沒有直接影響，不宜只憑星數判斷。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 80.1,
+          "rank": 2,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "c858614a9364e4e8",
+          "short_tag": "本機模型適配工具",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-14",
+          "importance_score": 84,
+          "popularity_score": 69,
+          "rank_reason_zh": "直接對應邊緣與本機部署的選型痛點，且單日新增 193 星。",
+          "headline_zh": "llmfit 是 Rust 寫的 CLI 工具，掃描本機硬體後列出可跑的模型與供應商，一行指令即可查詢。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，來源僅含 GitHub 星數，無留言可引用。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +193★ / 總 40,111★ / 2,701 forks",
+              "published_at": "2026-12-14",
+              "url": "https://github.com/AlexsJones/llmfit"
+            }
+          ],
+          "primary_url": "https://github.com/AlexsJones/llmfit",
+          "wait_what": {
+            "premise_zh": "選本機跑的模型時，要同時看模型大小、量化等級與硬體記憶體。llmfit 把這個比對自動化，讀取本機硬體後列出可執行的模型清單。它同時涵蓋多個模型與供應商。",
+            "why_it_matters_to_you_zh": "部署到 Edge 裝置前，可先用它快速篩出候選模型，減少反覆下載與試跑。實際估算是否貼近真實顯存與延遲，需用你的裝置自行驗證。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 78.8,
+          "rank": 3,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "02a9b61de14992b8",
+          "short_tag": "AI 滲透測試工具",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-14",
+          "importance_score": 80,
+          "popularity_score": 73,
+          "rank_reason_zh": "以 AI 分析原始碼並實際執行攻擊驗證，安全工作流實用性高。",
+          "headline_zh": "Shannon 是開源 AI 滲透測試工具，分析原始碼找出攻擊路徑，並實際執行 exploit 驗證弱點。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，來源僅含 GitHub 星數，無留言可引用。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +78★ / 總 53,293★ / 6,366 forks",
+              "published_at": "2026-12-14",
+              "url": "https://github.com/KeygraphHQ/shannon"
+            }
+          ],
+          "primary_url": "https://github.com/KeygraphHQ/shannon",
+          "wait_what": {
+            "premise_zh": "多數 AI 安全工具只報告疑似漏洞，需要人工確認。Shannon 讀取原始碼找出可能的攻擊面，再實際發送攻擊測試。它的重點是用實際執行來證明漏洞存在。",
+            "why_it_matters_to_you_zh": "若你的 Agent 會操作網站或 API，這類工具可補足靜態掃描的盲點。但它會真的發送攻擊請求，只能在你擁有授權的測試環境使用。",
+            "glossary_notes": [
+              {
+                "term": "exploit",
+                "explain_zh": "能實際觸發漏洞的攻擊程式碼，像用鑰匙真的打開門來證明門鎖壞掉。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 78.8,
+          "rank": 4,
+          "source_section": "github_trending"
+        },
+        {
+          "id": "47f5a48da0737d45",
+          "short_tag": "金融時序基礎模型",
+          "topic_id": "industry",
+          "topic_name": "AI 產業與新模型發布",
+          "published_at_display": "2026-12-14",
+          "importance_score": 72,
+          "popularity_score": 72,
+          "rank_reason_zh": "基礎模型專案釋出，但應用領域偏金融，與多數工程師的部署場景距離較遠。",
+          "headline_zh": "shiyu-coder 釋出 Kronos，定位為金融市場語言的基礎模型，單日新增 65 星，累積約 4.9 萬星。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，來源僅含 GitHub 星數，無留言可引用。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "github",
+              "label": "GitHub Trending 今日 +65★ / 總 49,007★ / 8,140 forks",
+              "published_at": "2026-12-14",
+              "url": "https://github.com/shiyu-coder/Kronos"
+            }
+          ],
+          "primary_url": "https://github.com/shiyu-coder/Kronos",
+          "wait_what": {
+            "premise_zh": "Kronos 的摘要描述它是金融市場語言的基礎模型。基礎模型指在大量資料上預先訓練，之後可再針對特定任務微調。摘要未提供模型大小、授權或評測數據。",
+            "why_it_matters_to_you_zh": "若你做時序預測或金融資料分析，可評估它的遷移成本與推論延遲。授權條款與回測結果需先確認，才能判斷可用性。",
+            "glossary_notes": [
+              {
+                "term": "Foundation Model",
+                "explain_zh": "像通用底座的大型預訓練模型，換任務時只需少量微調，類似先蓋好主體再裝修。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 72.7,
+          "rank": 5,
+          "source_section": "github_trending"
+        }
+      ]
+    },
+    {
+      "source": "hf_papers",
+      "label": "HF Papers",
+      "takeaway_zh": "今日僅一則可用候選：3D 高斯頭像風格化轉向前饋式，實測數據需回原文確認。",
+      "top_diagram": {
+        "story_id": "b7d80ee06f235cee",
+        "title_zh": "前饋式 3D 高斯頭像風格化流程",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "逐場景優化耗時",
+            "detail_zh": "多數方法需逐場景優化，且只匹配單張風格圖低階特徵。",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "Token 調變前饋式",
+            "detail_zh": "以 token modulation 直接前饋生成風格化高斯頭像。",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "效益數字未公開",
+            "detail_zh": "摘要未提供速度或品質實測數字，無法量化省時幅度。",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "限制尚無討論",
+            "detail_zh": "僅 2 則留言且無內容，摘要也未列出限制或反方觀點。",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "b7d80ee06f235cee",
+          "short_tag": "前饋式 3D 頭像風格化",
+          "topic_id": "models-edge",
+          "topic_name": "Open-Source LLMs / VLM / Edge AI",
+          "published_at_display": "2026-12-08 03:00",
+          "importance_score": 58,
+          "popularity_score": 34,
+          "rank_reason_zh": "前饋取代逐場景優化，方向有價值，但摘要缺實測數據。",
+          "headline_zh": "研究團隊提出 TokenBrush，以 token 調變做前饋式 3D 高斯頭像風格化，不需逐場景優化。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰；僅有 2 則留言且未提供內容。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "HF Papers 6▲ / 2 則留言",
+              "published_at": "2026-12-08 03:00",
+              "url": "https://huggingface.co/papers/2612.13194"
+            },
+            {
+              "platform": "arxiv",
+              "label": "arXiv 2612.13194",
+              "published_at": "2026-12-08 03:00",
+              "url": "https://arxiv.org/abs/2612.13194"
+            }
+          ],
+          "primary_url": "https://huggingface.co/papers/2612.13194",
+          "wait_what": {
+            "premise_zh": "3D Gaussian Avatar 用大量半透明小橢球拼出可渲染的人像，類似用許多小點雲組成人形。現有風格遷移多半對單張風格圖逐場景優化，耗時且常只換貼圖而非真正重新風格化。本研究想把這個流程改成前饋式，一次推論即可完成。",
+            "why_it_matters_to_you_zh": "若前饋式成立，頭像風格化可省去每個場景的優化迴圈，推論成本接近單次前向傳播，較適合遊戲或即時 telepresence 的批次產出。但摘要未附延遲或顯存數字，部署成本仍需看原文實驗。",
+            "glossary_notes": [
+              {
+                "term": "3D Gaussian Avatar",
+                "explain_zh": "用大量半透明小橢球組成的可渲染人像，像許多小點拼成人形。"
+              },
+              {
+                "term": "Feed-Forward",
+                "explain_zh": "一次前向推論直接出結果，不做逐案例的反覆優化，類似 vLLM 的單次 decode 而非多輪搜尋。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 48.1,
+          "rank": 1,
+          "source_section": "hf_papers"
+        }
+      ]
+    },
+    {
+      "source": "lobsters",
+      "label": "Lobsters",
+      "takeaway_zh": "本批次僅 1 則有效候選：LLM 微調新路線 ES，但缺實測數據與社群討論。",
+      "top_diagram": {
+        "story_id": "33cb3a08de18d79d",
+        "title_zh": "ES 微調 LLM 的替代路線",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "RL 微調流程較重",
+            "detail_zh": "依賴獎勵訊號，訓練設定與調參成本較高。",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "改用 Evolution Strategies",
+            "detail_zh": "以大規模參數擾動搜尋，取代 RL 的策略梯度更新。",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "成效數據待原文確認",
+            "detail_zh": "候選資料無摘要與實測數字，無法判斷省了多少。",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "社群討論尚未形成",
+            "detail_zh": "Lobsters 僅 3 點數、0 則留言，缺少獨立驗證意見。",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "33cb3a08de18d79d",
+          "short_tag": "ES 取代 RL 微調",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-12 08:40",
+          "importance_score": 60,
+          "popularity_score": 25,
+          "rank_reason_zh": "主題相關且屬微調新路線，但僅有標題與少量點數。",
+          "headline_zh": "論文提出以 Evolution Strategies 大規模微調 LLM，作為 RL 之外的新做法。",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰，僅有 3 點數與 0 則留言。",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "arxiv",
+              "label": "arXiv 原文；Lobsters 3 點 / 0 則留言",
+              "published_at": "2026-12-12 08:40",
+              "url": "https://arxiv.org/abs/2509.24372"
+            }
+          ],
+          "primary_url": "https://arxiv.org/abs/2509.24372",
+          "wait_what": {
+            "premise_zh": "多數 LLM 微調會用 Reinforcement Learning，讓模型依獎勵分數調整輸出。這篇論文改用 Evolution Strategies 在大規模參數上做搜尋。候選資料未附摘要，實測細節需回原文確認。",
+            "why_it_matters_to_you_zh": "若 ES 能穩定替代 RL，微調流程可能更容易平行化，但是否降低顯存或成本仍需原文數據支持。目前不宜直接套用到既有 Agent 訓練流程。",
+            "glossary_notes": [
+              {
+                "term": "Evolution Strategies (ES)",
+                "explain_zh": "像一群人各自小幅亂走，再往得分高的方向集體調整。"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 45.4,
+          "rank": 1,
+          "source_section": "lobsters"
+        }
+      ]
+    },
+    {
+      "source": "devto",
+      "label": "Dev.to",
+      "takeaway_zh": "Dev.to 今日 AI 內容以大會回顧與工具宣傳為主，缺乏可驗證的實測數據。",
+      "top_diagram": {
+        "story_id": "3ac8d52f96207b23",
+        "title_zh": "NeurIPS 2026 論文篩選流程",
+        "nodes": [
+          {
+            "step": "01 BEFORE",
+            "label_zh": "論文量太大難篩選",
+            "detail_zh": "會議規模再創新高，讀者難快速找出重點論文。",
+            "tone": "neutral"
+          },
+          {
+            "step": "02 CHANGE",
+            "label_zh": "作者挑出十篇論文",
+            "detail_zh": "文章整理十篇值得讀的論文並談會議走向。",
+            "tone": "change"
+          },
+          {
+            "step": "03 IMPACT",
+            "label_zh": "讀者取得閱讀入口",
+            "detail_zh": "可依清單縮短掃描時間，再決定精讀哪幾篇。",
+            "tone": "impact"
+          },
+          {
+            "step": "04 DEBATE",
+            "label_zh": "目前尚無社群論戰",
+            "detail_zh": "原摘要未提供具體論文與數據，細節需看原文。",
+            "tone": "tension"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "3ac8d52f96207b23",
+          "short_tag": "NeurIPS 2026 論文清單",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-13 10:08",
+          "importance_score": 70,
+          "popularity_score": 44,
+          "rank_reason_zh": "以大會論文導讀為主，可作為研究閱讀入口，但缺實測數據。",
+          "headline_zh": "NeurIPS 2026 規模擴大，作者整理十篇值得讀的論文與會議趨勢",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "devto",
+              "label": "Dev.to 29 likes / 6 則留言",
+              "published_at": "2026-12-13 10:08",
+              "url": "https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk"
+            }
+          ],
+          "primary_url": "https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk",
+          "wait_what": {
+            "premise_zh": "NeurIPS 是機器學習領域的重要年度學術會議，2026 年已滿 40 歲。本文挑出十篇論文，並談大會的整體走向。原摘要未列出論文名稱與實驗數據。",
+            "why_it_matters_to_you_zh": "論文清單可當作閱讀入口，但摘要未提供延遲、顯存或部署成本的數字，需點開原文確認是否與你的工作相關。",
+            "glossary_notes": []
+          },
+          "community_voices": [],
+          "composite_score": 59.8,
+          "rank": 1,
+          "source_section": "devto"
+        },
+        {
+          "id": "4f7feb7db79646f8",
+          "short_tag": "LiveReview 產品展示回顧",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-13 22:02",
+          "importance_score": 55,
+          "popularity_score": 43,
+          "rank_reason_zh": "AI code review 工具的開發過程，但內容偏產品宣傳。",
+          "headline_zh": "LiveReview 作者講述 Product Hunt 展示過程，產品為 AI code review 工具",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "devto",
+              "label": "Dev.to 37 likes / 1 則留言",
+              "published_at": "2026-12-13 22:02",
+              "url": "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30"
+            }
+          ],
+          "primary_url": "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30",
+          "wait_what": {
+            "premise_zh": "LiveReview 是一款 AI code review 工具，作者以 blast-radius aware 作為產品定位。本文回顧產品在 Product Hunt 的展示過程，內容含 Blender、Claude 與多台筆電的使用情境。",
+            "why_it_matters_to_you_zh": "若你想讓 Agent 自動審查 PR，可評估此類工具的做法。文章屬產品宣傳，準確率與效能數字需自行實測驗證。",
+            "glossary_notes": [
+              {
+                "term": "Blast radius",
+                "explain_zh": "一次改動會波及的程式範圍，類似影響半徑"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 50.8,
+          "rank": 2,
+          "source_section": "devto"
+        },
+        {
+          "id": "48615a3175261b9f",
+          "short_tag": "Presage SDK 挑戰賽得獎",
+          "topic_id": "agents",
+          "topic_name": "AI Agents & Coding Tools",
+          "published_at_display": "2026-12-11 03:42",
+          "importance_score": 45,
+          "popularity_score": 50,
+          "rank_reason_zh": "同一比賽的官方公告與作者分析合併，可參考優勝作品的 SDK 用法。",
+          "headline_zh": "Presage SmartSpectra SDK 挑戰賽公布得獎名單，作者建議研究優勝作品",
+          "community_consensus_zh": "目前以轉發分享為主，尚無顯著正反論戰",
+          "sentiment_tag": "neutral",
+          "sources": [
+            {
+              "platform": "devto",
+              "label": "Dev.to 59 likes / 13 則留言（官方公告）",
+              "published_at": "2026-12-11 03:42",
+              "url": "https://dev.to/devteam/congrats-to-the-presage-smartspectra-sdk-challenge-winners-563b"
+            },
+            {
+              "platform": "devto",
+              "label": "Dev.to 46 likes / 20 則留言（作者分析）",
+              "published_at": "2026-12-11 16:58",
+              "url": "https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig"
+            }
+          ],
+          "primary_url": "https://dev.to/devteam/congrats-to-the-presage-smartspectra-sdk-challenge-winners-563b",
+          "wait_what": {
+            "premise_zh": "Presage SmartSpectra SDK 挑戰賽邀請開發者用此套件製作作品。主辦方於 12 月 10 日公布得獎名單。作者以輸掉比賽為題，建議讀者研究優勝作品。",
+            "why_it_matters_to_you_zh": "若你要評估此 SDK 的整合做法，優勝作品可作為參考。摘要未提供推論延遲或資源消耗數據，需自行查證。",
+            "glossary_notes": [
+              {
+                "term": "SmartSpectra SDK",
+                "explain_zh": "Presage 提供的開發套件，功能細節需看官方文件"
+              }
+            ]
+          },
+          "community_voices": [],
+          "composite_score": 48.4,
+          "rank": 3,
+          "source_section": "devto"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-12-14T03:33+08:00",
+    "llm_provider": "claude",
+    "llm_model": "claude-haiku-5-5",
+    "failover_count": 6,
+    "source_status": {
+      "hackernews": "ok",
+      "reddit": "out-of-credits",
+      "threads": "out-of-credits",
+      "instagram": "out-of-credits",
+      "github_trending": "ok",
+      "github": "ok",
+      "arxiv": "ok",
+      "hf_papers": "ok",
+      "lobsters": "ok",
+      "devto": "ok",
+      "x": "ok",
+      "xiaohongshu": "optional-off"
+    },
+    "section_errors": [],
+    "raw_candidate_count": 35,
+    "total_curated_count": 19
+  }
+}
