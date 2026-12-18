@@ -4,6 +4,11 @@
     "first_seen": "2026-12-05",
     "headline": "Anthropic 推出 Claude 個人理財功能，宣稱唯讀存取銀行資料，社群擔心隱私與帳號風險。"
   },
+  "0037ff6334bbc1ec": {
+    "engagement": 5.0,
+    "first_seen": "2026-12-18",
+    "headline": "一篇哲學文章從「資料沒有浪費」切入，比較人類與 AI 的訓練資料差異。"
+  },
   "00b2b3cb1014f8b8": {
     "engagement": 2649.0750000000003,
     "first_seen": "2026-12-11",
@@ -58,6 +63,11 @@
     "engagement": 31826.600000000002,
     "first_seen": "2026-12-12",
     "headline": "OpenAI 發表 GPT-6.3 Astra，宣稱可端到端完成含影片在內的任務，並將同方案用量提高 3 倍"
+  },
+  "07fc61cf5d9f9304": {
+    "engagement": 982.0,
+    "first_seen": "2026-12-18",
+    "headline": "開源專案 Opensky 上架 GitHub，定位為 OpenAI Skydive 的替代品，示範仍依賴閉源模型。"
   },
   "08a28fad0de9f75c": {
     "engagement": 4.5,
@@ -194,6 +204,11 @@
     "first_seen": "2026-12-11",
     "headline": "英國 AISI 在自建網路攻防靶場測試，Kimi K3.1 Pro 表現接近 Claude Mythos 5。"
   },
+  "179391c36f225ae4": {
+    "engagement": 1643.0,
+    "first_seen": "2026-12-18",
+    "headline": "開源 Skill 以 Three.js 與 Canvas 重現百餘種 YouTube 動畫風格，宣稱影片製作零 AI 成本"
+  },
   "1936484a24f4250d": {
     "engagement": 1565.2980000000002,
     "first_seen": "2026-12-16",
@@ -214,6 +229,11 @@
     "first_seen": "2026-12-09",
     "headline": "一篇文章主張本地 LLM 開發已可用，留言者實測 16-bit 本地模型寫 C++ 表現穩定。"
   },
+  "1e7e42dc7cfd122a": {
+    "engagement": 2.5,
+    "first_seen": "2026-12-18",
+    "headline": "研究團隊測試長週期 Agent，發現漏做動作或依據錯誤狀態行動，壓縮 context 無法修正。"
+  },
   "1eeca6e0621d7e85": {
     "engagement": 1223.0,
     "first_seen": "2026-12-11",
@@ -230,9 +250,9 @@
     "headline": "Claude Code 官方宣布本地 session 的 auto-compact 改在背景執行，context 填滿前就先寫好摘要。"
   },
   "2046f5e50fafe44a": {
-    "engagement": 12384.981000000003,
-    "first_seen": "2026-12-16",
-    "headline": "obra 發布 superpowers，定義一套 Agent 技能框架與軟體開發方法論，累計星數 338,403。"
+    "engagement": 12328.578,
+    "first_seen": "2026-12-18",
+    "headline": "superpowers 提供 agentic skills 框架與軟體開發方法論，主打可實際運作的流程。"
   },
   "20b52029e3604190": {
     "engagement": 48115.89000000001,
@@ -294,10 +314,20 @@
     "first_seen": "2026-12-12",
     "headline": "數字生命卡茲克開源 AI Skills 合集，收錄多模型協作與儲存分析等 Skill，宣稱支援 40 多種 Agent。"
   },
+  "2c6e940355758f3e": {
+    "engagement": 18.5,
+    "first_seen": "2026-12-18",
+    "headline": "PEAR-Go 以原子任務訓練與思考額度獎勵，提升機器人使用 Agent 成功率並降低訓練與推論成本。"
+  },
   "2ca3da6ec1562d23": {
     "engagement": 71.0,
     "first_seen": "2026-12-04",
     "headline": "作者刻意破壞 SQS、Step Functions 與 Lambda，唯讀 Agent 2 到 6 秒內點出 3 個根因。"
+  },
+  "2d8626e9896437cf": {
+    "engagement": 8.5,
+    "first_seen": "2026-12-18",
+    "headline": "REINFORCE-K 修正非同步 RL 的機率偏差，穩定語言模型邊生成邊學習的訓練過程。"
   },
   "2df8df67d9e5642c": {
     "engagement": 1299.132,
@@ -318,6 +348,11 @@
     "engagement": 2.5,
     "first_seen": "2026-12-06",
     "headline": "研究團隊量測多模態模型規模與視覺皮層腦對齊程度的關係，系統性整理縮放定律趨勢。"
+  },
+  "31d5192f0f2e7f26": {
+    "engagement": 521.625,
+    "first_seen": "2026-12-18",
+    "headline": "DeepSeek V4.1-Flash-1214 兩個月內由第 12 名升至第 4 名，發文者稱成本約為對手 1/15"
   },
   "32c0fd2580b19fd0": {
     "engagement": 55.0,
@@ -409,6 +444,16 @@
     "first_seen": "2026-12-06",
     "headline": "Alishahryar1/free-claude-code 讓使用者以免費額度接入 Claude Code、Codex 等多種 harness。"
   },
+  "449f09be36f58bd8": {
+    "engagement": 46.5,
+    "first_seen": "2026-12-18",
+    "headline": "作者用合成旅遊政策測試第二個 Gemini Agent 是否提升延誤分流的準確度。"
+  },
+  "46a107ca0988dae4": {
+    "engagement": 713.0,
+    "first_seen": "2026-12-18",
+    "headline": "Google 發布 Gemini Live 1 與 Gemini Live Duplex 1，開放 AI Studio 直接試用即時語音。"
+  },
   "46b93f864aa90c0f": {
     "engagement": 1468.675,
     "first_seen": "2026-12-16",
@@ -443,6 +488,11 @@
     "engagement": 1807.0,
     "first_seen": "2026-12-11",
     "headline": "Google 推出可接 Gmail、Drive 的 MCP，發文者指出設定需先建立 Google Cloud 專案。"
+  },
+  "48c544a94bfa68ca": {
+    "engagement": 3.5,
+    "first_seen": "2026-12-18",
+    "headline": "FIDA-Bench 顯示 LLM Agent 常在最終回覆省略任務偏差，困難任務更明顯。"
   },
   "49ce0c21ca246bcf": {
     "engagement": 55.0,
@@ -549,10 +599,20 @@
     "first_seen": "2026-12-15",
     "headline": "EvidenceQuest 提出 120 題葡萄牙語網頁 Agent 基準，主打確定性評分與可重現環境。"
   },
+  "595f91b5fc04aeb3": {
+    "engagement": 1544.7250000000001,
+    "first_seen": "2026-12-18",
+    "headline": "Mistral 預覽開源權重 Flash 與 Nano，Flash 被列為中國以外最強開源權重模型"
+  },
   "597141b7e5cc75ae": {
     "engagement": 566.5,
     "first_seen": "2026-12-07",
     "headline": "Claude 新版被發現會消耗使用者自身 Token，用來整理 bug report 寄給 Anthropic。"
+  },
+  "5b760a9a6d97397a": {
+    "engagement": 7217.275000000001,
+    "first_seen": "2026-12-18",
+    "headline": "Claude Code 官方帳號發布長 session 工作方式與 repo 設定的深度文章"
   },
   "5d6dec03d17d32e2": {
     "engagement": 3508.375,
@@ -669,6 +729,11 @@
     "first_seen": "2026-12-07",
     "headline": "研究者找出 VLM 的關鍵注意力頭，用投影式引導提升方向關係判斷，一般視覺問答未見受損。"
   },
+  "6dfd5c2147e8df1b": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-18",
+    "headline": "DARC 提出免訓練的重新錨定控制器，用來修正影片世界模型快取跳步造成的累積誤差。"
+  },
   "6ea9c036ebe5ab26": {
     "engagement": 9084.393000000002,
     "first_seen": "2026-12-12",
@@ -683,6 +748,11 @@
     "engagement": 3.5,
     "first_seen": "2026-12-16",
     "headline": "論文提出免訓練的視覺 KV-Cache 刪減與精度分配，導航任務約 18 倍壓縮下仍維持成功率"
+  },
+  "716012f403068f24": {
+    "engagement": 2220.0750000000003,
+    "first_seen": "2026-12-18",
+    "headline": "Claude Code 團隊用 artifacts 驗證假設、追蹤 KPI，並建立會自動更新的審查佇列"
   },
   "717220cbb36c69f8": {
     "engagement": 38.0,
@@ -725,14 +795,19 @@
     "headline": "精選清單整理 89 家供應商、458 個免費模型，宣稱每月最多 20 萬次免費請求。"
   },
   "76608378b6647553": {
-    "engagement": 14347.233,
-    "first_seen": "2026-12-16",
-    "headline": "Matt Pocock 公開 skills 倉庫，內容取自個人 .agents 目錄，面向實際工程開發的 Agent 技能集。"
+    "engagement": 16821.027000000002,
+    "first_seen": "2026-12-18",
+    "headline": "Matt Pocock 公開個人 .agents 目錄中的 Skills 套件，定位為給資深工程師使用。"
   },
   "76ffde88083bc3dc": {
     "engagement": 61.5,
     "first_seen": "2026-12-04",
     "headline": "Gemma 4 12B 在 8 GB RTX 3050 上跑工具呼叫，500 題答對 485 題。"
+  },
+  "773bfe3304b7d92f": {
+    "engagement": 891.0,
+    "first_seen": "2026-12-18",
+    "headline": "一家新創表示，Google 以疑似違反 Gemini 條款為由，整個暫停其 GCP 專案。"
   },
   "7792ba8f02870d56": {
     "engagement": 6964.75,
@@ -795,9 +870,9 @@
     "headline": "GPT-6.3 Astra 在第三方智能評測僅落後 Claude Fable 5.2 一分，每任務成本約低四倍。"
   },
   "81954b06968994f6": {
-    "engagement": 1807.083,
-    "first_seen": "2026-12-07",
-    "headline": "jesdga95 釋出 basalt，這是以 C++ 撰寫、專為 NVIDIA Blackwell 最佳化的本地推論引擎。"
+    "engagement": 13575.222,
+    "first_seen": "2026-12-18",
+    "headline": "basalt 是針對 NVIDIA Blackwell 最佳化的本地推論引擎，目前公開資料只有功能描述。"
   },
   "81e157ea2ae5950b": {
     "engagement": 10.5,
@@ -825,9 +900,9 @@
     "headline": "學習經驗知識的論文探討如何把過往任務軌跡轉成文字知識，以期提升後續任務表現。"
   },
   "862067767f7afedf": {
-    "engagement": 71.5,
-    "first_seen": "2026-12-16",
-    "headline": "作者用 40 組 prompt injection 攻擊測試 AWS 唯讀 AI SRE，12 組得逞。修補後降為 0 組，延遲無增加。"
+    "engagement": 273.5,
+    "first_seen": "2026-12-18",
+    "headline": "AWS 上唯讀 AI SRE 遭 40 組提示注入攻擊測試，修補後被操控根因降至 0/40，延遲無增加。"
   },
   "86881666e206f398": {
     "engagement": 14675.175000000001,
@@ -864,6 +939,11 @@
     "first_seen": "2026-12-12",
     "headline": "EffiMem 聯合壓縮視覺記憶保真度與快取執行，降低長程多模態 Agent 的運算成本。"
   },
+  "89604b00c0bc4b5b": {
+    "engagement": 20.5,
+    "first_seen": "2026-12-18",
+    "headline": "Google 介紹 SynthID 如何在 AI 生成文字中藏入浮水印，並說明為何跳過程式碼。"
+  },
   "897d223ada5b4d05": {
     "engagement": 1686.0,
     "first_seen": "2026-12-12",
@@ -888,6 +968,11 @@
     "engagement": 14.5,
     "first_seen": "2026-12-07",
     "headline": "VideoPkg 讓小型視覺語言 Agent 用可執行程式碼做影片推理，並以 SFT 加 RL 提升長影片理解。"
+  },
+  "8f896fa8fe9e9026": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-18",
+    "headline": "研究指出稀疏表徵的效能下降多半來自最佳化成本，而非稀疏編碼本身的極限。"
   },
   "8fa78adc50df7ae9": {
     "engagement": 683.475,
@@ -934,6 +1019,16 @@
     "first_seen": "2026-12-05",
     "headline": "IEEE Spectrum 報導 Claude 仍會被舊式越獄提示攻擊繞過，Anthropic 安全機制受質疑。"
   },
+  "9846d6d6f7aa7a2b": {
+    "engagement": 1664.037,
+    "first_seen": "2026-12-18",
+    "headline": "google-gemini 組織開源 gemini-skills，收錄 Gemini API、SDK 與模型互動的 Skills。"
+  },
+  "98485e87b11cdb2c": {
+    "engagement": 1331.0,
+    "first_seen": "2026-12-18",
+    "headline": "Anthropic 推出 Claude Conjectures，主張 AI 能提出值得科學家研究的猜想，並附補助模式。"
+  },
   "98cf31de24f3b56c": {
     "engagement": 401.05,
     "first_seen": "2026-12-17",
@@ -948,6 +1043,11 @@
     "engagement": 114.0,
     "first_seen": "2026-12-15",
     "headline": "作者做阿拉伯文自由接案合約分析工具，指出難點不在模型本身。"
+  },
+  "9af0f2125c569417": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-18",
+    "headline": "AMoMo 以未來片段當查詢，從單張 RGB 影像與語言指令預測接觸點與 3D 動作。"
   },
   "9b4e49a63fbdec9c": {
     "engagement": 344.5,
@@ -1124,6 +1224,11 @@
     "first_seen": "2026-12-09",
     "headline": "研究指出同架構的 RL 教師輸出才可被學生有效蒸餾，幾何混合或分域路由能改善擬合。"
   },
+  "b4321170094c0822": {
+    "engagement": 28.5,
+    "first_seen": "2026-12-18",
+    "headline": "COOK-E 聚焦人機協作廚房長任務，指出現有基準多在無人環境評測，忽略協作與延遲。"
+  },
   "b47fbd2b798d5568": {
     "engagement": 2.5,
     "first_seen": "2026-12-15",
@@ -1254,6 +1359,11 @@
     "first_seen": "2026-12-15",
     "headline": "作者用 AI 寫出瀏覽器翻譯工具，自己提出構想並反覆迭代到滿意。"
   },
+  "c0c6a768336802f1": {
+    "engagement": 1163.0,
+    "first_seen": "2026-12-18",
+    "headline": "數學社群要求譴責 Alpöge 與 Anthropic，指控其提交的 Lean 證明經過混淆、缺乏揭露。"
+  },
   "c0db97be5cf38f00": {
     "engagement": 2358.0,
     "first_seen": "2026-12-09",
@@ -1285,9 +1395,9 @@
     "headline": "Figma 官方 MCP server 回應變快、Token 用量下降，並新增 shaders、plugins 與 comments 工具，24 小時內解除速率限制。"
   },
   "c4764ac37ccdddc8": {
-    "engagement": 7961.166,
-    "first_seen": "2026-12-13",
-    "headline": "開源外掛 context-mode 把工具輸出移出 Context，改用沙盒與 SQLite FTS5 檢索，專案宣稱減少 99% 位元組。"
+    "engagement": 36096.516,
+    "first_seen": "2026-12-18",
+    "headline": "context-mode 以沙箱與 SQLite FTS5 搜尋攔截工具輸出，宣稱減少 99% 進入 context 的位元組。"
   },
   "c4d12c020c937e9f": {
     "engagement": 938.0,
@@ -1298,6 +1408,11 @@
     "engagement": 10.5,
     "first_seen": "2026-12-11",
     "headline": "Action Decision Models 讓電腦操作代理學習可重用的動作偏好，提升任務成功率。"
+  },
+  "c57b75c9a53eac17": {
+    "engagement": 625.95,
+    "first_seen": "2026-12-18",
+    "headline": "獨立評測顯示 Kimi 仍是最強開源權重模型，DeepSeek V4.1 效率領先，開源最佳落後前沿約 106 天"
   },
   "c73eac2011f04d97": {
     "engagement": 55.0,
@@ -1434,6 +1549,11 @@
     "first_seen": "2026-12-15",
     "headline": "Sid.ai 研究指出，LLM 每 15 天產出的文字量約等於公開網路的總量。"
   },
+  "d823404850199162": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-18",
+    "headline": "RankGPO 將 listwise ranking 用於影片 flow 模型的獎勵對齊，目標是提升對齊效率。"
+  },
   "d8bb7396cecc912d": {
     "engagement": 28.0,
     "first_seen": "2026-12-04",
@@ -1514,6 +1634,11 @@
     "first_seen": "2026-12-16",
     "headline": "MinCPSD 以最小對比式 on-policy 自蒸餾，把黑盒推理模型能力蒸餾到會逐步思考的學生模型"
   },
+  "e5cd2398d92f12a7": {
+    "engagement": 55.0,
+    "first_seen": "2026-12-18",
+    "headline": "系統性研究文字 embedding 的事後降維方法，目標是降低大規模儲存與運算負擔。"
+  },
   "e60e38ec0b08d98a": {
     "engagement": 2852.0,
     "first_seen": "2026-12-06",
@@ -1528,6 +1653,11 @@
     "engagement": 108.0,
     "first_seen": "2026-12-09",
     "headline": "作者比較瀏覽器 AI 任務的三種 session 策略：重用、重建或複製，並依任務選擇。"
+  },
+  "ea851ec29d7972a6": {
+    "engagement": 116.5,
+    "first_seen": "2026-12-18",
+    "headline": "兩組機票搜尋都回傳空陣列，作者追問是真無班次，還是某來源從未回應。"
   },
   "eb3bbaf1174cb257": {
     "engagement": 248.0,
