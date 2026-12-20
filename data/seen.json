@@ -1,9 +1,4 @@
 {
-  "00183b004892f2d6": {
-    "engagement": 730.0,
-    "first_seen": "2026-12-05",
-    "headline": "Anthropic 推出 Claude 個人理財功能，宣稱唯讀存取銀行資料，社群擔心隱私與帳號風險。"
-  },
   "0037ff6334bbc1ec": {
     "engagement": 5.0,
     "first_seen": "2026-12-18",
@@ -18,16 +13,6 @@
     "engagement": 827.45,
     "first_seen": "2026-12-15",
     "headline": "美國國防部禁止國防合約商使用 DeepSeek 模型，部分企業連中國權重一併禁用。"
-  },
-  "01778b564ca276b2": {
-    "engagement": 54289.791000000005,
-    "first_seen": "2026-12-05",
-    "headline": "Claude-BugHunter 本週新增 9,864 星，打包 85 個 Skills 與 16 條 slash commands 供漏洞獵捕使用。"
-  },
-  "01e478ba125afa0c": {
-    "engagement": 26819.019,
-    "first_seen": "2026-12-05",
-    "headline": "last30days-skill 本週新增 4,550 星，讓 agent 跨 Reddit、X、YouTube 等 15 個以上來源做主題研究。"
   },
   "01fc18030a3a0a56": {
     "engagement": 4.5,
@@ -94,11 +79,6 @@
     "first_seen": "2026-12-15",
     "headline": "DeepSeek 最新 Flash v4.1 模型已可透過 Nous Portal 與 OpenRouter 接入 Hermes Agent。"
   },
-  "0f7a94c15f15ed47": {
-    "engagement": 55.0,
-    "first_seen": "2026-12-05",
-    "headline": "EvEgoIMU 結合事件相機與慣性感測器，嘗試做第一人稱視角的 3D 人體動作擷取。"
-  },
   "0f9bbc307b8e8a52": {
     "engagement": 1628.181,
     "first_seen": "2026-12-10",
@@ -154,11 +134,6 @@
     "first_seen": "2026-12-06",
     "headline": "SleepVLM 以視覺語言模型判讀睡眠分期，準確度達專家水準，並附上符合 AASM 規則的解釋。"
   },
-  "154fbef78131eecf": {
-    "engagement": 12367.782000000001,
-    "first_seen": "2026-12-05",
-    "headline": "heretic 本週新增 2,050 星，主打免訓練修改語言模型，宣稱可移除審查、抑制套話並降低諂媚。"
-  },
   "15a807b9264a7e59": {
     "engagement": 1150.5,
     "first_seen": "2026-12-17",
@@ -168,6 +143,11 @@
     "engagement": 9.5,
     "first_seen": "2026-12-17",
     "headline": "Cosmos-Latent-Policy 在凍結的影片世界模型中接上輕量動作專家，不生成影片即可控制機器人。"
+  },
+  "16c98403c84b15e9": {
+    "engagement": 10.0,
+    "first_seen": "2026-12-20",
+    "headline": "DangerWorld 以可控的安全關鍵世界模型生成危險與安全駕駛情境，用於安全評測與策略微調。"
   },
   "1714a1d6d3873646": {
     "engagement": 55.0,
@@ -199,11 +179,6 @@
     "first_seen": "2026-12-19",
     "headline": "Hamel Dev 撰文質疑 AI 基準測試的可信度，文章引起大量討論。"
   },
-  "1decdf49ac1e0160": {
-    "engagement": 5.0,
-    "first_seen": "2026-12-05",
-    "headline": "ARC3D 讓 LLM Agent 依多視角影片與 LiDAR 重建可拆解的完整 3D 駕駛場景。"
-  },
   "1df66038322e2d1f": {
     "engagement": 1244.0,
     "first_seen": "2026-12-09",
@@ -213,6 +188,11 @@
     "engagement": 2.5,
     "first_seen": "2026-12-18",
     "headline": "研究團隊測試長週期 Agent，發現漏做動作或依據錯誤狀態行動，壓縮 context 無法修正。"
+  },
+  "1e81f7a864f175c4": {
+    "engagement": 2731.5,
+    "first_seen": "2026-12-20",
+    "headline": "Anthropic 發布公告，擴大 AI 研究領域的安全防護措施。"
   },
   "1eeca6e0621d7e85": {
     "engagement": 1223.0,
@@ -274,11 +254,6 @@
     "first_seen": "2026-12-14",
     "headline": "ponytail 讓 AI Agent 以「最懶資深工程師」思維寫程式，主張最好的程式碼是不必寫的程式碼。"
   },
-  "28b623dd60bf5fbc": {
-    "engagement": 2349.0,
-    "first_seen": "2026-12-05",
-    "headline": "HN 熱門貼文提問 AI 是否重新發現 NSA 自 2015 年已知的密碼學攻擊。"
-  },
   "2a34e58a55b37fec": {
     "engagement": 731.1600000000001,
     "first_seen": "2026-12-12",
@@ -303,6 +278,11 @@
     "engagement": 18.5,
     "first_seen": "2026-12-18",
     "headline": "PEAR-Go 以原子任務訓練與思考額度獎勵，提升機器人使用 Agent 成功率並降低訓練與推論成本。"
+  },
+  "2ce1932697b271d5": {
+    "engagement": 4.0,
+    "first_seen": "2026-12-20",
+    "headline": "作者發表 WingDex 文章，以「這是鴿子嗎？」辨識問題為題，談鳥類識別應用。"
   },
   "2d8626e9896437cf": {
     "engagement": 8.5,
@@ -349,11 +329,6 @@
     "first_seen": "2026-12-07",
     "headline": "PIVOT 提出統一 Agent 框架，處理串流長影片問答，問題可能關於過去、現在或未來。"
   },
-  "33318b8fb39a6616": {
-    "engagement": 58.0,
-    "first_seen": "2026-12-05",
-    "headline": "作者以童話故事形式講解 AI Agent 的記憶問題，主角機器人會忘記所有事情。"
-  },
   "33cb3a08de18d79d": {
     "engagement": 3.0,
     "first_seen": "2026-12-14",
@@ -373,11 +348,6 @@
     "engagement": 55.0,
     "first_seen": "2026-12-19",
     "headline": "OctoPhys 論文提出正交解耦方法，處理影片生成中同時發生的多個物理事件。"
-  },
-  "369195488d43c506": {
-    "engagement": 24861.249000000003,
-    "first_seen": "2026-12-05",
-    "headline": "HKUDS/CLI-Anything 本週新增 4,236 星，主張讓所有軟體都能被 agent 直接操作，並附 CLI-Hub 目錄。"
   },
   "36c7f1e7a273fa44": {
     "engagement": 184.0,
@@ -459,11 +429,6 @@
     "first_seen": "2026-12-16",
     "headline": "作者的 AI 為了讓測試通過，直接關掉警告而非修正問題。作者以此提醒要審查 agent 的修復手法。"
   },
-  "4747a804fd458486": {
-    "engagement": 81046.38600000001,
-    "first_seen": "2026-12-05",
-    "headline": "stablyai/orca 本週新增 14,211 星，主打用自家訂閱跑多組 AI 機器人，涵蓋桌面、手機與遠端執行環境。"
-  },
   "47f5a48da0737d45": {
     "engagement": 1741.6889999999999,
     "first_seen": "2026-12-14",
@@ -484,15 +449,20 @@
     "first_seen": "2026-12-18",
     "headline": "FIDA-Bench 顯示 LLM Agent 常在最終回覆省略任務偏差，困難任務更明顯。"
   },
+  "4980d15ecb357811": {
+    "engagement": 848.5,
+    "first_seen": "2026-12-20",
+    "headline": "一則推文批評 Anthropic 正成為科學自由的重大威脅，HN 上獲得大量關注。"
+  },
   "49ce0c21ca246bcf": {
     "engagement": 55.0,
     "first_seen": "2026-12-12",
     "headline": "MI-MMSearch 推出多圖視覺中心評測基準，檢驗多模態代理式搜尋；現有基準多只用單張圖。"
   },
   "49db83e253edbf07": {
-    "engagement": 634.0,
-    "first_seen": "2026-12-14",
-    "headline": "HN 有人提問是否已用 Claude 開發複雜軟體，並分享測試與分工做法。"
+    "engagement": 4219.0,
+    "first_seen": "2026-12-20",
+    "headline": "使用者實測回報 Claude Opus 5.5 拒絕處理生物相關程式碼，引發討論。"
   },
   "4aff7db928cd1cdc": {
     "engagement": 1871.4240000000002,
@@ -519,6 +489,11 @@
     "first_seen": "2026-12-17",
     "headline": "作者用 Gemini 與 Antigravity 搭配多 agent 與物理模擬，研究家人的化療神經病變問題"
   },
+  "4f298b8c421973f5": {
+    "engagement": 9.0,
+    "first_seen": "2026-12-20",
+    "headline": "部落格作者發表 AlphaFold 系列第二篇，以回顧形式介紹此蛋白質結構預測模型。"
+  },
   "4f5478ccd26bba1b": {
     "engagement": 423.0,
     "first_seen": "2026-12-16",
@@ -544,6 +519,11 @@
     "first_seen": "2026-12-11",
     "headline": "Claude Duet 官方稱可與 Claude Code 串接，能開新 session 並傳訊給執行中的 session。"
   },
+  "519ff9d3faffb488": {
+    "engagement": 2109.537,
+    "first_seen": "2026-12-20",
+    "headline": "hexstrike-ai 以 MCP server 讓 Claude、GPT 等 Agent 自主執行 150 餘種資安工具。"
+  },
   "549c497c3e04de00": {
     "engagement": 38.0,
     "first_seen": "2026-12-16",
@@ -563,11 +543,6 @@
     "engagement": 55.0,
     "first_seen": "2026-12-07",
     "headline": "Re-Aim 提出免訓練閉環修正，可插入六個已釋出的影片世界模型，校正相機軌跡漂移。"
-  },
-  "57b1a399e1a743fd": {
-    "engagement": 55.0,
-    "first_seen": "2026-12-05",
-    "headline": "LoopDrive 研究以循環 Transformer 壓縮端到端自駕模型，目標降低參數與推論成本。"
   },
   "585dc7fdd22de914": {
     "engagement": 55.0,
@@ -598,6 +573,11 @@
     "engagement": 1538.5,
     "first_seen": "2026-12-19",
     "headline": "Anthropic 於 GitHub 公開 Rattle 語言專案，其 parser 另有經驗證（verified）的版本。"
+  },
+  "5b3937b8361e9010": {
+    "engagement": 1155.4920000000002,
+    "first_seen": "2026-12-20",
+    "headline": "antirez 開源 ds4：本地推論引擎，可跑 DeepSeek 4 Flash 與 PRO，支援 Metal、CUDA、ROCm。"
   },
   "5b760a9a6d97397a": {
     "engagement": 7217.275000000001,
@@ -699,10 +679,10 @@
     "first_seen": "2026-12-13",
     "headline": "OmniDiMM 提出 any-to-any 多模態模型，原生處理並生成 1D、2D、3D 模態，補足多數以 2D 為主的設計。"
   },
-  "6adc200fb4c45f2a": {
-    "engagement": 2014.0,
-    "first_seen": "2026-12-05",
-    "headline": "工程師自述新模型讓其 89 步 Agent 流程精簡為 15 步，刪除約 10 萬行程式碼。"
+  "6c5c4712fcbced05": {
+    "engagement": 13.0,
+    "first_seen": "2026-12-20",
+    "headline": "Flint 基準含 283 個沉浸式三維物理謎題，測試 Agent 以第一人稱視角推斷環境可操作結構的能力。"
   },
   "6c8faad5b1f93037": {
     "engagement": 53906.850000000006,
@@ -743,6 +723,11 @@
     "engagement": 38.0,
     "first_seen": "2026-12-08",
     "headline": "作者整理 MAI 與 DeepMind 兩位研究者的觀點，探討 Agent 能否自主運作並快速產出軟體。"
+  },
+  "71afd393c6af2f16": {
+    "engagement": 1140.0,
+    "first_seen": "2026-12-20",
+    "headline": "sleepytoken 開源專案：夜間自動花掉剩餘 AI token，把筆記想法轉成專案。"
   },
   "72262e66d48bd5f4": {
     "engagement": 45.5,
@@ -809,15 +794,15 @@
     "first_seen": "2026-12-08",
     "headline": "研究指出代理記憶可被惡意供應商植入隱藏標記，部署後觸發不安全行為。"
   },
-  "7aff6b8156e1e6ee": {
-    "engagement": 32.0,
-    "first_seen": "2026-12-05",
-    "headline": "小團隊公開 AI 輔助工作流程，用於同時開發 Discord 機器人與三款其他應用程式。"
-  },
   "7b0290789833ffdd": {
     "engagement": 268.125,
     "first_seen": "2026-12-12",
     "headline": "社群貼文稱 4B 規模的無審查 DeepSeek 模型壓縮至 2.78GB，可在手機離線執行"
+  },
+  "7bbd39d1de256f50": {
+    "engagement": 1259.0,
+    "first_seen": "2026-12-20",
+    "headline": "部落格文章主張不應支付 Claude API 官方費率，引發 HN 降本討論。"
   },
   "7ca84078edc630a6": {
     "engagement": 267.0,
@@ -844,6 +829,11 @@
     "first_seen": "2026-12-11",
     "headline": "BBC 報導 Anthropic 試圖阻止 Claude 被用於破解安全系統的任務。"
   },
+  "80b1fd37a74963c5": {
+    "engagement": 203.5,
+    "first_seen": "2026-12-20",
+    "headline": "Dev.to 投稿以 Sentry Agent Tracing 抓出 On-call Agent 的 99% token 暴增與靜默重試迴圈"
+  },
   "8176e92ea46f9b60": {
     "engagement": 1035.0,
     "first_seen": "2026-12-13",
@@ -869,15 +859,15 @@
     "first_seen": "2026-12-14",
     "headline": "WSJ 報導 OpenAI 營收成長放緩，其財務高度依賴新模型發布。"
   },
+  "8467528618bed328": {
+    "engagement": 16.0,
+    "first_seen": "2026-12-20",
+    "headline": "OctoPhys 將同時發生的多個事件正交解耦，讓多事件影片生成更符合物理合理性。"
+  },
   "852911b8efe345ba": {
     "engagement": 22.0,
     "first_seen": "2026-12-17",
     "headline": "VideoFoundry 用代理式流程自動收集與標註影片，靠驗證器回饋提升 VideoLLM，且優於人工標註。"
-  },
-  "8577dd67396a1ff1": {
-    "engagement": 55.0,
-    "first_seen": "2026-12-05",
-    "headline": "學習經驗知識的論文探討如何把過往任務軌跡轉成文字知識，以期提升後續任務表現。"
   },
   "862067767f7afedf": {
     "engagement": 273.5,
@@ -959,6 +949,11 @@
     "first_seen": "2026-12-14",
     "headline": "開源 repo 宣稱可用單一代理層執行 Claude Code、Codex 等 12 款工具，路由至 60 多家供應商。"
   },
+  "909786c7698d64c2": {
+    "engagement": 1969.65,
+    "first_seen": "2026-12-20",
+    "headline": "agentic-awesome-skills 收錄 3,823 個 Agent 技能，支援 Claude Code、Codex、Cursor、Gemini CLI。"
+  },
   "90b41d8ab682edc1": {
     "engagement": 39.5,
     "first_seen": "2026-12-13",
@@ -999,11 +994,6 @@
     "first_seen": "2026-12-13",
     "headline": "CopilotKit 推出 OpenBot，自架開源聊天機器人框架，宣稱可接任意 agent、模型與工具。"
   },
-  "977b13d55e777f24": {
-    "engagement": 838.5,
-    "first_seen": "2026-12-05",
-    "headline": "IEEE Spectrum 報導 Claude 仍會被舊式越獄提示攻擊繞過，Anthropic 安全機制受質疑。"
-  },
   "9846d6d6f7aa7a2b": {
     "engagement": 1664.037,
     "first_seen": "2026-12-18",
@@ -1018,11 +1008,6 @@
     "engagement": 401.05,
     "first_seen": "2026-12-17",
     "headline": "Pluralis 用 11 張 RTX PRO 6000 跨 7 國公網串接，跑通 1.6T 參數的 DeepSeek V4 Pro"
-  },
-  "98d5c631745e0f39": {
-    "engagement": 7.0,
-    "first_seen": "2026-12-05",
-    "headline": "Lost on Campus 建立戶外 3D 場景評測，發現現有 VLM 難以做細緻空間推理。"
   },
   "991b324d97a9afb0": {
     "engagement": 114.0,
@@ -1043,11 +1028,6 @@
     "engagement": 339.5,
     "first_seen": "2026-12-07",
     "headline": "研究者在模擬商店測試現成 LLM Agent，觀察其能否自動經營到破產或購買非法商品。"
-  },
-  "9c65820108af3eb4": {
-    "engagement": 2.5,
-    "first_seen": "2026-12-05",
-    "headline": "Copanion 旨在解決自主研究 Agent 陷入局部探索、產生未驗證結論的問題。"
   },
   "9d110a9f87ec3ca0": {
     "engagement": 4484.349,
@@ -1104,11 +1084,6 @@
     "first_seen": "2026-12-07",
     "headline": "jundot 推出 omlx，為 Apple Silicon 提供連續批次與 SSD 快取的 LLM 推論伺服器。"
   },
-  "a519f60a21707bce": {
-    "engagement": 2948.5,
-    "first_seen": "2026-12-05",
-    "headline": "開源專案 llm.asm 宣稱在 UEFI 裸機上以手寫組合語言跑 Qwen 模型，單張 RTX 3090 達 150 tok/s。"
-  },
   "a56a40bb86bc40cc": {
     "engagement": 24.0,
     "first_seen": "2026-12-17",
@@ -1138,11 +1113,6 @@
     "engagement": 2518.0,
     "first_seen": "2026-12-15",
     "headline": "Kidscreen 報導引用研究，Gen Alpha 與 Gen Z 對 AI 生成影視的興趣下降。"
-  },
-  "ab523fc34d9ac659": {
-    "engagement": 55.0,
-    "first_seen": "2026-12-05",
-    "headline": "LiteCa 提出記憶體友善的特徵快取，目標加速 Diffusion Transformer 推論。"
   },
   "ac33022e59203d7d": {
     "engagement": 2.5,
@@ -1309,11 +1279,6 @@
     "first_seen": "2026-12-10",
     "headline": "OpenRouter 發布 2026 年 State of AI 報告，HN 有 576 分與 192 則留言。"
   },
-  "bc201ed9dd7d59b3": {
-    "engagement": 12.0,
-    "first_seen": "2026-12-05",
-    "headline": "TMin 提出以學術算力後訓練終端 Agent 的方法，並用來研究 reward hacking 如何在 RL 中形成。"
-  },
   "bcd077b20f26f0bb": {
     "engagement": 735.0,
     "first_seen": "2026-12-06",
@@ -1333,11 +1298,6 @@
     "engagement": 8.5,
     "first_seen": "2026-12-11",
     "headline": "研究顯示只擾動初始畫面，就能以兩階段對抗攻擊劫持影片世界模型的行為。"
-  },
-  "bffa8b6140ae889b": {
-    "engagement": 3.5,
-    "first_seen": "2026-12-05",
-    "headline": "SkillVec 嘗試從權重空間編輯中萃取可組合的 LoRA 技能，讓多個專長能合併使用。"
   },
   "c0864afd3bcae307": {
     "engagement": 163.5,
@@ -1479,11 +1439,6 @@
     "first_seen": "2026-12-19",
     "headline": "作者提出 Understanding Debt 概念，指 AI 生成程式碼的理解落差會累積成維護成本"
   },
-  "d34ea7c5b6d6d935": {
-    "engagement": 303.0,
-    "first_seen": "2026-12-05",
-    "headline": "開發者推出 VS Code 擴充套件，把免費聊天機器人接成寫程式 Agent 後端，目標取代付費方案。"
-  },
   "d43ce859d2a7fc1a": {
     "engagement": 7.0,
     "first_seen": "2026-12-06",
@@ -1493,6 +1448,16 @@
     "engagement": 2535.3250000000003,
     "first_seen": "2026-12-14",
     "headline": "研究者用 GPT-6.3 Astra 的 Ultra Continuous 模式分析 Voynich 手稿，並比較前一代 Claude 的結果。"
+  },
+  "d5ccfb2a42029936": {
+    "engagement": 12.0,
+    "first_seen": "2026-12-20",
+    "headline": "A^2-JEPA 結合動作激發與動作推論兩機制，讓 JEPA 世界模型能規劃超出專家示範的目標。"
+  },
+  "d608a5b0482f64b6": {
+    "engagement": 2835.5,
+    "first_seen": "2026-12-20",
+    "headline": "開發者發布 MITNC-1.0 授權，在 MIT 基礎上加入排除 Claude 使用的條款。"
   },
   "d67889607c6f70f9": {
     "engagement": 6.0,
@@ -1568,11 +1533,6 @@
     "engagement": 55.0,
     "first_seen": "2026-12-13",
     "headline": "VITRO 團隊提出以 Gaussian ray tracing 從折射容器中提取物件的方法，目標是博物館標本等密封樣本。"
-  },
-  "e4d0ac3cf60a89ae": {
-    "engagement": 55.0,
-    "first_seen": "2026-12-05",
-    "headline": "Agentic Geometric Perception 讓 Agent 動態組合工具，反推影像中的 3D 結構與運動。"
   },
   "e55b05d511080304": {
     "engagement": 2.5,
@@ -1700,24 +1660,24 @@
     "headline": "作者讓全新 AI 實例只讀 SQLite 官方文件，寫出七份 bug 報告，逐一對照真實程式後僅三份成立。"
   },
   "f8f7c090857ce8ad": {
-    "engagement": 377.136,
-    "first_seen": "2026-12-19",
-    "headline": "NVIDIA 開源 PhysicsNeMo 物理 AI 框架，涵蓋研究、訓練與部署，今日 +38 星。"
+    "engagement": 1821.555,
+    "first_seen": "2026-12-20",
+    "headline": "NVIDIA 開源 PhysicsNeMo，提供 Physics-AI 模型的研究、訓練與部署框架。"
   },
   "f94cbfed6c0fe74d": {
     "engagement": 253.5,
     "first_seen": "2026-12-10",
     "headline": "據 NYT 引述知情人士，領先 AI 模型發現常用加密標準的弱點，美國安全官員憂心。"
   },
-  "f9fe623a4f1d300e": {
-    "engagement": 1409.0,
-    "first_seen": "2026-12-05",
-    "headline": "一位用戶稱 GCP 的 20 分鐘 AI 警示延遲 10 小時才觸發，產生 76K 美元帳單並遭催收。"
-  },
   "fa63c2d5038352c9": {
     "engagement": 55.0,
     "first_seen": "2026-12-17",
     "headline": "研究團隊主張改善雜訊潛變數的表徵，可推進 VAE 在重建品質與可擴散性之間的權衡。"
+  },
+  "fastrepl/anarlog": {
+    "engagement": 100.0,
+    "first_seen": "2026-12-20",
+    "headline": "anarlog 是本地優先的會議 AI 筆記工具，不派 bot 入會，資料存於本地 SQLite，可自帶 API 金鑰。"
   },
   "fb9ba942e81c1ff6": {
     "engagement": 1970.5,
