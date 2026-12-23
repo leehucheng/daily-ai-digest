@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F6F3" />
+  <title>AI 晨間特刊 · 2026-12-23</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F7F6F3;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF8F5;
+      --border: #EAEAEA;
+      --border-strong: #D6D3CD;
+      --ink: #111111;
+      --body: #2F3437;
+      --muted: #787774;
+      --red-bg: #FDEBEC; --red-fg: #9F2F2D;
+      --blue-bg: #E1F3FE; --blue-fg: #1F6C9F;
+      --green-bg: #EDF3EC; --green-fg: #346538;
+      --yellow-bg: #FBF3DB; --yellow-fg: #956400;
+      --font-serif: 'Newsreader', 'Noto Serif TC', Georgia, serif;
+      --font-sans: 'SF Pro Display', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--body);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--border);
+      z-index: 40;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ink);
+      transition: width 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .page-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px 16px 104px;
+    }
+    @media (min-width: 768px) {
+      .page-shell { padding: 48px 28px 80px; }
+    }
+    .masthead {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 14px;
+    }
+    .masthead-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .masthead-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .archive-select {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--body);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .mode-btn.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .masthead-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 5vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .takeaway {
+      margin: 0;
+      font-size: 15px;
+      color: var(--body);
+      max-width: 68ch;
+    }
+
+    /* Platform source tabs (Overview + per-source Top 5) */
+    .source-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 0 12px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .source-tabs::-webkit-scrollbar { display: none; }
+    .source-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--body);
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+    .source-tab.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.72;
+    }
+    .section-takeaway {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 14px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-bar[hidden] { display: none; }
+    .filter-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .filter-pill.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .quadrant-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .panel-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .panel-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .editorial-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .q-dot { cursor: pointer; }
+    .q-dot:hover circle { stroke-width: 2.5; }
+
+    .cards-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 18px;
+      transition: box-shadow 200ms ease;
+    }
+    @media (min-width: 768px) {
+      .story-card { padding: 26px 28px; }
+      .story-card:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); }
+    }
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .card-rank-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .rank-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .topic-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pub-time-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+    .score-strip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .score-strip strong { color: var(--ink); font-weight: 600; }
+    .dot-sep { margin: 0 4px; }
+    .card-headline {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 4.5vw, 24px);
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .rank-reason {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .consensus-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .consensus-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .consensus-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .consensus-text {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--body);
+    }
+    .pill {
+      display: inline-block;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 2px 9px;
+      line-height: 1.5;
+    }
+    .pill-green { background: var(--green-bg); color: var(--green-fg); }
+    .pill-yellow { background: var(--yellow-bg); color: var(--yellow-fg); }
+    .pill-red { background: var(--red-bg); color: var(--red-fg); }
+    .pill-blue { background: var(--blue-bg); color: var(--blue-fg); }
+
+    .top1-diagram-wrap { margin: 14px 0; }
+    .sources-panel { margin: 12px 0; }
+    .sources-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .sources-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .source-link-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--body);
+      font-size: 12.5px;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .source-link-item:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-soft);
+    }
+    .source-link-item.is-primary-src {
+      background: var(--surface);
+      border-color: var(--border-strong);
+    }
+    .source-plat {
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+    .source-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .source-time {
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .source-arrow {
+      flex: 0 0 auto;
+      display: inline-flex;
+      color: var(--muted);
+    }
+
+    .waitwhat-wrap {
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+      padding-top: 8px;
+    }
+    .waitwhat-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: transparent;
+      border: 0;
+      padding: 8px 0;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: left;
+    }
+    .toggle-sign {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .waitwhat-drawer { padding: 8px 0 4px; }
+    .drawer-block { padding: 10px 0; border-top: 1px dashed var(--border); }
+    .drawer-block:first-child { border-top: 0; padding-top: 2px; }
+    .drawer-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .drawer-text { margin: 0; font-size: 14px; color: var(--body); }
+    .gloss-list, .voice-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gloss-list li { font-size: 13.5px; }
+    .gloss-term { font-family: var(--font-mono); font-weight: 600; color: var(--ink); }
+    .voice-item {
+      padding: 8px 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .voice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .voice-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .voice-meta:hover { text-decoration: underline; }
+    .voice-quote { margin: 0; font-size: 13.5px; color: var(--body); }
+    .card-footer-counter {
+      display: none;
+      margin-top: 12px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Focus single-card mode (default on mobile) */
+    body.mode-focus .quadrant-panel { display: none; }
+    body.mode-focus .quadrant-panel.is-open { display: block; }
+    body.mode-focus .story-card { display: none; }
+    body.mode-focus .story-card.is-active { display: block; }
+    body.mode-focus .card-footer-counter { display: block; }
+
+    .thumb-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 30;
+      background: rgba(247, 246, 243, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    body.mode-overview .thumb-nav-only { opacity: 0.45; }
+    .thumb-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 10px 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .thumb-btn:active { transform: scale(0.98); }
+    .thumb-btn.is-primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    @media (min-width: 768px) {
+      .thumb-bar { display: none; }
+    }
+
+    .kbd-hint {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    @media (min-width: 768px) {
+      .kbd-hint { display: block; }
+    }
+    kbd {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      padding: 1px 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .digest-footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .status-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .status-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .status-tag.st-ok { color: var(--green-fg); background: var(--green-bg); border-color: transparent; }
+    .status-tag.st-warn { color: var(--red-fg); background: var(--red-bg); border-color: transparent; }
+    .status-tag.st-muted { color: var(--muted); }
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body class="mode-overview">
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="page-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <a class="brand-kicker" href="../index.html">AI 晨間特刊 · 2026-12-23</a>
+        <div class="masthead-controls">
+          <select class="archive-select" id="archiveSelect" data-current-date="2026-12-23" aria-label="切換歷史期數"><option value="2026-12-23.html" selected>2026-12-23</option><option value="2026-12-22.html">2026-12-22</option><option value="2026-12-21.html">2026-12-21</option><option value="2026-12-20.html">2026-12-20</option><option value="2026-12-19.html">2026-12-19</option><option value="2026-12-18.html">2026-12-18</option><option value="2026-12-17.html">2026-12-17</option><option value="2026-12-16.html">2026-12-16</option><option value="2026-12-15.html">2026-12-15</option><option value="2026-12-14.html">2026-12-14</option><option value="2026-12-13.html">2026-12-13</option><option value="2026-12-12.html">2026-12-12</option><option value="2026-12-11.html">2026-12-11</option><option value="2026-12-10.html">2026-12-10</option><option value="2026-12-09.html">2026-12-09</option><option value="2026-12-08.html">2026-12-08</option><option value="2026-12-07.html">2026-12-07</option><option value="2026-12-06.html">2026-12-06</option><option value="2026-12-05.html">2026-12-05</option><option value="2026-12-04.html">2026-12-04</option><option value="2026-12-02.html">2026-12-02</option><option value="2026-12-01.html">2026-12-01</option><option value="2026-11-30.html">2026-11-30</option><option value="2026-11-29.html">2026-11-29</option><option value="2026-11-28.html">2026-11-28</option><option value="2026-11-27.html">2026-11-27</option><option value="2026-11-26.html">2026-11-26</option><option value="2026-11-25.html">2026-11-25</option><option value="2026-11-24.html">2026-11-24</option><option value="2026-11-23.html">2026-11-23</option></select>
+          <div class="mode-switch" role="group" aria-label="切換閱讀視角">
+            <button class="mode-btn" type="button" id="btnModeFocus">滑卡</button>
+            <button class="mode-btn is-active" type="button" id="btnModeOverview">全景</button>
+          </div>
+        </div>
+      </div>
+      <h1 class="masthead-title">AI 晨間特刊</h1>
+      <p class="takeaway">跨 X, HN, GH Trending, HF Papers, Lobsters, Dev.to, GitHub 共 7 個來源彙整；今日焦點集中在 電腦操作 Agent CLI、可重用 Agent Skills 庫、Claude 拒做 XSS 稽核。</p>
+      <div class="kbd-hint">快捷鍵：<kbd>←</kbd> <kbd>→</kbd> 切換滑卡 · <kbd>W</kbd> 展開 Wait, what? · <kbd>G</kbd> 切換全景／滑卡</div>
+    </header>
+
+    <nav class="source-tabs" id="sourceTabs" role="tablist" aria-label="切換資料來源分頁"><button class="source-tab is-active" type="button" data-tab="overview" role="tab" aria-selected="true">總覽 <span class="tab-count">8</span></button><button class="source-tab" type="button" data-tab="x" role="tab" aria-selected="false">X <span class="tab-count">4</span></button><button class="source-tab" type="button" data-tab="hackernews" role="tab" aria-selected="false">HN <span class="tab-count">4</span></button><button class="source-tab" type="button" data-tab="github_trending" role="tab" aria-selected="false">GH Trending <span class="tab-count">6</span></button><button class="source-tab" type="button" data-tab="hf_papers" role="tab" aria-selected="false">HF Papers <span class="tab-count">5</span></button><button class="source-tab" type="button" data-tab="lobsters" role="tab" aria-selected="false">Lobsters <span class="tab-count">2</span></button><button class="source-tab" type="button" data-tab="devto" role="tab" aria-selected="false">Dev.to <span class="tab-count">3</span></button><button class="source-tab" type="button" data-tab="github" role="tab" aria-selected="false">GitHub <span class="tab-count">1</span></button></nav>
+
+    <nav class="filter-bar" id="topicFilterBar" aria-label="依主題篩選">
+      <button class="filter-pill is-active" type="button" data-filter="all">全部主題</button><button class="filter-pill" type="button" data-filter="agents">AI Agents &amp; Coding Tools</button><button class="filter-pill" type="button" data-filter="models-edge">Open-Source LLMs / VLM / Edge AI</button>
+    </nav>
+
+    <div id="panelsRoot">
+      <div class="tab-panel is-active" data-tab-panel="overview"><section class="quadrant-panel" aria-label="重要度與熱門度四象限"><div class="panel-head"><span class="panel-kicker">SIGNAL MAP</span><span class="panel-hint">點圓點直達該則卡片</span></div><svg class="editorial-svg quadrant-svg" viewBox="0 0 680 420" role="img" aria-label="今日 AI 消息重要度與熱門度四象限圖" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="420" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <!-- Highlight top-right quadrant (must-read) -->
+  <rect x="355.0" y="40" width="291.0" height="162.0" fill="#FBF3DB" fill-opacity="0.38"/>
+  <!-- Outer frame -->
+  <rect x="64" y="40" width="582" height="324" fill="none" stroke="#D8D6D0" stroke-width="1"/>
+  <!-- Midpoint hairlines -->
+  <line x1="355.0" y1="40" x2="355.0" y2="364" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="64" y1="202.0" x2="646" y2="202.0" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- Quadrant titles -->
+  <text x="636" y="60" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#956400">必看突破（高重要 · 高熱門）</text>
+  <text x="74" y="60" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">低調硬核（高重要 · 低討論）</text>
+  <text x="636" y="354" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">社群熱議（討論兇 · 實質影響待觀察）</text>
+  <text x="74" y="354" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">背景動態</text>
+  <!-- Axis labels -->
+  <text x="355.0" y="404" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">熱門度 POPULARITY（跨社群真實互動） →</text>
+  <text x="20" y="202.0" text-anchor="middle" transform="rotate(-90 20 202.0)" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">重要度 IMPORTANCE →</text>
+  <!-- Tick marks -->
+  <text x="64" y="380" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">0</text>
+  <text x="355.0" y="380" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <text x="646" y="380" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="48" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <!-- Story nodes -->
+  <g class="q-dot" data-story-index="0" role="button" tabindex="0" aria-label="前往第 1 則：電腦操作 Agent CLI"><circle cx="634.4" cy="78.9" r="16" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="634.4" y="82.9" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">1</text><text x="634.4" y="108.9" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">電腦操作 Agent CLI</text></g><g class="q-dot" data-story-index="1" role="button" tabindex="0" aria-label="前往第 2 則：可重用 Agent Skil"><circle cx="593.6" cy="104.8" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="593.6" y="108.8" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">2</text><text x="593.6" y="84.8" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">可重用 Agent Skil</text></g><g class="q-dot" data-story-index="2" role="button" tabindex="0" aria-label="前往第 3 則：Claude 拒做 XSS "><circle cx="552.9" cy="88.6" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="552.9" y="92.6" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">3</text><text x="552.9" y="68.6" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">Claude 拒做 XSS </text></g><g class="q-dot" data-story-index="3" role="button" tabindex="0" aria-label="前往第 4 則：Opus 5.6 預設資料留"><circle cx="512.1" cy="78.9" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="512.1" y="82.9" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">4</text><text x="512.1" y="105.9" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">Opus 5.6 預設資料留</text></g><g class="q-dot" data-story-index="4" role="button" tabindex="0" aria-label="前往第 5 則：763B 跑 12GB GP"><circle cx="483.0" cy="78.9" r="13" fill="#EDF3EC" stroke="#346538" stroke-width="1.5"/><text x="483.0" y="82.9" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#346538">5</text><text x="483.0" y="105.9" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">763B 跑 12GB GP</text></g><g class="q-dot" data-story-index="5" role="button" tabindex="0" aria-label="前往第 6 則：本地模型量化排行榜"><circle cx="489.4" cy="74.6" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="489.4" y="78.6" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">6</text><text x="489.4" y="101.6" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">本地模型量化排行榜</text></g><g class="q-dot" data-story-index="6" role="button" tabindex="0" aria-label="前往第 7 則：AWS agent 誤觸 p"><circle cx="395.7" cy="91.8" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="395.7" y="95.8" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">7</text><text x="395.7" y="71.8" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">AWS agent 誤觸 p</text></g><g class="q-dot" data-story-index="7" role="button" tabindex="0" aria-label="前往第 8 則：購物 agent 信任頁面"><circle cx="372.5" cy="104.8" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="372.5" y="108.8" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">8</text><text x="372.5" y="84.8" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">購物 agent 信任頁面</text></g>
+</svg></section><section class="cards-stage" aria-live="polite"><article class="story-card is-active" id="story-0" data-index="0" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#01</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 94.8">
+      <span>重要 <strong>88</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>98</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">NVIDIA 開源 NOCA，可在隔離機器上操作桌面、瀏覽器與終端機的 Agent CLI</h2>
+  <p class="rank-reason">今日 GitHub 熱榜第 1 名，單日新增 2,518 星，功能涵蓋桌面、瀏覽器與終端機。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰，主要聲量來自星數與功能介紹。</p>
+  </section>
+
+  <div class="top1-diagram-wrap"><svg class="editorial-svg flow-svg" viewBox="0 0 640 190" role="img" aria-label="NOCA 隔離機器操作流程" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="640" height="190" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <text x="24" y="30" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.08em" fill="#787774">TOP #1 ARCHITECTURE &amp; IMPACT</text>
+  <text x="24" y="47" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">NOCA 隔離機器操作流程</text>
+  <g><rect x="24.0" y="60" width="127.0" height="92" rx="6" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="1"/><text x="36.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#787774">01 BEFORE</text><text x="36.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#2F3437">Agent 直接碰本機</text><text x="36.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">操作桌面或終端機時，誤操作會</text><text x="36.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">直接影響開發環境。</text></g><line x1="155.0" y1="106.0" x2="174.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="169.0,102.0 174.0,106.0 169.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="179.0" y="60" width="127.0" height="92" rx="6" fill="#FBF3DB" stroke="#D4B36A" stroke-width="1"/><text x="191.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#956400">02 CHANGE</text><text x="191.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">CLI 驅動隔離機器</text><text x="191.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">透過 CLI 把桌面、瀏覽器</text><text x="191.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">與終端機操作送到目標機器執行</text></g><line x1="310.0" y1="106.0" x2="329.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="324.0,102.0 329.0,106.0 324.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="334.0" y="60" width="127.0" height="92" rx="6" fill="#EDF3EC" stroke="#8EB492" stroke-width="1"/><text x="346.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#346538">03 IMPACT</text><text x="346.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">操作範圍可被隔開</text><text x="346.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">本機與目標機器分離，錯誤操作</text><text x="346.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">的影響範圍較容易控制。</text></g><line x1="465.0" y1="106.0" x2="484.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="479.0,102.0 484.0,106.0 479.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="489.0" y="60" width="127.0" height="92" rx="6" fill="#FDEBEC" stroke="#D99A98" stroke-width="1"/><text x="501.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#9F2F2D">04 DEBATE</text><text x="501.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">權限與實測仍待驗證</text><text x="501.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">目前僅見功能描述與星數，尚無</text><text x="501.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">公開的穩定性或安全性實測回饋</text></g>
+</svg></div>
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener noreferrer"><span class="source-plat">GitHub</span><span class="source-label">GitHub Trending 今日 +2,518★ / 總星數 9,398★ / 809 forks</span><span class="source-time">2026-12-23</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-overview-0">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-overview-0" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">電腦操作型 Agent 會直接控制桌面、瀏覽器與終端機，像人一樣點擊與輸入。NOCA 把這類能力包成 CLI，並讓操作發生在隔離的目標機器上。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若要把 Agent 接入自動化測試或重複性雜務，隔離執行可降低誤操作影響本機環境的風險。實際導入前仍需自行審核權限範圍。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">computer-use agent</span><span class="gloss-sep">：</span>能直接看畫面並操控電腦的 Agent，類似遠端替你按鍵滑鼠。</li><li><span class="gloss-term">isolated target machine</span><span class="gloss-sep">：</span>與本機隔開的目標電腦，類似用虛擬機或沙盒承接高風險操作。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">1 / 8</div>
+</article>
+<article class="story-card" id="story-1" data-index="1" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#02</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 87.1">
+      <span>重要 <strong>80</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>91</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">開源庫收錄 3,913 組可重用 Agent Skills，支援 Claude Code 與 Cursor 等工具</h2>
+  <p class="rank-reason">收錄 3,913 組以上 Skill，支援多款主流 Coding Agent，單日新增 828 星。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰，主要聲量來自收錄數量與工具相容性。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener noreferrer"><span class="source-plat">GitHub</span><span class="source-label">GitHub Trending 今日 +828★ / 總星數 54,322★ / 7,783 forks</span><span class="source-time">2026-12-23</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-overview-1">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-overview-1" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">Skill 是可重複載入的任務說明與工具組合，讓 Agent 在特定工作上少走彎路。這個專案把大量 Skill 集中成可搜尋的目錄，並附上 CLI 與 MCP 介面。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你的 Agent 工作流常需要臨時找工具說明，本地目錄與計畫預覽可減少手動翻找的時間。使用前需確認各 Skill 的來源與授權。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">AAS Core</span><span class="gloss-sep">：</span>專案的核心模組，負責本地目錄搜尋、選擇與計畫預覽。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">2 / 8</div>
+</article>
+<article class="story-card" id="story-2" data-index="2" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#03</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-22 14:05</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 86.7">
+      <span>重要 <strong>85</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>84</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">一篇文章指出 Claude 在自家網站 XSS 稽核任務中，需要 Defense Access 才肯完成。</h2>
+  <p class="rank-reason">高互動，安全稽核拒答影響資安工作流</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-yellow">正反分歧</span>
+    </div>
+    <p class="consensus-text">社群分歧：有人稱用 Opus 做資安稽核從未遇到拒答，也有人擔心防禦成本遠高於攻擊。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://news.ycombinator.com/item?id=51002442" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">HN 1700▲ / 514則留言</span><span class="source-time">2026-12-22 14:05</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a><a class="source-link-item" href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">原文連結（經 HN 轉發）</span><span class="source-time">2026-12-22 14:05</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-overview-2">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-overview-2" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">資安稽核指請 AI 找出網站或程式的漏洞。原文描述 Claude 在自家網站的 XSS 稽核中拒絕完成，除非提供 Defense Access。社群討論集中在模型拒答規則與授權流程，細節仍需以原文為準。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你用 Agent 做安全掃描或程式碼審查，模型拒答會中斷自動化流程。需先確認所屬平台的授權與存取方式，避免任務做到一半卡住。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">XSS</span><span class="gloss-sep">：</span>在網頁裡偷塞惡意腳本的攻擊，像有人在留言板偷貼危險指令。</li></ul></div>
+      <div class="drawer-block"><div class="drawer-kicker">社群代表聲音</div><ul class="voice-list"><li class="voice-item"><div class="voice-head"><span class="pill pill-blue">實測</span><a class="voice-meta" href="https://news.ycombinator.com/item?id=51002504" target="_blank" rel="noopener noreferrer">HN · Gigachad</a></div><p class="voice-quote">有人用 Opus 做公司內部資安稽核從未遇到拒答，懷疑與 GitHub Copilot 的限制不同。</p></li><li class="voice-item"><div class="voice-head"><span class="pill pill-blue">實測</span><a class="voice-meta" href="https://news.ycombinator.com/item?id=51002545" target="_blank" rel="noopener noreferrer">HN · AyanamiKaine</a></div><p class="voice-quote">若防禦成本遠高於攻擊，最強模型的小幅領先就會變成很大的優勢。</p></li></ul></div>
+    </div>
+  </div>
+
+  <div class="card-footer-counter">3 / 8</div>
+</article>
+<article class="story-card" id="story-3" data-index="3" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#04</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23 01:21</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 85.1">
+      <span>重要 <strong>88</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>77</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">Anthropic 更新 Claude Opus 5.6 條款，預設要求資料留存，不再是可選項。</h2>
+  <p class="rank-reason">直接影響資料政策與企業導入，社群討論熱度高</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-red">多數質疑</span>
+    </div>
+    <p class="consensus-text">多數留言為反感，有人宣布改用 Codex，也有人諷刺拒答與留存要求的矛盾。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://news.ycombinator.com/item?id=51009951" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">HN 642▲ / 272則留言</span><span class="source-time">2026-12-23 01:21</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a><a class="source-link-item" href="https://claude.com/changelog/claude-opus-5-6-data-retention" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">官方 changelog（經 HN 轉發）</span><span class="source-time">2026-12-23 01:21</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-overview-3">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-overview-3" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">資料留存（data retention）指服務商在一段時間內保存你送出的輸入與輸出。這次 Opus 5.6 把留存設為預設要求，而不是讓使用者自行選擇。社群認為這與模型拒答危險任務的設計形成對照。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你的 Agent 工作流會送出內部程式碼或客戶資料，需先確認留存條款與合規要求。必要時再決定切換模型，或改走本地推論。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Data retention</span><span class="gloss-sep">：</span>服務商保存你送出的資料一段時間，像寄件後公司先存底。</li></ul></div>
+      <div class="drawer-block"><div class="drawer-kicker">社群代表聲音</div><ul class="voice-list"><li class="voice-item"><div class="voice-head"><span class="pill pill-red">質疑</span><a class="voice-meta" href="https://news.ycombinator.com/item?id=51010043" target="_blank" rel="noopener noreferrer">HN · wolttam</a></div><p class="voice-quote">模型連某些危險任務都拒答，還要求預設留存資料，這個條件很諷刺。</p></li><li class="voice-item"><div class="voice-head"><span class="pill pill-red">質疑</span><a class="voice-meta" href="https://news.ycombinator.com/item?id=51010095" target="_blank" rel="noopener noreferrer">HN · unitedfirmware</a></div><p class="voice-quote">留言者取消 Claude 訂閱改用 Codex，表示這是過渡選擇，直到出現可行替代方案。</p></li></ul></div>
+    </div>
+  </div>
+
+  <div class="card-footer-counter">4 / 8</div>
+</article>
+<article class="story-card" id="story-4" data-index="4" data-topic="models-edge">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#05</span>
+      <span class="topic-label">Open-Source LLMs / VLM / Edge AI</span>
+      <span class="pub-time-badge">2026-12-23 06:42</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 82.4">
+      <span>重要 <strong>88</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>72</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">作者宣稱 DeepSeek-V4.1-Flash-1214（763B 參數）可在 12GB GPU 執行，並附基準測試連結。</h2>
+  <p class="rank-reason">大模型落到消費級顯卡，直接影響本地部署成本與顯存規劃。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰；摘要未附留言資料，無法判斷實測反應。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://x.com/mhelcig/status/2135506337626792162" target="_blank" rel="noopener noreferrer"><span class="source-plat">X</span><span class="source-label">X 856 likes / 72 retweets / 41 replies / 586 bookmarks</span><span class="source-time">2026-12-23 06:42</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-overview-4">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-overview-4" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">DeepSeek 推出 V4.1 Flash 系列，作者稱其版本為 1214 的 763B 參數模型。作者宣稱它能在單張 12GB 顯卡上運行，並承諾附上基準測試。GSQ-RCO 是作者的模型系列名稱，原文未說明其技術內容。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若 763B 規模能在 12GB 顯存內跑通，代表本地 Edge 部署的顯存與卸載策略需要重新評估。實際可用性仍取決於 TTFT、TPOT 與量化後的品質損失。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">GSQ-RCO</span><span class="gloss-sep">：</span>作者的模型系列或量化方法名，原文未給出技術細節。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">5 / 8</div>
+</article>
+<article class="story-card" id="story-5" data-index="5" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#06</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-22 23:21</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 80.2">
+      <span>重要 <strong>85</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>70</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">Hugging Face 推出 Local LLM Leaderboard，用 12,000 GPU 小時比較各家量化模型的本地智能指數。</h2>
+  <p class="rank-reason">提供同設備比較各家量化版本的指數，直接對應部署選型。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰；原文僅公布指數設計，未見獨立第三方驗證。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://x.com/NielsRogge/status/2135395429667750331" target="_blank" rel="noopener noreferrer"><span class="source-plat">X</span><span class="source-label">X 540 likes / 84 retweets / 85 replies / 340 bookmarks</span><span class="source-time">2026-12-22 23:21</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-overview-5">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-overview-5" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">Artificial Analysis 先前推出綜合智能指數，用來比較雲端模型。Hugging Face 參考這個做法，為本地模型建立 Local AI Intelligence Index v0.1。指數權重為 50% DeepSWE 加 50% Terminal-Bench 2.1，比較對象包含 Unsloth、NVIDIA 等團隊釋出的量化版本。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若指數能反映真實程式任務表現，選擇本地量化版本時就不必只看 perplexity 或單一評測。量化精度與推論成本的取捨可以用同一把尺比較。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Terminal-Bench 2.1</span><span class="gloss-sep">：</span>終端操作任務的評測集，類似 Agent 執行 shell 指令的考試。</li><li><span class="gloss-term">DeepSWE</span><span class="gloss-sep">：</span>以軟體工程任務為主的評測集，偏向修 bug 與改程式。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">6 / 8</div>
+</article>
+<article class="story-card" id="story-6" data-index="6" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#07</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-22 21:28</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 73.6">
+      <span>重要 <strong>84</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>57</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">作者讓 AI agent 取得 AWS 帳號刪除權限，清理任務 6 次誤觸正式環境。</h2>
+  <p class="rank-reason">真實事故搭配追蹤與稽核流程，可直接對照檢查</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰；留言內容未附，無法判讀細節。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0" target="_blank" rel="noopener noreferrer"><span class="source-plat">Dev.to</span><span class="source-label">Dev.to 37 likes / 40 則留言</span><span class="source-time">2026-12-22 21:28</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-overview-6">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-overview-6" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">作者讓 AWS 清理 agent 跑在 Amazon Nova Pro 與 Strands 上。作者用 Sentry 追蹤從模型呼叫到 EC2 API 的完整路徑。之後再用 CloudTrail 核對實際紀錄。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">刪除類工具應先做最小權限與二次確認。文中的 trace 鏈路可複用在你的 Agent 除錯流程。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Strands</span><span class="gloss-sep">：</span>AWS 開源 agent 框架，像 Agent Harness 的實作層</li><li><span class="gloss-term">CloudTrail</span><span class="gloss-sep">：</span>AWS 的 API 操作稽核日誌，像雲端版的 git log</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">7 / 8</div>
+</article>
+<article class="story-card" id="story-7" data-index="7" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#08</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23 01:30</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 69.5">
+      <span>重要 <strong>80</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>53</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">作者用隱藏 div 與 24 行測試，證明購物 agent 會信任商品頁內容。</h2>
+  <p class="rank-reason">附 24 行可重現測試，點出 agent 的信任邊界漏洞</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰；留言內容未附，無法判讀細節。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o" target="_blank" rel="noopener noreferrer"><span class="source-plat">Dev.to</span><span class="source-label">Dev.to 22 likes / 26 則留言</span><span class="source-time">2026-12-23 01:30</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-overview-7">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-overview-7" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">作者做了一個挑禮物的購物 agent，它會讀取商品頁面。頁面中有一個隱藏 div，內含額外指令。作者用 24 行測試證明這段文字會影響 agent 行為。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">agent 讀外部網頁時，應把商品資料與系統指令分開處理。否則網頁內容可直接改變 agent 的決策。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Prompt injection</span><span class="gloss-sep">：</span>把惡意指令藏進 agent 讀取的資料，像 SQL injection</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">8 / 8</div>
+</article></section></div><div class="tab-panel" data-tab-panel="x" hidden><p class="section-takeaway">作者宣稱 763B 參數模型可在 12GB GPU 執行，但原文未附細節，需待基準測試驗證。</p><section class="quadrant-panel" aria-label="重要度與熱門度四象限"><div class="panel-head"><span class="panel-kicker">SIGNAL MAP</span><span class="panel-hint">點圓點直達該則卡片</span></div><svg class="editorial-svg quadrant-svg" viewBox="0 0 680 420" role="img" aria-label="今日 AI 消息重要度與熱門度四象限圖" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="420" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <!-- Highlight top-right quadrant (must-read) -->
+  <rect x="355.0" y="40" width="291.0" height="162.0" fill="#FBF3DB" fill-opacity="0.38"/>
+  <!-- Outer frame -->
+  <rect x="64" y="40" width="582" height="324" fill="none" stroke="#D8D6D0" stroke-width="1"/>
+  <!-- Midpoint hairlines -->
+  <line x1="355.0" y1="40" x2="355.0" y2="364" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="64" y1="202.0" x2="646" y2="202.0" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- Quadrant titles -->
+  <text x="636" y="60" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#956400">必看突破（高重要 · 高熱門）</text>
+  <text x="74" y="60" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">低調硬核（高重要 · 低討論）</text>
+  <text x="636" y="354" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">社群熱議（討論兇 · 實質影響待觀察）</text>
+  <text x="74" y="354" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">背景動態</text>
+  <!-- Axis labels -->
+  <text x="355.0" y="404" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">熱門度 POPULARITY（跨社群真實互動） →</text>
+  <text x="20" y="202.0" text-anchor="middle" transform="rotate(-90 20 202.0)" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">重要度 IMPORTANCE →</text>
+  <!-- Tick marks -->
+  <text x="64" y="380" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">0</text>
+  <text x="355.0" y="380" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <text x="646" y="380" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="48" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <!-- Story nodes -->
+  <g class="q-dot" data-story-index="0" role="button" tabindex="0" aria-label="前往第 1 則：763B 跑 12GB GP"><circle cx="483.0" cy="78.9" r="16" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="483.0" y="82.9" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">1</text><text x="483.0" y="108.9" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">763B 跑 12GB GP</text></g><g class="q-dot" data-story-index="1" role="button" tabindex="0" aria-label="前往第 2 則：本地模型量化排行榜"><circle cx="489.4" cy="74.6" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="489.4" y="78.6" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">2</text><text x="489.4" y="101.6" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">本地模型量化排行榜</text></g><g class="q-dot" data-story-index="2" role="button" tabindex="0" aria-label="前往第 3 則：Opus 5.6 提示指南"><circle cx="471.4" cy="143.7" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="471.4" y="147.7" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">3</text><text x="471.4" y="123.7" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">Opus 5.6 提示指南</text></g><g class="q-dot" data-story-index="3" role="button" tabindex="0" aria-label="前往第 4 則：Opus 5.6 評價偏負面"><circle cx="518.0" cy="169.6" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="518.0" y="173.6" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">4</text><text x="518.0" y="149.6" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">Opus 5.6 評價偏負面</text></g>
+</svg></section><section class="cards-stage" aria-live="polite"><article class="story-card is-active" id="story-x-0" data-index="0" data-topic="models-edge">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#01</span>
+      <span class="topic-label">Open-Source LLMs / VLM / Edge AI</span>
+      <span class="pub-time-badge">2026-12-23 06:42</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 82.4">
+      <span>重要 <strong>88</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>72</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">作者宣稱 DeepSeek-V4.1-Flash-1214（763B 參數）可在 12GB GPU 執行，並附基準測試連結。</h2>
+  <p class="rank-reason">大模型落到消費級顯卡，直接影響本地部署成本與顯存規劃。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰；摘要未附留言資料，無法判斷實測反應。</p>
+  </section>
+
+  <div class="top1-diagram-wrap"><svg class="editorial-svg flow-svg" viewBox="0 0 640 190" role="img" aria-label="763B 模型跑進 12GB GPU 的宣稱" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="640" height="190" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <text x="24" y="30" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.08em" fill="#787774">TOP #1 ARCHITECTURE &amp; IMPACT</text>
+  <text x="24" y="47" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">763B 模型跑進 12GB GPU 的宣稱</text>
+  <g><rect x="24.0" y="60" width="127.0" height="92" rx="6" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="1"/><text x="36.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#787774">01 BEFORE</text><text x="36.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#2F3437">大模型需大顯存</text><text x="36.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">763B 參數通常需要多卡或</text><text x="36.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">大顯存才能載入推論。</text></g><line x1="155.0" y1="106.0" x2="174.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="169.0,102.0 174.0,106.0 169.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="179.0" y="60" width="127.0" height="92" rx="6" fill="#FBF3DB" stroke="#D4B36A" stroke-width="1"/><text x="191.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#956400">02 CHANGE</text><text x="191.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">GSQ-RCO 系列模型</text><text x="191.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">作者稱採用 GSQ-RCO </text><text x="191.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">方法，原文未說明壓縮細節。</text></g><line x1="310.0" y1="106.0" x2="329.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="324.0,102.0 329.0,106.0 324.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="334.0" y="60" width="127.0" height="92" rx="6" fill="#EDF3EC" stroke="#8EB492" stroke-width="1"/><text x="346.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#346538">03 IMPACT</text><text x="346.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">宣稱單卡 12GB 執行</text><text x="346.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">若數據成立，本地部署門檻大幅</text><text x="346.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">下降，需看 benchmar</text></g><line x1="465.0" y1="106.0" x2="484.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="479.0,102.0 484.0,106.0 479.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="489.0" y="60" width="127.0" height="92" rx="6" fill="#FDEBEC" stroke="#D99A98" stroke-width="1"/><text x="501.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#9F2F2D">04 DEBATE</text><text x="501.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">數據與速度待確認</text><text x="501.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">摘要未給 TTFT、TPOT</text><text x="501.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C"> 或品質損失，無法判斷實用性</text></g>
+</svg></div>
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://x.com/mhelcig/status/2135506337626792162" target="_blank" rel="noopener noreferrer"><span class="source-plat">X</span><span class="source-label">X 856 likes / 72 retweets / 41 replies / 586 bookmarks</span><span class="source-time">2026-12-23 06:42</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-x-0">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-x-0" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">DeepSeek 推出 V4.1 Flash 系列，作者稱其版本為 1214 的 763B 參數模型。作者宣稱它能在單張 12GB 顯卡上運行，並承諾附上基準測試。GSQ-RCO 是作者的模型系列名稱，原文未說明其技術內容。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若 763B 規模能在 12GB 顯存內跑通，代表本地 Edge 部署的顯存與卸載策略需要重新評估。實際可用性仍取決於 TTFT、TPOT 與量化後的品質損失。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">GSQ-RCO</span><span class="gloss-sep">：</span>作者的模型系列或量化方法名，原文未給出技術細節。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">1 / 4</div>
+</article>
+<article class="story-card" id="story-x-1" data-index="1" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#02</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-22 23:21</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 80.2">
+      <span>重要 <strong>85</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>70</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">Hugging Face 推出 Local LLM Leaderboard，用 12,000 GPU 小時比較各家量化模型的本地智能指數。</h2>
+  <p class="rank-reason">提供同設備比較各家量化版本的指數，直接對應部署選型。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰；原文僅公布指數設計，未見獨立第三方驗證。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://x.com/NielsRogge/status/2135395429667750331" target="_blank" rel="noopener noreferrer"><span class="source-plat">X</span><span class="source-label">X 540 likes / 84 retweets / 85 replies / 340 bookmarks</span><span class="source-time">2026-12-22 23:21</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-x-1">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-x-1" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">Artificial Analysis 先前推出綜合智能指數，用來比較雲端模型。Hugging Face 參考這個做法，為本地模型建立 Local AI Intelligence Index v0.1。指數權重為 50% DeepSWE 加 50% Terminal-Bench 2.1，比較對象包含 Unsloth、NVIDIA 等團隊釋出的量化版本。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若指數能反映真實程式任務表現，選擇本地量化版本時就不必只看 perplexity 或單一評測。量化精度與推論成本的取捨可以用同一把尺比較。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Terminal-Bench 2.1</span><span class="gloss-sep">：</span>終端操作任務的評測集，類似 Agent 執行 shell 指令的考試。</li><li><span class="gloss-term">DeepSWE</span><span class="gloss-sep">：</span>以軟體工程任務為主的評測集，偏向修 bug 與改程式。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">2 / 4</div>
+</article>
+<article class="story-card" id="story-x-2" data-index="2" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#03</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-22 05:08</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 70.6">
+      <span>重要 <strong>68</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>70</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">社群貼文稱 Anthropic 釋出 Opus 5.6 官方 prompting guide，建議直接貼入 Claude Code 使用。</h2>
+  <p class="rank-reason">提示寫法可直接套用在 Claude Code 工作流，但來源語氣偏誇張。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰；貼文語氣誇張，且未附官方原文連結。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://x.com/m4lkxx/status/2135120340879626455" target="_blank" rel="noopener noreferrer"><span class="source-plat">X</span><span class="source-label">X 741 likes / 45 retweets / 31 replies / 1152 bookmarks</span><span class="source-time">2026-12-22 05:08</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-x-2">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-x-2" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">Anthropic 的 Claude Opus 系列持續更新，每版模型的提示行為都可能不同。作者稱 Opus 5.6 有新的官方提示指南，並指出多數人仍沿用 5.5 時期的提示。原貼文只附一個 t.co 短連結，無法確認官方原文內容。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若新版提示寫法確實不同，沿用舊 prompt 可能影響 Agent 指令遵循與工具呼叫穩定度。實作前應先比對官方文件，不要只靠轉貼的內容。</p></div>
+      
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">3 / 4</div>
+</article>
+<article class="story-card" id="story-x-3" data-index="3" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#04</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-22 12:31</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 69.8">
+      <span>重要 <strong>60</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>78</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">@skirano 表示 Opus 5.6 表現平平，並抱怨含 reasoning 字眼的提示詞被封鎖兩次。</h2>
+  <p class="rank-reason">作者提出提示詞被誤擋的具體問題，反映實際使用摩擦。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-red">多數質疑</span>
+    </div>
+    <p class="consensus-text">依互動數看討論度高，但原始留言未提供，無法判斷正反比例；作者語氣明顯偏負面。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://x.com/skirano/status/2135231742814601311" target="_blank" rel="noopener noreferrer"><span class="source-plat">X</span><span class="source-label">X 1988 likes / 55 retweets / 78 replies / 104 bookmarks</span><span class="source-time">2026-12-22 12:31</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-x-3">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-x-3" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">Opus 5.6 是 Anthropic 的最新大型模型版本，具體定位仍需以官方文件為準。作者表示，他目前偏好使用 Astra，且不打算切換。他同時提到，提示詞因含有 reasoning 一詞而被封鎖兩次。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若安全過濾對特定關鍵字過度敏感，Agent 流程可能在無預警下中斷。部署前應測試常用提示詞，並準備失敗時的備援模型。</p></div>
+      
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">4 / 4</div>
+</article></section></div><div class="tab-panel" data-tab-panel="hackernews" hidden><p class="section-takeaway">Claude 新版的資料留存條款與拒答規則，成為 Agent 工作流的主要風險點。</p><section class="quadrant-panel" aria-label="重要度與熱門度四象限"><div class="panel-head"><span class="panel-kicker">SIGNAL MAP</span><span class="panel-hint">點圓點直達該則卡片</span></div><svg class="editorial-svg quadrant-svg" viewBox="0 0 680 420" role="img" aria-label="今日 AI 消息重要度與熱門度四象限圖" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="420" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <!-- Highlight top-right quadrant (must-read) -->
+  <rect x="355.0" y="40" width="291.0" height="162.0" fill="#FBF3DB" fill-opacity="0.38"/>
+  <!-- Outer frame -->
+  <rect x="64" y="40" width="582" height="324" fill="none" stroke="#D8D6D0" stroke-width="1"/>
+  <!-- Midpoint hairlines -->
+  <line x1="355.0" y1="40" x2="355.0" y2="364" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="64" y1="202.0" x2="646" y2="202.0" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- Quadrant titles -->
+  <text x="636" y="60" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#956400">必看突破（高重要 · 高熱門）</text>
+  <text x="74" y="60" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">低調硬核（高重要 · 低討論）</text>
+  <text x="636" y="354" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">社群熱議（討論兇 · 實質影響待觀察）</text>
+  <text x="74" y="354" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">背景動態</text>
+  <!-- Axis labels -->
+  <text x="355.0" y="404" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">熱門度 POPULARITY（跨社群真實互動） →</text>
+  <text x="20" y="202.0" text-anchor="middle" transform="rotate(-90 20 202.0)" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">重要度 IMPORTANCE →</text>
+  <!-- Tick marks -->
+  <text x="64" y="380" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">0</text>
+  <text x="355.0" y="380" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <text x="646" y="380" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="48" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <!-- Story nodes -->
+  <g class="q-dot" data-story-index="0" role="button" tabindex="0" aria-label="前往第 1 則：Claude 拒做 XSS "><circle cx="552.9" cy="88.6" r="16" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="552.9" y="92.6" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">1</text><text x="552.9" y="65.6" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">Claude 拒做 XSS </text></g><g class="q-dot" data-story-index="1" role="button" tabindex="0" aria-label="前往第 2 則：Opus 5.6 預設資料留"><circle cx="512.1" cy="78.9" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="512.1" y="82.9" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">2</text><text x="512.1" y="105.9" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">Opus 5.6 預設資料留</text></g><g class="q-dot" data-story-index="2" role="button" tabindex="0" aria-label="前往第 3 則：Claude 5.6 Son"><circle cx="518.5" cy="84.3" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="518.5" y="88.3" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">3</text><text x="518.5" y="64.3" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">Claude 5.6 Son</text></g><g class="q-dot" data-story-index="3" role="button" tabindex="0" aria-label="前往第 4 則：Gemini 後訓練追回前沿"><circle cx="483.0" cy="104.8" r="13" fill="#E1F3FE" stroke="#1F6C9F" stroke-width="1.5"/><text x="483.0" y="108.8" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#1F6C9F">4</text><text x="483.0" y="84.8" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">Gemini 後訓練追回前沿</text></g>
+</svg></section><section class="cards-stage" aria-live="polite"><article class="story-card is-active" id="story-hackernews-0" data-index="0" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#01</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-22 14:05</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 86.7">
+      <span>重要 <strong>85</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>84</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">一篇文章指出 Claude 在自家網站 XSS 稽核任務中，需要 Defense Access 才肯完成。</h2>
+  <p class="rank-reason">高互動，安全稽核拒答影響資安工作流</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-yellow">正反分歧</span>
+    </div>
+    <p class="consensus-text">社群分歧：有人稱用 Opus 做資安稽核從未遇到拒答，也有人擔心防禦成本遠高於攻擊。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://news.ycombinator.com/item?id=51002442" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">HN 1700▲ / 514則留言</span><span class="source-time">2026-12-22 14:05</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a><a class="source-link-item" href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">原文連結（經 HN 轉發）</span><span class="source-time">2026-12-22 14:05</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-hackernews-0">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-hackernews-0" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">資安稽核指請 AI 找出網站或程式的漏洞。原文描述 Claude 在自家網站的 XSS 稽核中拒絕完成，除非提供 Defense Access。社群討論集中在模型拒答規則與授權流程，細節仍需以原文為準。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你用 Agent 做安全掃描或程式碼審查，模型拒答會中斷自動化流程。需先確認所屬平台的授權與存取方式，避免任務做到一半卡住。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">XSS</span><span class="gloss-sep">：</span>在網頁裡偷塞惡意腳本的攻擊，像有人在留言板偷貼危險指令。</li></ul></div>
+      <div class="drawer-block"><div class="drawer-kicker">社群代表聲音</div><ul class="voice-list"><li class="voice-item"><div class="voice-head"><span class="pill pill-blue">實測</span><a class="voice-meta" href="https://news.ycombinator.com/item?id=51002504" target="_blank" rel="noopener noreferrer">HN · Gigachad</a></div><p class="voice-quote">有人用 Opus 做公司內部資安稽核從未遇到拒答，懷疑與 GitHub Copilot 的限制不同。</p></li><li class="voice-item"><div class="voice-head"><span class="pill pill-blue">實測</span><a class="voice-meta" href="https://news.ycombinator.com/item?id=51002545" target="_blank" rel="noopener noreferrer">HN · AyanamiKaine</a></div><p class="voice-quote">若防禦成本遠高於攻擊，最強模型的小幅領先就會變成很大的優勢。</p></li></ul></div>
+    </div>
+  </div>
+
+  <div class="card-footer-counter">1 / 4</div>
+</article>
+<article class="story-card" id="story-hackernews-1" data-index="1" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#02</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23 01:21</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 85.1">
+      <span>重要 <strong>88</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>77</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">Anthropic 更新 Claude Opus 5.6 條款，預設要求資料留存，不再是可選項。</h2>
+  <p class="rank-reason">直接影響資料政策與企業導入，社群討論熱度高</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-red">多數質疑</span>
+    </div>
+    <p class="consensus-text">多數留言為反感，有人宣布改用 Codex，也有人諷刺拒答與留存要求的矛盾。</p>
+  </section>
+
+  <div class="top1-diagram-wrap"><svg class="editorial-svg flow-svg" viewBox="0 0 640 190" role="img" aria-label="Opus 5.6 預設資料留存的連鎖影響" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="640" height="190" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <text x="24" y="30" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.08em" fill="#787774">TOP #1 ARCHITECTURE &amp; IMPACT</text>
+  <text x="24" y="47" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">Opus 5.6 預設資料留存的連鎖影響</text>
+  <g><rect x="24.0" y="60" width="127.0" height="92" rx="6" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="1"/><text x="36.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#787774">01 BEFORE</text><text x="36.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#2F3437">資料留存非預設</text><text x="36.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">過去使用者不需預設接受資料留</text><text x="36.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">存條款。</text></g><line x1="155.0" y1="106.0" x2="174.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="169.0,102.0 174.0,106.0 169.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="179.0" y="60" width="127.0" height="92" rx="6" fill="#FBF3DB" stroke="#D4B36A" stroke-width="1"/><text x="191.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#956400">02 CHANGE</text><text x="191.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">改為預設留存</text><text x="191.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">Opus 5.6 上線時把資</text><text x="191.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">料留存設為預設要求。</text></g><line x1="310.0" y1="106.0" x2="329.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="324.0,102.0 329.0,106.0 324.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="334.0" y="60" width="127.0" height="92" rx="6" fill="#EDF3EC" stroke="#8EB492" stroke-width="1"/><text x="346.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#346538">03 IMPACT</text><text x="346.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">敏感任務需重新評估</text><text x="346.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">送出內部程式碼或客戶資料前，</text><text x="346.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">需先審視條款。</text></g><line x1="465.0" y1="106.0" x2="484.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="479.0,102.0 484.0,106.0 479.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="489.0" y="60" width="127.0" height="92" rx="6" fill="#FDEBEC" stroke="#D99A98" stroke-width="1"/><text x="501.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#9F2F2D">04 DEBATE</text><text x="501.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">用戶考慮轉換平台</text><text x="501.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">有留言表示改用 Codex，</text><text x="501.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">並批評留存與拒答矛盾。</text></g>
+</svg></div>
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://news.ycombinator.com/item?id=51009951" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">HN 642▲ / 272則留言</span><span class="source-time">2026-12-23 01:21</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a><a class="source-link-item" href="https://claude.com/changelog/claude-opus-5-6-data-retention" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">官方 changelog（經 HN 轉發）</span><span class="source-time">2026-12-23 01:21</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-hackernews-1">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-hackernews-1" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">資料留存（data retention）指服務商在一段時間內保存你送出的輸入與輸出。這次 Opus 5.6 把留存設為預設要求，而不是讓使用者自行選擇。社群認為這與模型拒答危險任務的設計形成對照。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你的 Agent 工作流會送出內部程式碼或客戶資料，需先確認留存條款與合規要求。必要時再決定切換模型，或改走本地推論。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Data retention</span><span class="gloss-sep">：</span>服務商保存你送出的資料一段時間，像寄件後公司先存底。</li></ul></div>
+      <div class="drawer-block"><div class="drawer-kicker">社群代表聲音</div><ul class="voice-list"><li class="voice-item"><div class="voice-head"><span class="pill pill-red">質疑</span><a class="voice-meta" href="https://news.ycombinator.com/item?id=51010043" target="_blank" rel="noopener noreferrer">HN · wolttam</a></div><p class="voice-quote">模型連某些危險任務都拒答，還要求預設留存資料，這個條件很諷刺。</p></li><li class="voice-item"><div class="voice-head"><span class="pill pill-red">質疑</span><a class="voice-meta" href="https://news.ycombinator.com/item?id=51010095" target="_blank" rel="noopener noreferrer">HN · unitedfirmware</a></div><p class="voice-quote">留言者取消 Claude 訂閱改用 Codex，表示這是過渡選擇，直到出現可行替代方案。</p></li></ul></div>
+    </div>
+  </div>
+
+  <div class="card-footer-counter">2 / 4</div>
+</article>
+<article class="story-card" id="story-hackernews-2" data-index="2" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#03</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-22 08:09</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 80.8">
+      <span>重要 <strong>82</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>75</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">Simon Willison 發表 Claude 5.6 Sonnet 與 Opus 實測文，聚焦能否代為執行任務。</h2>
+  <p class="rank-reason">新模型版本發布，附實測觀察與社群反應</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-yellow">正反分歧</span>
+    </div>
+    <p class="consensus-text">討論多集中在創意生成與前端設計，有人認為 Claude 在非網頁類創作仍落後。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://news.ycombinator.com/item?id=50999634" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">HN 705▲ / 112則留言</span><span class="source-time">2026-12-22 08:09</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a><a class="source-link-item" href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">原文連結（經 HN 轉發）</span><span class="source-time">2026-12-22 08:09</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-hackernews-2">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-hackernews-2" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">Sonnet 與 Opus 是 Claude 的兩個模型級別，通常 Opus 能力較強但成本較高。本文為 Simon Willison 對 5.6 版的實測紀錄，評估重點放在模型能否代為執行任務。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你用 Claude 做 Agent 自動化，應依任務類型比較 Sonnet 與 Opus 的成本與成功率。社群提到非網頁創作仍有差距，寫腳本或生成影片前需先實測。</p></div>
+      
+      <div class="drawer-block"><div class="drawer-kicker">社群代表聲音</div><ul class="voice-list"><li class="voice-item"><div class="voice-head"><span class="pill pill-red">質疑</span><a class="voice-meta" href="https://news.ycombinator.com/item?id=51000169" target="_blank" rel="noopener noreferrer">HN · ValentineC</a></div><p class="voice-quote">在 AI 生成影片的創意提示上，Claude 的表現不如另一個模型，非網頁創作仍有差距。</p></li><li class="voice-item"><div class="voice-head"><span class="pill pill-blue">實測</span><a class="voice-meta" href="https://news.ycombinator.com/item?id=51000252" target="_blank" rel="noopener noreferrer">HN · xp84</a></div><p class="voice-quote">SFO 機械人的生成結果很荒謬好笑，但留言者不把它視為對 Claude 的稱讚。</p></li></ul></div>
+    </div>
+  </div>
+
+  <div class="card-footer-counter">3 / 4</div>
+</article>
+<article class="story-card" id="story-hackernews-3" data-index="3" data-topic="industry">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#04</span>
+      <span class="topic-label">AI 產業與新模型發布</span>
+      <span class="pub-time-badge">2026-12-23 03:47</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 77.2">
+      <span>重要 <strong>80</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>72</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">Google DeepMind 分享 Gemini 後訓練品質流程，宣稱模型重回前沿水準。</h2>
+  <p class="rank-reason">主流模型品質回升，影響選型與評測基準</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰。原始資料未附留言內容，無法判斷社群立場。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://news.ycombinator.com/item?id=51012173" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">HN 345▲ / 154則留言</span><span class="source-time">2026-12-23 03:47</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a><a class="source-link-item" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/" target="_blank" rel="noopener noreferrer"><span class="source-plat">HN</span><span class="source-label">原文連結（經 HN 轉發）</span><span class="source-time">2026-12-23 03:47</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-hackernews-3">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-hackernews-3" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">後訓練（post-training）指模型完成預訓練後，再經微調與評測來調整行為與品質。本文由 Google DeepMind 談 Gemini 的品質保證流程，並主張模型已回到前沿水準。原始資料未附具體評測數字。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你的 Agent 或推論系統依賴 Gemini，模型品質回升可能影響選型。應以自家 Eval 集重測，不宜只看官方說法。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Post-training</span><span class="gloss-sep">：</span>預訓練後的再調校，像畢業後再接受專業訓練與考核。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">4 / 4</div>
+</article></section></div><div class="tab-panel" data-tab-panel="github_trending" hidden><p class="section-takeaway">Agent 開始直接操控電腦，且開源 Skill 生態快速擴張，工程端需要同步評估權限與隔離。</p><section class="quadrant-panel" aria-label="重要度與熱門度四象限"><div class="panel-head"><span class="panel-kicker">SIGNAL MAP</span><span class="panel-hint">點圓點直達該則卡片</span></div><svg class="editorial-svg quadrant-svg" viewBox="0 0 680 420" role="img" aria-label="今日 AI 消息重要度與熱門度四象限圖" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="420" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <!-- Highlight top-right quadrant (must-read) -->
+  <rect x="355.0" y="40" width="291.0" height="162.0" fill="#FBF3DB" fill-opacity="0.38"/>
+  <!-- Outer frame -->
+  <rect x="64" y="40" width="582" height="324" fill="none" stroke="#D8D6D0" stroke-width="1"/>
+  <!-- Midpoint hairlines -->
+  <line x1="355.0" y1="40" x2="355.0" y2="364" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="64" y1="202.0" x2="646" y2="202.0" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- Quadrant titles -->
+  <text x="636" y="60" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#956400">必看突破（高重要 · 高熱門）</text>
+  <text x="74" y="60" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">低調硬核（高重要 · 低討論）</text>
+  <text x="636" y="354" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">社群熱議（討論兇 · 實質影響待觀察）</text>
+  <text x="74" y="354" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">背景動態</text>
+  <!-- Axis labels -->
+  <text x="355.0" y="404" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">熱門度 POPULARITY（跨社群真實互動） →</text>
+  <text x="20" y="202.0" text-anchor="middle" transform="rotate(-90 20 202.0)" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">重要度 IMPORTANCE →</text>
+  <!-- Tick marks -->
+  <text x="64" y="380" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">0</text>
+  <text x="355.0" y="380" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <text x="646" y="380" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="48" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <!-- Story nodes -->
+  <g class="q-dot" data-story-index="0" role="button" tabindex="0" aria-label="前往第 1 則：電腦操作 Agent CLI"><circle cx="634.4" cy="78.9" r="16" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="634.4" y="82.9" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">1</text><text x="634.4" y="108.9" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">電腦操作 Agent CLI</text></g><g class="q-dot" data-story-index="1" role="button" tabindex="0" aria-label="前往第 2 則：可重用 Agent Skil"><circle cx="593.6" cy="104.8" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="593.6" y="108.8" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">2</text><text x="593.6" y="84.8" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">可重用 Agent Skil</text></g><g class="q-dot" data-story-index="2" role="button" tabindex="0" aria-label="前往第 3 則：統一 LLM API 工具包"><circle cx="605.8" cy="97.3" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="605.8" y="101.3" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">3</text><text x="605.8" y="77.3" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">統一 LLM API 工具包</text></g><g class="q-dot" data-story-index="3" role="button" tabindex="0" aria-label="前往第 4 則：UI/UX 設計 Skill"><circle cx="599.4" cy="137.2" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="599.4" y="141.2" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">4</text><text x="599.4" y="117.2" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">UI/UX 設計 Skill</text></g><g class="q-dot" data-story-index="4" role="button" tabindex="0" aria-label="前往第 5 則：混合式程式碼審查"><circle cx="535.4" cy="117.8" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="535.4" y="121.8" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">5</text><text x="535.4" y="97.8" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">混合式程式碼審查</text></g><g class="q-dot" data-story-index="5" role="button" tabindex="0" aria-label="前往第 6 則：Google 產品 Agen"><circle cx="536.0" cy="110.2" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="536.0" y="114.2" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">6</text><text x="536.0" y="90.2" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">Google 產品 Agen</text></g>
+</svg></section><section class="cards-stage" aria-live="polite"><article class="story-card is-active" id="story-github_trending-0" data-index="0" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#01</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 94.8">
+      <span>重要 <strong>88</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>98</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">NVIDIA 開源 NOCA，可在隔離機器上操作桌面、瀏覽器與終端機的 Agent CLI</h2>
+  <p class="rank-reason">今日 GitHub 熱榜第 1 名，單日新增 2,518 星，功能涵蓋桌面、瀏覽器與終端機。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰，主要聲量來自星數與功能介紹。</p>
+  </section>
+
+  <div class="top1-diagram-wrap"><svg class="editorial-svg flow-svg" viewBox="0 0 640 190" role="img" aria-label="NOCA 隔離機器操作流程" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="640" height="190" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <text x="24" y="30" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.08em" fill="#787774">TOP #1 ARCHITECTURE &amp; IMPACT</text>
+  <text x="24" y="47" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">NOCA 隔離機器操作流程</text>
+  <g><rect x="24.0" y="60" width="127.0" height="92" rx="6" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="1"/><text x="36.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#787774">01 BEFORE</text><text x="36.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#2F3437">Agent 直接碰本機</text><text x="36.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">操作桌面或終端機時，誤操作會</text><text x="36.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">直接影響開發環境。</text></g><line x1="155.0" y1="106.0" x2="174.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="169.0,102.0 174.0,106.0 169.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="179.0" y="60" width="127.0" height="92" rx="6" fill="#FBF3DB" stroke="#D4B36A" stroke-width="1"/><text x="191.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#956400">02 CHANGE</text><text x="191.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">CLI 驅動隔離機器</text><text x="191.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">透過 CLI 把桌面、瀏覽器</text><text x="191.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">與終端機操作送到目標機器執行</text></g><line x1="310.0" y1="106.0" x2="329.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="324.0,102.0 329.0,106.0 324.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="334.0" y="60" width="127.0" height="92" rx="6" fill="#EDF3EC" stroke="#8EB492" stroke-width="1"/><text x="346.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#346538">03 IMPACT</text><text x="346.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">操作範圍可被隔開</text><text x="346.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">本機與目標機器分離，錯誤操作</text><text x="346.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">的影響範圍較容易控制。</text></g><line x1="465.0" y1="106.0" x2="484.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="479.0,102.0 484.0,106.0 479.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="489.0" y="60" width="127.0" height="92" rx="6" fill="#FDEBEC" stroke="#D99A98" stroke-width="1"/><text x="501.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#9F2F2D">04 DEBATE</text><text x="501.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">權限與實測仍待驗證</text><text x="501.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">目前僅見功能描述與星數，尚無</text><text x="501.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">公開的穩定性或安全性實測回饋</text></g>
+</svg></div>
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener noreferrer"><span class="source-plat">GitHub</span><span class="source-label">GitHub Trending 今日 +2,518★ / 總星數 9,398★ / 809 forks</span><span class="source-time">2026-12-23</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-github_trending-0">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-github_trending-0" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">電腦操作型 Agent 會直接控制桌面、瀏覽器與終端機，像人一樣點擊與輸入。NOCA 把這類能力包成 CLI，並讓操作發生在隔離的目標機器上。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若要把 Agent 接入自動化測試或重複性雜務，隔離執行可降低誤操作影響本機環境的風險。實際導入前仍需自行審核權限範圍。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">computer-use agent</span><span class="gloss-sep">：</span>能直接看畫面並操控電腦的 Agent，類似遠端替你按鍵滑鼠。</li><li><span class="gloss-term">isolated target machine</span><span class="gloss-sep">：</span>與本機隔開的目標電腦，類似用虛擬機或沙盒承接高風險操作。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">1 / 6</div>
+</article>
+<article class="story-card" id="story-github_trending-1" data-index="1" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#02</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 87.1">
+      <span>重要 <strong>80</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>91</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">開源庫收錄 3,913 組可重用 Agent Skills，支援 Claude Code 與 Cursor 等工具</h2>
+  <p class="rank-reason">收錄 3,913 組以上 Skill，支援多款主流 Coding Agent，單日新增 828 星。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰，主要聲量來自收錄數量與工具相容性。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener noreferrer"><span class="source-plat">GitHub</span><span class="source-label">GitHub Trending 今日 +828★ / 總星數 54,322★ / 7,783 forks</span><span class="source-time">2026-12-23</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-github_trending-1">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-github_trending-1" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">Skill 是可重複載入的任務說明與工具組合，讓 Agent 在特定工作上少走彎路。這個專案把大量 Skill 集中成可搜尋的目錄，並附上 CLI 與 MCP 介面。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你的 Agent 工作流常需要臨時找工具說明，本地目錄與計畫預覽可減少手動翻找的時間。使用前需確認各 Skill 的來源與授權。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">AAS Core</span><span class="gloss-sep">：</span>專案的核心模組，負責本地目錄搜尋、選擇與計畫預覽。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">2 / 6</div>
+</article>
+<article class="story-card" id="story-github_trending-2" data-index="2" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#03</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 85.5">
+      <span>重要 <strong>78</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>90</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">earendil-works 的 pi 工具包整合統一 LLM API、Agent loop、TUI 與寫程式 CLI</h2>
+  <p class="rank-reason">整合統一 LLM API、Agent loop 與 TUI，累計 128,642 星，今日仍持續上升。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰，主要聲量來自功能整合與星數成長。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://github.com/earendil-works/pi" target="_blank" rel="noopener noreferrer"><span class="source-plat">GitHub</span><span class="source-label">GitHub Trending 今日 +321★ / 總星數 128,642★ / 16,729 forks</span><span class="source-time">2026-12-23</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-github_trending-2">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-github_trending-2" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">pi 是一套 TypeScript 寫成的 Agent 工具包，把不同模型供應商的呼叫方式收斂成同一套 API。它同時提供 Agent loop 與終端機介面，可直接用來寫程式。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你同時使用多家模型，統一介面可減少各家 SDK 的切換成本。是否適合替換現有 Harness 需要看你的工具鏈與擴充需求。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">TUI</span><span class="gloss-sep">：</span>終端機文字介面，類似在命令列裡畫出有框線的操作面板。</li><li><span class="gloss-term">Agent loop</span><span class="gloss-sep">：</span>Agent 反覆思考、呼叫工具、讀取結果的循環，類似一個自動跑的迴圈。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">3 / 6</div>
+</article>
+<article class="story-card" id="story-github_trending-3" data-index="3" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#04</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 81.9">
+      <span>重要 <strong>70</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>92</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">開源 AI Skill 提供 UI/UX 設計知識，涵蓋多平台專業介面建置</h2>
+  <p class="rank-reason">以 AI Skill 形式提供多平台 UI/UX 設計知識，累計 167,613 星，今日仍在熱榜前列。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰，主要聲量來自星數高與設計工作流的實用性。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener noreferrer"><span class="source-plat">GitHub</span><span class="source-label">GitHub Trending 今日 +432★ / 總星數 167,613★ / 17,531 forks</span><span class="source-time">2026-12-23</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-github_trending-3">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-github_trending-3" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">這是一個給 Coding Agent 使用的設計知識 Skill，目標是讓 Agent 產出較專業的介面。專案內容覆蓋多個平台的 UI/UX 規範。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你常讓 Agent 產出前端頁面，設計規範類 Skill 可減少版面與元件風格不一致的問題。實際品質仍需人工檢視。</p></div>
+      
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">4 / 6</div>
+</article>
+<article class="story-card" id="story-github_trending-4" data-index="4" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#05</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 80.2">
+      <span>重要 <strong>76</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>81</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">阿里巴巴開源程式碼審查工具，結合固定規則流程與 LLM Agent，逐行留言</h2>
+  <p class="rank-reason">結合固定規則流程與 LLM Agent，可輸出逐行留言，並支援 OpenAI 與 Anthropic 相容介面。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰，主要聲量來自企業規模背書與規則集。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://github.com/alibaba/open-code-review" target="_blank" rel="noopener noreferrer"><span class="source-plat">GitHub</span><span class="source-label">GitHub Trending 今日 +63★ / 總星數 60,100★ / 4,658 forks</span><span class="source-time">2026-12-23</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-github_trending-4">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-github_trending-4" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">這是一套程式碼審查工具，前段用固定規則掃描，後段交給 LLM Agent 判讀並產生留言。內建 NPE、執行緒安全、XSS 與 SQL 注入等多語言規則。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">固定規則負責可重現的檢查，LLM 負責語意判斷，兩者分工有助於降低誤報。實際效果仍需在你的程式碼庫上做 Eval 才能確認。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">deterministic pipeline</span><span class="gloss-sep">：</span>固定規則的流程，同樣輸入每次都得到相同輸出。</li><li><span class="gloss-term">NPE</span><span class="gloss-sep">：</span>空指標例外，程式讀取未初始化物件時發生的常見錯誤。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">5 / 6</div>
+</article>
+<article class="story-card" id="story-github_trending-5" data-index="5" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#06</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 77.7">
+      <span>重要 <strong>74</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>78</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">Google 開源 Agent Skills 集合，收錄 Google 產品與技術的專用技能</h2>
+  <p class="rank-reason">Google 官方釋出的 Agent Skills 集合，涵蓋 Google 產品與技術，累計 26,824 星。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰，主要聲量來自官方來源與產品覆蓋範圍。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://github.com/google/skills" target="_blank" rel="noopener noreferrer"><span class="source-plat">GitHub</span><span class="source-label">GitHub Trending 今日 +117★ / 總星數 26,824★ / 2,234 forks</span><span class="source-time">2026-12-23</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-github_trending-5">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-github_trending-5" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">Skill 是讓 Agent 按特定步驟使用工具與知識的說明包。Google 把自家產品與技術的 Skill 集中放在同一個開源倉庫。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你的工作流常用 Google Cloud 或相關 API，官方 Skill 可作為參考起點。是否沿用需檢查版本更新頻率與授權條款。</p></div>
+      
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">6 / 6</div>
+</article></section></div><div class="tab-panel" data-tab-panel="hf_papers" hidden><p class="section-takeaway">通用 coding agent 在多數非編碼基準上追上專用 Agent，工具選型可重新評估。</p><section class="quadrant-panel" aria-label="重要度與熱門度四象限"><div class="panel-head"><span class="panel-kicker">SIGNAL MAP</span><span class="panel-hint">點圓點直達該則卡片</span></div><svg class="editorial-svg quadrant-svg" viewBox="0 0 680 420" role="img" aria-label="今日 AI 消息重要度與熱門度四象限圖" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="420" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <!-- Highlight top-right quadrant (must-read) -->
+  <rect x="355.0" y="40" width="291.0" height="162.0" fill="#FBF3DB" fill-opacity="0.38"/>
+  <!-- Outer frame -->
+  <rect x="64" y="40" width="582" height="324" fill="none" stroke="#D8D6D0" stroke-width="1"/>
+  <!-- Midpoint hairlines -->
+  <line x1="355.0" y1="40" x2="355.0" y2="364" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="64" y1="202.0" x2="646" y2="202.0" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- Quadrant titles -->
+  <text x="636" y="60" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#956400">必看突破（高重要 · 高熱門）</text>
+  <text x="74" y="60" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">低調硬核（高重要 · 低討論）</text>
+  <text x="636" y="354" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">社群熱議（討論兇 · 實質影響待觀察）</text>
+  <text x="74" y="354" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">背景動態</text>
+  <!-- Axis labels -->
+  <text x="355.0" y="404" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">熱門度 POPULARITY（跨社群真實互動） →</text>
+  <text x="20" y="202.0" text-anchor="middle" transform="rotate(-90 20 202.0)" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">重要度 IMPORTANCE →</text>
+  <!-- Tick marks -->
+  <text x="64" y="380" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">0</text>
+  <text x="355.0" y="380" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <text x="646" y="380" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="48" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <!-- Story nodes -->
+  <g class="q-dot" data-story-index="0" role="button" tabindex="0" aria-label="前往第 1 則：Looped LLM 自我校"><circle cx="296.8" cy="104.8" r="16" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="296.8" y="108.8" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">1</text><text x="296.8" y="81.8" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">Looped LLM 自我校</text></g><g class="q-dot" data-story-index="1" role="button" tabindex="0" aria-label="前往第 2 則：加速器Kernel自動優化"><circle cx="297.3" cy="84.3" r="13" fill="#EDF3EC" stroke="#346538" stroke-width="1.5"/><text x="297.3" y="88.3" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#346538">2</text><text x="297.3" y="64.3" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">加速器Kernel自動優化</text></g><g class="q-dot" data-story-index="2" role="button" tabindex="0" aria-label="前往第 3 則：通用Coding Agent"><circle cx="209.5" cy="85.4" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="209.5" y="89.4" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">3</text><text x="209.5" y="65.4" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">通用Coding Agent</text></g><g class="q-dot" data-story-index="3" role="button" tabindex="0" aria-label="前往第 4 則：程式解視覺問題評測"><circle cx="232.8" cy="111.3" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="232.8" y="115.3" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">4</text><text x="232.8" y="91.3" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">程式解視覺問題評測</text></g><g class="q-dot" data-story-index="4" role="button" tabindex="0" aria-label="前往第 5 則：用戶回饋對比式自蒸餾"><circle cx="239.1" cy="110.2" r="13" fill="#EDF3EC" stroke="#346538" stroke-width="1.5"/><text x="239.1" y="114.2" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#346538">5</text><text x="239.1" y="90.2" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">用戶回饋對比式自蒸餾</text></g>
+</svg></section><section class="cards-stage" aria-live="polite"><article class="story-card is-active" id="story-hf_papers-0" data-index="0" data-topic="models-edge">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#01</span>
+      <span class="topic-label">Open-Source LLMs / VLM / Edge AI</span>
+      <span class="pub-time-badge">2026-12-22 03:00</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 63.2">
+      <span>重要 <strong>80</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>40</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">研究指出 looped LLM 增加遞迴運算，比延長顯性推理更省成本地改善信心校準。</h2>
+  <p class="rank-reason">以遞迴運算換取校準能力，成本可能低於加長推理鏈。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前僅 15 點讚與 1 則留言，尚無可見正反論戰；論文明列過度自信問題仍未解。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://huggingface.co/papers/2612.36998" target="_blank" rel="noopener noreferrer"><span class="source-plat">arXiv</span><span class="source-label">HF Papers 15▲ / 1則留言</span><span class="source-time">2026-12-22 03:00</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-hf_papers-0">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-hf_papers-0" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">LLM 常對自己的答案過度有信心，信心分數不可靠。過去常見解法是讓模型多想幾步，也就是延長推理鏈。這篇改為增加 looped LLM 的遞迴運算，讓模型在校準與區辨上表現較好。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若推論時能用遞迴運算取代部分長推理鏈，單次延遲與 token 費用有機會下降。論文仍指出過度自信沒有消失，信心分數不能直接當作可信度判斷。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Looped LLM</span><span class="gloss-sep">：</span>同一組權重重複跑多輪，像同一把刀反覆磨，不加新刀。</li><li><span class="gloss-term">Confidence calibration</span><span class="gloss-sep">：</span>模型信心與實際正確率對齊的程度，像體重計需要校準。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">1 / 5</div>
+</article>
+<article class="story-card" id="story-hf_papers-1" data-index="1" data-topic="models-edge">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#02</span>
+      <span class="topic-label">Open-Source LLMs / VLM / Edge AI</span>
+      <span class="pub-time-badge">2026-12-20 03:00</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 63.0">
+      <span>重要 <strong>82</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>37</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">RSI-Kernel 以雙層證據引導的策略學習改進加速器 kernel，在量化矩陣乘法與注意力上有增益。</h2>
+  <p class="rank-reason">直接觸及 kernel 層，對推論效能有實質參考價值。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前僅 10 點讚與 1 則留言，尚無可見正反論戰，社群聲量有限。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://huggingface.co/papers/2612.33075" target="_blank" rel="noopener noreferrer"><span class="source-plat">arXiv</span><span class="source-label">HF Papers 10▲ / 1則留言</span><span class="source-time">2026-12-20 03:00</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-hf_papers-1">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-hf_papers-1" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">Kernel 是加速器上執行矩陣與算子運算的底層程式，寫得好壞直接影響速度。過去多由工程師手動調校。這篇讓系統用兩層迴圈，依證據回饋學習改進 kernel，並延伸到後續優化器的改進。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">量化 matmul 與 fused operator 若能自動調校，部署端可省下手工優化時間。摘要未給出具體加速倍數，實際收益需看全文數據。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">RSI（Recursive Self-Improvement）</span><span class="gloss-sep">：</span>系統用自己的產出改進自己，像讓編譯器改寫編譯器。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">2 / 5</div>
+</article>
+<article class="story-card" id="story-hf_papers-2" data-index="2" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#03</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-20 03:00</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 60.0">
+      <span>重要 <strong>86</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>25</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">受控比較顯示 Codex 在多數非寫程式基準上，與專用 Agent 持平或勝出。</h2>
+  <p class="rank-reason">通用 coding agent 可能取代部分專用 agent，直接影響工具選型。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰；原始資料無留言內文可供判讀。</p>
+  </section>
+
+  <div class="top1-diagram-wrap"><svg class="editorial-svg flow-svg" viewBox="0 0 640 190" role="img" aria-label="通用 Coding Agent 對上專用 Agent" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="640" height="190" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <text x="24" y="30" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.08em" fill="#787774">TOP #1 ARCHITECTURE &amp; IMPACT</text>
+  <text x="24" y="47" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">通用 Coding Agent 對上專用 Agent</text>
+  <g><rect x="24.0" y="60" width="127.0" height="92" rx="6" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="1"/><text x="36.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#787774">01 BEFORE</text><text x="36.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#2F3437">每類任務各建專用Agent</text><text x="36.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">工具與流程分散，維護多套 h</text><text x="36.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">arness 成本高</text></g><line x1="155.0" y1="106.0" x2="174.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="169.0,102.0 174.0,106.0 169.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="179.0" y="60" width="127.0" height="92" rx="6" fill="#FBF3DB" stroke="#D4B36A" stroke-width="1"/><text x="191.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#956400">02 CHANGE</text><text x="191.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">以通用coding agent承</text><text x="191.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">用 Codex 跑非寫程式的</text><text x="191.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">受控基準比較</text></g><line x1="310.0" y1="106.0" x2="329.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="324.0,102.0 329.0,106.0 324.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="334.0" y="60" width="127.0" height="92" rx="6" fill="#EDF3EC" stroke="#8EB492" stroke-width="1"/><text x="346.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#346538">03 IMPACT</text><text x="346.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">多數基準持平或勝出</text><text x="346.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">在多數非編碼基準上不輸專用 </text><text x="346.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">agent</text></g><line x1="465.0" y1="106.0" x2="484.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="479.0,102.0 484.0,106.0 479.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="489.0" y="60" width="127.0" height="92" rx="6" fill="#FDEBEC" stroke="#D99A98" stroke-width="1"/><text x="501.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#9F2F2D">04 DEBATE</text><text x="501.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">專用工具仍有優勢</text><text x="501.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">需量身工具或可驗證流程時仍較</text><text x="501.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">可靠</text></g>
+</svg></div>
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://huggingface.co/papers/2612.33016" target="_blank" rel="noopener noreferrer"><span class="source-plat">arXiv</span><span class="source-label">HF Papers 10▲ / 1則留言</span><span class="source-time">2026-12-20 03:00</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-hf_papers-2">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-hf_papers-2" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">過去做非寫程式任務，常見做法是為每類任務另建專用 Agent 與工具。這篇論文用受控實驗，比較通用 coding agent Codex 與專用 agent。結果顯示多數情況下通用版不輸，但需要精準可驗證流程時專用版仍有優勢。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若 Codex 類工具能覆蓋多數非編碼任務，Agent 工作流可減少維護多套專用 harness 的成本。需要固定流程或特定工具時，仍建議保留專用 agent。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Purpose-built agent</span><span class="gloss-sep">：</span>為單一任務量身打造的 Agent，像客製化工具箱。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">3 / 5</div>
+</article>
+<article class="story-card" id="story-hf_papers-3" data-index="3" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#04</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-21 03:00</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 57.3">
+      <span>重要 <strong>78</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>29</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">VS-Code Bench 讓 coding agent 用程式解視覺問題，並以此評測其通用解題能力。</h2>
+  <p class="rank-reason">把 coding agent 拉進視覺任務評測，檢驗工具能否跨領域用。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前僅 2 點讚與 1 則留言，尚無可見正反論戰，社群討論量低。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://huggingface.co/papers/2612.34255" target="_blank" rel="noopener noreferrer"><span class="source-plat">arXiv</span><span class="source-label">HF Papers 2▲ / 1則留言</span><span class="source-time">2026-12-21 03:00</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-hf_papers-3">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-hf_papers-3" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">影像與影片生成模型在潛在空間中運作，失敗時很難追到錯誤來源。程式則是明確、可組合的步驟，錯誤較容易定位。這篇結合兩者，讓 coding agent 用程式處理視覺問題。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若 agent 能用程式修正視覺輸出，偵錯流程就能搬到 code 層，中間步驟也較可驗證。目前僅見評測基準，摘要未提供部署或實測成本數據。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Latent space</span><span class="gloss-sep">：</span>模型內部的壓縮向量空間，像檔案打包後看不到內容。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">4 / 5</div>
+</article>
+<article class="story-card" id="story-hf_papers-4" data-index="4" data-topic="models-edge">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#05</span>
+      <span class="topic-label">Open-Source LLMs / VLM / Edge AI</span>
+      <span class="pub-time-badge">2026-12-21 03:00</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 53.9">
+      <span>重要 <strong>74</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>27</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">新方法用真實使用者追問與參考訊息，對比消除分數偏移，不需 reward model 或偏好標註。</h2>
+  <p class="rank-reason">省掉 reward model 與偏好標籤，訓練資料成本可能較低。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前僅 1 點讚與 1 則留言，尚無可見正反論戰，社群評價尚未形成。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://huggingface.co/papers/2612.35151" target="_blank" rel="noopener noreferrer"><span class="source-plat">arXiv</span><span class="source-label">HF Papers 1▲ / 1則留言</span><span class="source-time">2026-12-21 03:00</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-hf_papers-4">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-hf_papers-4" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">常見的對齊做法依賴 reward model 或人工偏好標籤，成本較高。另一類做法用模型自己的分數做蒸餾，但分數常受無關訊息干擾。這篇用真實使用者追問當訊號，並以參考訊息做對比，抵銷與內容無關的分數偏移。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若產品有使用者追問紀錄，可直接用日誌做微調訊號，不必另建 reward model。摘要未說明資料規模與線上或離線條件，套用前需要自行驗證。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Reward model</span><span class="gloss-sep">：</span>給模型回答打分數的獨立模型，像一位評審機器人。</li><li><span class="gloss-term">Contrastive self-distillation</span><span class="gloss-sep">：</span>模型自己當老師，用正負對照扣掉與內容無關的雜訊。</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">5 / 5</div>
+</article></section></div><div class="tab-panel" data-tab-panel="lobsters" hidden><p class="section-takeaway">Lobsters 今日焦點是 AI 與程式語言理論立場論文，社群重視研究經費與環境影響。</p><section class="quadrant-panel" aria-label="重要度與熱門度四象限"><div class="panel-head"><span class="panel-kicker">SIGNAL MAP</span><span class="panel-hint">點圓點直達該則卡片</span></div><svg class="editorial-svg quadrant-svg" viewBox="0 0 680 420" role="img" aria-label="今日 AI 消息重要度與熱門度四象限圖" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="420" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <!-- Highlight top-right quadrant (must-read) -->
+  <rect x="355.0" y="40" width="291.0" height="162.0" fill="#FBF3DB" fill-opacity="0.38"/>
+  <!-- Outer frame -->
+  <rect x="64" y="40" width="582" height="324" fill="none" stroke="#D8D6D0" stroke-width="1"/>
+  <!-- Midpoint hairlines -->
+  <line x1="355.0" y1="40" x2="355.0" y2="364" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="64" y1="202.0" x2="646" y2="202.0" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- Quadrant titles -->
+  <text x="636" y="60" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#956400">必看突破（高重要 · 高熱門）</text>
+  <text x="74" y="60" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">低調硬核（高重要 · 低討論）</text>
+  <text x="636" y="354" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">社群熱議（討論兇 · 實質影響待觀察）</text>
+  <text x="74" y="354" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">背景動態</text>
+  <!-- Axis labels -->
+  <text x="355.0" y="404" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">熱門度 POPULARITY（跨社群真實互動） →</text>
+  <text x="20" y="202.0" text-anchor="middle" transform="rotate(-90 20 202.0)" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">重要度 IMPORTANCE →</text>
+  <!-- Tick marks -->
+  <text x="64" y="380" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">0</text>
+  <text x="355.0" y="380" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <text x="646" y="380" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="48" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <!-- Story nodes -->
+  <g class="q-dot" data-story-index="0" role="button" tabindex="0" aria-label="前往第 1 則：PLT 立場論文引發經費討論"><circle cx="384.1" cy="130.7" r="16" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="384.1" y="134.7" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">1</text><text x="384.1" y="107.7" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">PLT 立場論文引發經費討論</text></g><g class="q-dot" data-story-index="1" role="button" tabindex="0" aria-label="前往第 2 則：Pangram 誤判調查與自"><circle cx="355.0" cy="169.6" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="355.0" y="173.6" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">2</text><text x="355.0" y="149.6" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">Pangram 誤判調查與自</text></g>
+</svg></section><section class="cards-stage" aria-live="polite"><article class="story-card is-active" id="story-lobsters-0" data-index="0" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#01</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-22 18:59</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 66.0">
+      <span>重要 <strong>72</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>55</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">IRIF 研究團隊發表 AI 與程式語言理論立場論文，Lobsters 社群展開環境與經費討論</h2>
+  <p class="rank-reason">討論串留言數高，且有關於研究經費與環境影響的實質觀點。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-yellow">正反分歧</span>
+    </div>
+    <p class="consensus-text">評論者多認為研究方向仍有空間，但擔心 LLM 低成本誤導決策者搶走研究經費，並肯定環境影響章節。</p>
+  </section>
+
+  <div class="top1-diagram-wrap"><svg class="editorial-svg flow-svg" viewBox="0 0 640 190" role="img" aria-label="AI 與 PLT 立場論文的社群訊號" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="640" height="190" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <text x="24" y="30" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.08em" fill="#787774">TOP #1 ARCHITECTURE &amp; IMPACT</text>
+  <text x="24" y="47" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">AI 與 PLT 立場論文的社群訊號</text>
+  <g><rect x="24.0" y="60" width="127.0" height="92" rx="6" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="1"/><text x="36.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#787774">01 BEFORE</text><text x="36.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#2F3437">研究經費受 LLM 熱潮擠壓</text><text x="36.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">評論者指出，嚴謹研究難以找到</text><text x="36.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">資金來源。</text></g><line x1="155.0" y1="106.0" x2="174.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="169.0,102.0 174.0,106.0 169.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="179.0" y="60" width="127.0" height="92" rx="6" fill="#FBF3DB" stroke="#D4B36A" stroke-width="1"/><text x="191.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#956400">02 CHANGE</text><text x="191.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">發表 AI 與 PLT 立場論文</text><text x="191.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">以 PDF 公開立場論點，細</text><text x="191.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">節需讀原文確認。</text></g><line x1="310.0" y1="106.0" x2="329.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="324.0,102.0 329.0,106.0 324.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="334.0" y="60" width="127.0" height="92" rx="6" fill="#EDF3EC" stroke="#8EB492" stroke-width="1"/><text x="346.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#346538">03 IMPACT</text><text x="346.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">環境影響議題獲得關注</text><text x="346.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">評論者稱環境影響段落值得產業</text><text x="346.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">正視。</text></g><line x1="465.0" y1="106.0" x2="484.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="479.0,102.0 484.0,106.0 479.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="489.0" y="60" width="127.0" height="92" rx="6" fill="#FDEBEC" stroke="#D99A98" stroke-width="1"/><text x="501.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#9F2F2D">04 DEBATE</text><text x="501.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">窄任務路線與經費風險</text><text x="501.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">有人認為聚焦明確任務的系統可</text><text x="501.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">能比通用 LLM 更可靠。</text></g>
+</svg></div>
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item is-primary-src" href="https://www.irif.fr/~scherer/ai/position-paper/ai-position-paper.pdf" target="_blank" rel="noopener noreferrer"><span class="source-plat">原文</span><span class="source-label">irif.fr</span><span class="source-time">2026-12-22 18:59</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a><a class="source-link-item" href="https://lobste.rs/s/azcrgi/ai_programming_languages_theory" target="_blank" rel="noopener noreferrer"><span class="source-plat">Lobsters</span><span class="source-label">Lobsters 45 points / 23 則留言</span><span class="source-time">2026-12-22 18:59</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-lobsters-0">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-lobsters-0" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">PLT 指程式語言理論，研究語言的型別與語意等形式化基礎。這是一篇立場論文，主要提出研究方向與論點，不是實驗報告。依留言內容，文中提及環境影響與研究經費問題。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你的工作流依賴 LLM 產出程式碼，這類論文提醒可驗證性與形式化方法仍有價值。對推論延遲與顯存的直接影響有限，主要影響研究資源的分配方向。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Position paper（立場論文）</span><span class="gloss-sep">：</span>像研究社群的提案書，主張方向，不等於實驗成果報告。</li></ul></div>
+      <div class="drawer-block"><div class="drawer-kicker">社群代表聲音</div><ul class="voice-list"><li class="voice-item"><div class="voice-head"><span class="pill pill-green">支持</span><a class="voice-meta" href="https://lobste.rs/c/ffdsng" target="_blank" rel="noopener noreferrer">Lobsters · edwintorok</a></div><p class="voice-quote">仍有許多值得研究的方向。把任務收斂成明確定義的聊天機器人，可比通用 LLM 更可靠。</p></li><li class="voice-item"><div class="voice-head"><span class="pill pill-red">質疑</span><a class="voice-meta" href="https://lobste.rs/c/bghkvt" target="_blank" rel="noopener noreferrer">Lobsters · edwintorok</a></div><p class="voice-quote">低成本的 LLM 能用看似有效的結果騙過決策者，讓嚴謹研究更難獲得資金。</p></li><li class="voice-item"><div class="voice-head"><span class="pill pill-green">支持</span><a class="voice-meta" href="https://lobste.rs/c/hziwsg" target="_blank" rel="noopener noreferrer">Lobsters · dinosaure</a></div><p class="voice-quote">立場論文是好的起點，環境影響的分析值得肯定，產業應該關注。</p></li></ul></div>
+    </div>
+  </div>
+
+  <div class="card-footer-counter">1 / 2</div>
+</article>
+<article class="story-card" id="story-lobsters-1" data-index="1" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#02</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-22 18:13</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 56.9">
+      <span>重要 <strong>60</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>50</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">作者花三個月追查 Pangram 誤判並自建 AI 偵測器，Lobsters 討論集中在標題與閱讀時長</h2>
+  <p class="rank-reason">以三個月實測追查 AI 偵測工具誤判，對評測與產品決策有參考價值。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰。留言多在討論閱讀時長與標題修改，對內容本身討論有限。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item is-primary-src" href="https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/" target="_blank" rel="noopener noreferrer"><span class="source-plat">原文</span><span class="source-label">xda-developers.com</span><span class="source-time">2026-12-22 18:13</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a><a class="source-link-item" href="https://lobste.rs/s/efuanp/investigating_pangram_s_false_positives" target="_blank" rel="noopener noreferrer"><span class="source-plat">Lobsters</span><span class="source-label">Lobsters 38 points / 9 則留言</span><span class="source-time">2026-12-22 18:13</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-lobsters-1">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-lobsters-1" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">Pangram 是一種 AI 生成文字的偵測服務。這篇文章的作者追查其誤判案例，並自行建立偵測器。原文細節未在本批次資料中提供，以上為依標題與文章描述的摘要。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">若你的產品或內容流程用 AI 偵測器做判定，誤判會直接影響使用者。自建偵測器的過程可作為評測集設計的參考，並留意 precision 與 recall 的取捨。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">AI 偵測器（AI detector）</span><span class="gloss-sep">：</span>像防毒軟體做特徵比對，會有誤報，也可能漏報。</li></ul></div>
+      <div class="drawer-block"><div class="drawer-kicker">社群代表聲音</div><ul class="voice-list"><li class="voice-item"><div class="voice-head"><span class="pill pill-blue">實測</span><a class="voice-meta" href="https://lobste.rs/c/gfjy5d" target="_blank" rel="noopener noreferrer">Lobsters · pl</a></div><p class="voice-quote">作者表示原標題過長，因此改寫為較短版本，原標題強調追查三個月的過程與發現。</p></li><li class="voice-item"><div class="voice-head"><span class="pill pill-blue">實測</span><a class="voice-meta" href="https://lobste.rs/c/b2kjr4" target="_blank" rel="noopener noreferrer">Lobsters · WinnerWind</a></div><p class="voice-quote">文章長度並不算太長，新標題比較好。</p></li></ul></div>
+    </div>
+  </div>
+
+  <div class="card-footer-counter">2 / 2</div>
+</article></section></div><div class="tab-panel" data-tab-panel="devto" hidden><p class="section-takeaway">Agent 取得 AWS 刪除權限後 6 次誤觸正式環境，權限邊界需先設計。</p><section class="quadrant-panel" aria-label="重要度與熱門度四象限"><div class="panel-head"><span class="panel-kicker">SIGNAL MAP</span><span class="panel-hint">點圓點直達該則卡片</span></div><svg class="editorial-svg quadrant-svg" viewBox="0 0 680 420" role="img" aria-label="今日 AI 消息重要度與熱門度四象限圖" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="420" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <!-- Highlight top-right quadrant (must-read) -->
+  <rect x="355.0" y="40" width="291.0" height="162.0" fill="#FBF3DB" fill-opacity="0.38"/>
+  <!-- Outer frame -->
+  <rect x="64" y="40" width="582" height="324" fill="none" stroke="#D8D6D0" stroke-width="1"/>
+  <!-- Midpoint hairlines -->
+  <line x1="355.0" y1="40" x2="355.0" y2="364" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="64" y1="202.0" x2="646" y2="202.0" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- Quadrant titles -->
+  <text x="636" y="60" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#956400">必看突破（高重要 · 高熱門）</text>
+  <text x="74" y="60" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">低調硬核（高重要 · 低討論）</text>
+  <text x="636" y="354" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">社群熱議（討論兇 · 實質影響待觀察）</text>
+  <text x="74" y="354" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">背景動態</text>
+  <!-- Axis labels -->
+  <text x="355.0" y="404" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">熱門度 POPULARITY（跨社群真實互動） →</text>
+  <text x="20" y="202.0" text-anchor="middle" transform="rotate(-90 20 202.0)" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">重要度 IMPORTANCE →</text>
+  <!-- Tick marks -->
+  <text x="64" y="380" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">0</text>
+  <text x="355.0" y="380" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <text x="646" y="380" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="48" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <!-- Story nodes -->
+  <g class="q-dot" data-story-index="0" role="button" tabindex="0" aria-label="前往第 1 則：AWS agent 誤觸 p"><circle cx="395.7" cy="91.8" r="16" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="395.7" y="95.8" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">1</text><text x="395.7" y="68.8" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">AWS agent 誤觸 p</text></g><g class="q-dot" data-story-index="1" role="button" tabindex="0" aria-label="前往第 2 則：購物 agent 信任頁面"><circle cx="372.5" cy="104.8" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="372.5" y="108.8" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">2</text><text x="372.5" y="84.8" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">購物 agent 信任頁面</text></g><g class="q-dot" data-story-index="2" role="button" tabindex="0" aria-label="前往第 3 則：AGENTS.md 無障礙規"><circle cx="366.6" cy="150.2" r="13" fill="#FDEBEC" stroke="#9F2F2D" stroke-width="1.5"/><text x="366.6" y="154.2" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#9F2F2D">3</text><text x="366.6" y="130.2" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">AGENTS.md 無障礙規</text></g>
+</svg></section><section class="cards-stage" aria-live="polite"><article class="story-card is-active" id="story-devto-0" data-index="0" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#01</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-22 21:28</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 73.6">
+      <span>重要 <strong>84</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>57</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">作者讓 AI agent 取得 AWS 帳號刪除權限，清理任務 6 次誤觸正式環境。</h2>
+  <p class="rank-reason">真實事故搭配追蹤與稽核流程，可直接對照檢查</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰；留言內容未附，無法判讀細節。</p>
+  </section>
+
+  <div class="top1-diagram-wrap"><svg class="editorial-svg flow-svg" viewBox="0 0 640 190" role="img" aria-label="AWS 清理 Agent 誤觸正式環境的追蹤鏈路" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="640" height="190" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <text x="24" y="30" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.08em" fill="#787774">TOP #1 ARCHITECTURE &amp; IMPACT</text>
+  <text x="24" y="47" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">AWS 清理 Agent 誤觸正式環境的追蹤鏈路</text>
+  <g><rect x="24.0" y="60" width="127.0" height="92" rx="6" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="1"/><text x="36.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#787774">01 BEFORE</text><text x="36.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#2F3437">Agent 持有刪除權限</text><text x="36.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">模型呼叫可直接打到 EC2 </text><text x="36.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">刪除 API</text></g><line x1="155.0" y1="106.0" x2="174.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="169.0,102.0 174.0,106.0 169.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="179.0" y="60" width="127.0" height="92" rx="6" fill="#FBF3DB" stroke="#D4B36A" stroke-width="1"/><text x="191.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#956400">02 CHANGE</text><text x="191.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">Sentry 全鏈路追蹤</text><text x="191.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">從模型呼叫追到 EC2 AP</text><text x="191.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">I，再比對 CloudTra</text></g><line x1="310.0" y1="106.0" x2="329.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="324.0,102.0 329.0,106.0 324.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="334.0" y="60" width="127.0" height="92" rx="6" fill="#EDF3EC" stroke="#8EB492" stroke-width="1"/><text x="346.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#346538">03 IMPACT</text><text x="346.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">可回溯每次實際操作</text><text x="346.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">CloudTrail 核對每</text><text x="346.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">次 API 紀錄，定位誤觸來</text></g><line x1="465.0" y1="106.0" x2="484.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="479.0,102.0 484.0,106.0 479.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="489.0" y="60" width="127.0" height="92" rx="6" fill="#FDEBEC" stroke="#D99A98" stroke-width="1"/><text x="501.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#9F2F2D">04 DEBATE</text><text x="501.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">權限控管仍不足</text><text x="501.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">文中記錄 6 次誤觸 pro</text><text x="501.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">d，代表邊界未設好</text></g>
+</svg></div>
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0" target="_blank" rel="noopener noreferrer"><span class="source-plat">Dev.to</span><span class="source-label">Dev.to 37 likes / 40 則留言</span><span class="source-time">2026-12-22 21:28</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-devto-0">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-devto-0" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">作者讓 AWS 清理 agent 跑在 Amazon Nova Pro 與 Strands 上。作者用 Sentry 追蹤從模型呼叫到 EC2 API 的完整路徑。之後再用 CloudTrail 核對實際紀錄。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">刪除類工具應先做最小權限與二次確認。文中的 trace 鏈路可複用在你的 Agent 除錯流程。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Strands</span><span class="gloss-sep">：</span>AWS 開源 agent 框架，像 Agent Harness 的實作層</li><li><span class="gloss-term">CloudTrail</span><span class="gloss-sep">：</span>AWS 的 API 操作稽核日誌，像雲端版的 git log</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">1 / 3</div>
+</article>
+<article class="story-card" id="story-devto-1" data-index="1" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#02</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-23 01:30</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 69.5">
+      <span>重要 <strong>80</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>53</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">作者用隱藏 div 與 24 行測試，證明購物 agent 會信任商品頁內容。</h2>
+  <p class="rank-reason">附 24 行可重現測試，點出 agent 的信任邊界漏洞</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰；留言內容未附，無法判讀細節。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o" target="_blank" rel="noopener noreferrer"><span class="source-plat">Dev.to</span><span class="source-label">Dev.to 22 likes / 26 則留言</span><span class="source-time">2026-12-23 01:30</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-devto-1">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-devto-1" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">作者做了一個挑禮物的購物 agent，它會讀取商品頁面。頁面中有一個隱藏 div，內含額外指令。作者用 24 行測試證明這段文字會影響 agent 行為。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">agent 讀外部網頁時，應把商品資料與系統指令分開處理。否則網頁內容可直接改變 agent 的決策。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Prompt injection</span><span class="gloss-sep">：</span>把惡意指令藏進 agent 讀取的資料，像 SQL injection</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">2 / 3</div>
+</article>
+<article class="story-card" id="story-devto-2" data-index="2" data-topic="agents">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#03</span>
+      <span class="topic-label">AI Agents &amp; Coding Tools</span>
+      <span class="pub-time-badge">2026-12-21 21:49</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 61.2">
+      <span>重要 <strong>66</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>52</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">作者主張在 AGENTS.md 寫入無障礙規範，避免 coding agent 產出不可用的 UI。</h2>
+  <p class="rank-reason">把無障礙規範寫進 agent 規則檔，直接可套用在 coding 流程</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰；留言內容未附，無法判讀細節。</p>
+  </section>
+
+  
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://dev.to/startupcafe/stop-letting-ai-agents-ship-inaccessible-ui-writing-an-agentsmd-for-accessibility-31nf" target="_blank" rel="noopener noreferrer"><span class="source-plat">Dev.to</span><span class="source-label">Dev.to 34 likes / 16 則留言</span><span class="source-time">2026-12-21 21:49</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-devto-2">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-devto-2" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">AGENTS.md 是放在專案根目錄的說明檔，coding agent 開工前會讀取。作者指出 Claude Code、Cursor、GitHub Copilot 生成的 Vue 等 UI 常有無障礙問題。作者提議把無障礙規範寫進這個檔案。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">把檢查規則寫進 agent 規則檔，每次生成 UI 都會套用，減少來回提醒。實際效果仍需你在自己的專案上驗證。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">AGENTS.md</span><span class="gloss-sep">：</span>專案級規則檔，像團隊的 README 但給 agent 讀</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">3 / 3</div>
+</article></section></div><div class="tab-panel" data-tab-panel="github" hidden><p class="section-takeaway">今日 GitHub 僅一則可用：開源短劇工具宣稱接 Agent，但缺實測數據。</p><section class="quadrant-panel" aria-label="重要度與熱門度四象限"><div class="panel-head"><span class="panel-kicker">SIGNAL MAP</span><span class="panel-hint">點圓點直達該則卡片</span></div><svg class="editorial-svg quadrant-svg" viewBox="0 0 680 420" role="img" aria-label="今日 AI 消息重要度與熱門度四象限圖" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="420" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <!-- Highlight top-right quadrant (must-read) -->
+  <rect x="355.0" y="40" width="291.0" height="162.0" fill="#FBF3DB" fill-opacity="0.38"/>
+  <!-- Outer frame -->
+  <rect x="64" y="40" width="582" height="324" fill="none" stroke="#D8D6D0" stroke-width="1"/>
+  <!-- Midpoint hairlines -->
+  <line x1="355.0" y1="40" x2="355.0" y2="364" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="64" y1="202.0" x2="646" y2="202.0" stroke="#D8D6D0" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- Quadrant titles -->
+  <text x="636" y="60" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#956400">必看突破（高重要 · 高熱門）</text>
+  <text x="74" y="60" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">低調硬核（高重要 · 低討論）</text>
+  <text x="636" y="354" text-anchor="end" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">社群熱議（討論兇 · 實質影響待觀察）</text>
+  <text x="74" y="354" text-anchor="start" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="11" fill="#787774">背景動態</text>
+  <!-- Axis labels -->
+  <text x="355.0" y="404" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">熱門度 POPULARITY（跨社群真實互動） →</text>
+  <text x="20" y="202.0" text-anchor="middle" transform="rotate(-90 20 202.0)" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#55524C">重要度 IMPORTANCE →</text>
+  <!-- Tick marks -->
+  <text x="64" y="380" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">0</text>
+  <text x="355.0" y="380" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <text x="646" y="380" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="48" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">100</text>
+  <text x="56" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#787774">50</text>
+  <!-- Story nodes -->
+  <g class="q-dot" data-story-index="0" role="button" tabindex="0" aria-label="前往第 1 則：開源短劇生成工具"><circle cx="506.3" cy="176.1" r="16" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="506.3" y="180.1" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">1</text><text x="506.3" y="153.1" text-anchor="middle" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#2F3437">開源短劇生成工具</text></g>
+</svg></section><section class="cards-stage" aria-live="polite"><article class="story-card is-active" id="story-github-0" data-index="0" data-topic="models-edge">
+  <header class="card-meta-row">
+    <div class="card-rank-group">
+      <span class="rank-num">#01</span>
+      <span class="topic-label">Open-Source LLMs / VLM / Edge AI</span>
+      <span class="pub-time-badge">2026-12-23 13:53</span>
+    </div>
+    <div class="score-strip" title="綜合排序分 67.4">
+      <span>重要 <strong>58</strong></span>
+      <span class="dot-sep">·</span>
+      <span>熱門 <strong>76</strong></span>
+    </div>
+  </header>
+
+  <h2 class="card-headline">opentv 開源上線，含 200 多個短劇模板，支援 Claude Code 等多款 Agent。</h2>
+  <p class="rank-reason">星數高且涉及 Agent 整合，但缺實測數據。</p>
+
+  <section class="consensus-box" aria-label="社群討論風向">
+    <div class="consensus-head">
+      <span class="consensus-kicker">社群風向</span>
+      <span class="pill pill-blue">資訊觀察</span>
+    </div>
+    <p class="consensus-text">目前以轉發分享為主，尚無顯著正反論戰。社群多以星數與功能清單表達關注。</p>
+  </section>
+
+  <div class="top1-diagram-wrap"><svg class="editorial-svg flow-svg" viewBox="0 0 640 190" role="img" aria-label="開源短劇模板工作流的替代路徑" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="640" height="190" rx="8" fill="#FAF8F5" stroke="#EAEAEA" stroke-width="1"/>
+  <text x="24" y="30" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.08em" fill="#787774">TOP #1 ARCHITECTURE &amp; IMPACT</text>
+  <text x="24" y="47" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">開源短劇模板工作流的替代路徑</text>
+  <g><rect x="24.0" y="60" width="127.0" height="92" rx="6" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="1"/><text x="36.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#787774">01 BEFORE</text><text x="36.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#2F3437">商用影片工具成本高</text><text x="36.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">商用服務需付費，難以本地自架</text></g><line x1="155.0" y1="106.0" x2="174.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="169.0,102.0 174.0,106.0 169.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="179.0" y="60" width="127.0" height="92" rx="6" fill="#FBF3DB" stroke="#D4B36A" stroke-width="1"/><text x="191.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#956400">02 CHANGE</text><text x="191.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">開源模板庫與多 Agent 接口</text><text x="191.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">200 多個模板，宣稱接 2</text><text x="191.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">0 多款 coding ag</text></g><line x1="310.0" y1="106.0" x2="329.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="324.0,102.0 329.0,106.0 324.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="334.0" y="60" width="127.0" height="92" rx="6" fill="#EDF3EC" stroke="#8EB492" stroke-width="1"/><text x="346.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#346538">03 IMPACT</text><text x="346.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">宣稱本地零成本</text><text x="346.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">摘要宣稱本地 $0 與 1/</text><text x="346.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">10 成本模型</text></g><line x1="465.0" y1="106.0" x2="484.0" y2="106.0" stroke="#787774" stroke-width="1.25"/><polyline points="479.0,102.0 484.0,106.0 479.0,110.0" fill="none" stroke="#787774" stroke-width="1.25"/><g><rect x="489.0" y="60" width="127.0" height="92" rx="6" fill="#FDEBEC" stroke="#D99A98" stroke-width="1"/><text x="501.0" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.06em" fill="#9F2F2D">04 DEBATE</text><text x="501.0" y="102" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#111111">缺實測與授權細節</text><text x="501.0" y="122" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">摘要無效能數據，授權與模型條</text><text x="501.0" y="137" font-family="SF Pro Display, Noto Sans TC, sans-serif" font-size="10.5" fill="#55524C">件未說明</text></g>
+</svg></div>
+
+  <section class="sources-panel" aria-label="資料來源與原始連結">
+    <div class="sources-kicker">資料來源與原始連結</div>
+    <div class="sources-list"><a class="source-link-item" href="https://github.com/nexu-io/opentv" target="_blank" rel="noopener noreferrer"><span class="source-plat">GitHub</span><span class="source-label">GitHub 2249 stars / 450 forks</span><span class="source-time">2026-12-23 13:53</span><span class="source-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span></a></div>
+  </section>
+
+  <div class="waitwhat-wrap">
+    <button class="waitwhat-toggle" type="button" aria-expanded="false" aria-controls="drawer-github-0">
+      <span class="waitwhat-label">Wait, what? 補前情提要與社群正反留言</span>
+      <span class="toggle-sign" aria-hidden="true">+</span>
+    </button>
+    <div class="waitwhat-drawer" id="drawer-github-0" hidden>
+      <div class="drawer-block"><div class="drawer-kicker">前情提要（白話脈絡）</div><p class="drawer-text">opentv 定位為 Higgsfield 與 LibTV 的開源替代品，屬於 AI 影片生成類工具。專案提供 200 多個短劇與動態漫模板，可一鍵改寫工作流。作者宣稱可接 20 多款 coding agent，但摘要未附實測數據。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">對你的意義</div><p class="drawer-text">這是應用層影片工具，摘要未揭露推論延遲、顯存或部署成本。若要自架，需自行確認本地模型的實際顯存需求與生成延遲。</p></div>
+      <div class="drawer-block"><div class="drawer-kicker">新詞快查（對照 GLOSSARY）</div><ul class="gloss-list"><li><span class="gloss-term">Higgsfield</span><span class="gloss-sep">：</span>商用 AI 影片生成服務，opentv 以開源方式對標它</li><li><span class="gloss-term">LibTV</span><span class="gloss-sep">：</span>摘要中列為對標對象的同類商用影片工具</li></ul></div>
+      
+    </div>
+  </div>
+
+  <div class="card-footer-counter">1 / 1</div>
+</article></section></div>
+    </div>
+
+    <footer class="digest-footer">
+      <div>生成時間：2026-12-23T13:58+08:00 · 整理引擎：claude (claude-haiku-5-5) · 規則：ASD-STE100 繁中 + ig-human 去 AI 腔</div>
+      <div class="status-row"><span class="status-tag st-muted">arXiv: error</span><span class="status-tag st-ok">Dev.to: ok</span><span class="status-tag st-ok">GitHub: ok</span><span class="status-tag st-ok">GH Trending: ok</span><span class="status-tag st-ok">HN: ok</span><span class="status-tag st-ok">HF Papers: ok</span><span class="status-tag st-warn">IG: out-of-credits</span><span class="status-tag st-ok">Lobsters: ok</span><span class="status-tag st-warn">Reddit: out-of-credits</span><span class="status-tag st-warn">Threads: out-of-credits</span><span class="status-tag st-ok">X: ok</span><span class="status-tag st-muted">小紅書: optional-off</span></div>
+    </footer>
+  </main>
+
+  <nav class="thumb-bar" aria-label="單手快速操作">
+    <button class="thumb-btn thumb-nav-only" type="button" id="btnPrev">上則</button>
+    <button class="thumb-btn" type="button" id="btnToggleQuad">四象限</button>
+    <button class="thumb-btn" type="button" id="btnToggleModeMobile">全景</button>
+    <button class="thumb-btn is-primary thumb-nav-only" type="button" id="btnNext">下則</button>
+  </nav>
+
+  <script>
+    (() => {
+      const body = document.body;
+      const progressFill = document.getElementById('progressFill');
+      const topicFilterBar = document.getElementById('topicFilterBar');
+      const panelsRoot = document.getElementById('panelsRoot');
+      const panels = Array.from(document.querySelectorAll('.tab-panel'));
+      const sourceTabs = Array.from(document.querySelectorAll('.source-tab'));
+      const btnModeFocus = document.getElementById('btnModeFocus');
+      const btnModeOverview = document.getElementById('btnModeOverview');
+      const btnToggleModeMobile = document.getElementById('btnToggleModeMobile');
+      const btnToggleQuad = document.getElementById('btnToggleQuad');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const archiveSelect = document.getElementById('archiveSelect');
+
+      let activeTab = 'overview';
+      let activeFilter = 'all';
+      let currentIdx = 0;
+
+      function currentPanel() {
+        return panels.find(p => p.dataset.tabPanel === activeTab) || panels[0];
+      }
+
+      function panelCards() {
+        const p = currentPanel();
+        return p ? Array.from(p.querySelectorAll('.story-card')) : [];
+      }
+
+      function visibleCards() {
+        const cards = panelCards();
+        if (activeTab !== 'overview' || activeFilter === 'all') return cards;
+        return cards.filter(c => c.dataset.topic === activeFilter);
+      }
+
+      function updateProgress() {
+        const vis = visibleCards();
+        if (!vis.length) { progressFill.style.width = '0%'; return; }
+        const pct = body.classList.contains('mode-focus')
+          ? ((currentIdx + 1) / vis.length) * 100
+          : 100;
+        progressFill.style.width = pct.toFixed(1) + '%';
+      }
+
+      function renderFocusState() {
+        const cards = panelCards();
+        const vis = visibleCards();
+        if (currentIdx >= vis.length) currentIdx = Math.max(0, vis.length - 1);
+        cards.forEach(c => {
+          const inFilter = activeTab !== 'overview' || activeFilter === 'all' || c.dataset.topic === activeFilter;
+          c.style.display = body.classList.contains('mode-overview')
+            ? (inFilter ? 'block' : 'none')
+            : '';
+          c.classList.remove('is-active');
+        });
+        if (body.classList.contains('mode-focus') && vis[currentIdx]) {
+          vis[currentIdx].classList.add('is-active');
+          const counter = vis[currentIdx].querySelector('.card-footer-counter');
+          if (counter) counter.textContent = (currentIdx + 1) + ' / ' + vis.length;
+        }
+        updateProgress();
+      }
+
+      function setMode(mode) {
+        const isFocus = mode === 'focus';
+        body.classList.toggle('mode-focus', isFocus);
+        body.classList.toggle('mode-overview', !isFocus);
+        btnModeFocus.classList.toggle('is-active', isFocus);
+        btnModeOverview.classList.toggle('is-active', !isFocus);
+        btnToggleModeMobile.textContent = isFocus ? '全景' : '滑卡';
+        if (!isFocus) {
+          panels.forEach(p => p.querySelector('.quadrant-panel')?.classList.remove('is-open'));
+        }
+        renderFocusState();
+      }
+
+      function setTab(tabKey) {
+        activeTab = tabKey;
+        activeFilter = 'all';
+        currentIdx = 0;
+        sourceTabs.forEach(t => {
+          const on = t.dataset.tab === tabKey;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+        panels.forEach(p => {
+          const on = p.dataset.tabPanel === tabKey;
+          p.classList.toggle('is-active', on);
+          p.hidden = !on;
+          p.querySelector('.quadrant-panel')?.classList.remove('is-open');
+        });
+        if (topicFilterBar) {
+          topicFilterBar.hidden = tabKey !== 'overview';
+          topicFilterBar.querySelectorAll('.filter-pill').forEach(p =>
+            p.classList.toggle('is-active', p.dataset.filter === 'all')
+          );
+        }
+        renderFocusState();
+      }
+
+      function goDelta(delta) {
+        const vis = visibleCards();
+        if (!vis.length) return;
+        if (!body.classList.contains('mode-focus')) setMode('focus');
+        currentIdx = (currentIdx + delta + vis.length) % vis.length;
+        currentPanel()?.querySelector('.quadrant-panel')?.classList.remove('is-open');
+        renderFocusState();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function jumpToStory(origIndex) {
+        activeFilter = 'all';
+        topicFilterBar?.querySelectorAll('.filter-pill').forEach(p =>
+          p.classList.toggle('is-active', p.dataset.filter === 'all')
+        );
+        const cards = panelCards();
+        currentIdx = Math.max(0, Math.min(cards.length - 1, origIndex));
+        currentPanel()?.querySelector('.quadrant-panel')?.classList.remove('is-open');
+        renderFocusState();
+        if (body.classList.contains('mode-overview')) {
+          cards[currentIdx]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      sourceTabs.forEach(tab => tab.addEventListener('click', () => setTab(tab.dataset.tab || 'overview')));
+
+      document.querySelectorAll('.waitwhat-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const drawer = document.getElementById(btn.getAttribute('aria-controls'));
+          const open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!open));
+          btn.querySelector('.toggle-sign').textContent = open ? '+' : '-';
+          if (drawer) drawer.hidden = open;
+        });
+      });
+
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          activeFilter = pill.dataset.filter || 'all';
+          currentIdx = 0;
+          document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('is-active', p === pill));
+          renderFocusState();
+        });
+      });
+
+      document.querySelectorAll('.q-dot').forEach(dot => {
+        const go = () => jumpToStory(Number(dot.dataset.storyIndex || 0));
+        dot.addEventListener('click', go);
+        dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      });
+
+      btnModeFocus.addEventListener('click', () => setMode('focus'));
+      btnModeOverview.addEventListener('click', () => setMode('overview'));
+      btnToggleModeMobile.addEventListener('click', () => setMode(body.classList.contains('mode-focus') ? 'overview' : 'focus'));
+      btnToggleQuad.addEventListener('click', () => {
+        const qp = currentPanel()?.querySelector('.quadrant-panel');
+        if (!qp) return;
+        if (!body.classList.contains('mode-focus')) {
+          qp.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          qp.classList.toggle('is-open');
+          if (qp.classList.contains('is-open')) window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+      btnPrev.addEventListener('click', () => goDelta(-1));
+      btnNext.addEventListener('click', () => goDelta(1));
+
+      if (archiveSelect) {
+        const inArchive = window.location.pathname.includes('/archive/');
+        const currentDate = archiveSelect.dataset.currentDate || '';
+        const indexJsonUrl = inArchive ? './index.json' : './archive/index.json';
+        if (window.location.protocol.startsWith('http')) {
+          fetch(indexJsonUrl, { cache: 'no-cache' })
+            .then(r => (r.ok ? r.json() : null))
+            .then(data => {
+              if (!data || !Array.isArray(data.dates) || !data.dates.length) return;
+              archiveSelect.innerHTML = '';
+              data.dates.slice(0, 30).forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = inArchive ? (d + '.html') : ('archive/' + d + '.html');
+                opt.textContent = d;
+                if (d === currentDate) opt.selected = true;
+                archiveSelect.appendChild(opt);
+              });
+            })
+            .catch(() => {});
+        }
+        archiveSelect.addEventListener('change', () => {
+          if (archiveSelect.value) window.location.href = archiveSelect.value;
+        });
+      }
+
+      let touchStartX = 0, touchStartY = 0;
+      panelsRoot.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      }, { passive: true });
+      panelsRoot.addEventListener('touchend', e => {
+        if (!body.classList.contains('mode-focus')) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          goDelta(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      document.addEventListener('keydown', e => {
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        if (e.key === 'ArrowRight') goDelta(1);
+        else if (e.key === 'ArrowLeft') goDelta(-1);
+        else if (e.key.toLowerCase() === 'g') setMode(body.classList.contains('mode-focus') ? 'overview' : 'focus');
+        else if (e.key.toLowerCase() === 'w') {
+          const vis = visibleCards();
+          const btn = vis[currentIdx]?.querySelector('.waitwhat-toggle');
+          if (btn) btn.click();
+        }
+      });
+
+      setMode(window.innerWidth < 768 ? 'focus' : 'overview');
+    })();
+  </script>
+</body>
+</html>
